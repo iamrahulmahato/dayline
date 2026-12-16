@@ -69,6 +69,7 @@ if (command === "init") {
     const result = spawnSync(
       "npx",
       [
+        "--yes",
         "vercel",
         "env",
         "add",

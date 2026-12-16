@@ -114,3 +114,13 @@ describe("planDay", () => {
     expect(formatTime(plan.rangeEnd, TZ)).toBe("00:00");
   });
 });
+
+describe("planDay hour lines", () => {
+  it("starts and ends on whole local hours in a half-hour time zone", () => {
+    const zone = "Asia/Kolkata";
+    const now = zonedTimeToUtc("2026-12-12", 14, 44, zone);
+    const plan = planDay([], now, zone, { startMinutes: 8 * 60, endMinutes: 22 * 60 });
+    expect(formatTime(plan.rangeStart, zone)).toBe("08:00");
+    expect(formatTime(plan.rangeEnd, zone)).toBe("22:00");
+  });
+});

@@ -1,5 +1,5 @@
 import type { Task } from "./tasks";
-import { dateKey, zonedTimeToUtc, type DateKey } from "./time";
+import { dateKey, zonedParts, zonedTimeToUtc, type DateKey } from "./time";
 
 /**
  * Lays today's tasks out on a timeline. Tasks with a time keep it; tasks
@@ -48,6 +48,12 @@ export type DayWindow = { startMinutes: number; endMinutes: number };
 
 export function durationOf(task: Task): number {
   return task.estimate_minutes ?? DEFAULT_ESTIMATE;
+}
+
+/** The start of the hour this moment falls in, on the clock of `timeZone`. */
+function floorToLocalHour(ms: number, timeZone: string): number {
+  const p = zonedParts(ms, timeZone);
+  return Math.floor(ms / 1000) * 1000 - (p.minute * 60 + p.second) * 1000;
 }
 
 function atMinutes(day: DateKey, minutes: number, timeZone: string): number {
@@ -147,8 +153,11 @@ export function planDay(tasks: Task[], now: number, timeZone: string, window: Da
   const starts = [dayStart, now, ...items.map((i) => i.start)];
   // Keep some line after "now" so its marker never sits on the edge.
   const ends = [dayEnd, now + 30 * MINUTE, ...items.map((i) => i.end)];
-  const rangeStart = Math.floor(Math.min(...starts) / HOUR) * HOUR;
-  const rangeEnd = Math.ceil(Math.max(...ends) / HOUR) * HOUR;
+  // Whole hours on the user's clock, not UTC: India is UTC+5:30, Nepal +5:45.
+  const rangeStart = floorToLocalHour(Math.min(...starts), timeZone);
+  const lastEnd = Math.max(...ends);
+  const endFloor = floorToLocalHour(lastEnd, timeZone);
+  const rangeEnd = endFloor === lastEnd ? lastEnd : endFloor + HOUR;
 
   const openCount = items.filter((i) => i.kind !== "done").length + earlier.length + overflow.length;
 
