@@ -1,0 +1,136 @@
+.lede {
+  margin-bottom: 16px;
+  color: var(--ink-2);
+}
+
+.list {
+  margin: 0 calc(-1 * var(--gutter));
+  border-top: 1px solid var(--line);
+}
+
+/* Checkbox and title on the first line, the three choices under the title. */
+.item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 2px;
+  padding: 8px var(--gutter) 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.item [role="checkbox"] {
+  margin-left: -11px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 4px;
+}
+
+.choices {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-left: 4px;
+}
+
+.title {
+  overflow: hidden;
+  font-size: var(--fs-body);
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.when {
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 120ms var(--ease-out);
+}
+
+.action:active {
+  opacity: 0.55;
+}
+
+.clear {
+  padding: 8px 0 12px;
+}
+
+.clearTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.clearAction {
+  margin-top: 8px;
+}
+
+/* Banners on Today: loud only when something needs a decision. */
+.banners {
+  display: grid;
+  gap: 8px;
+  padding: 16px var(--gutter) 0;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--signal) 9%, var(--surface));
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+.bannerText {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.bannerText strong {
+  font-weight: 600;
+}
+
+.bannerButton {
+  flex: none;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 120ms var(--ease-out);
+}
+
+.bannerButton:active {
+  opacity: 0.55;
+}

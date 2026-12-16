@@ -1,0 +1,15 @@
+.sparks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--signal) 70%, transparent);
+}

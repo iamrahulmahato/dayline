@@ -1,0 +1,90 @@
+.panel {
+  position: relative;
+}
+
+.section {
+  padding: 28px var(--gutter) 10px;
+  font-size: var(--fs-section);
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.panel > section:first-child .section {
+  padding-top: 20px;
+}
+
+.subtle {
+  padding: 24px var(--gutter) 0;
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  line-height: 18px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 40px var(--gutter) 24px;
+}
+
+.art {
+  margin: 0 0 4px -8px;
+  overflow: visible;
+}
+
+.artLine,
+.artFaint {
+  stroke: var(--signal);
+  stroke-linecap: round;
+}
+
+.artLine {
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--signal) 60%, transparent));
+}
+
+.artFaint {
+  stroke-width: 2px;
+  opacity: 0.35;
+}
+
+.artNode {
+  fill: var(--paper);
+  stroke: var(--ink-3);
+  stroke-width: 1.5px;
+}
+
+.artOrb {
+  fill: var(--signal);
+}
+
+.artDone {
+  fill: var(--signal);
+}
+
+.artCheck {
+  fill: none;
+  stroke: var(--on-signal);
+  stroke-width: 1.75px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.emptyTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-title);
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.emptyBody {
+  max-width: 34ch;
+  color: var(--ink-2);
+}
+
+.allClear {
+  padding: 36px var(--gutter) 8px;
+}

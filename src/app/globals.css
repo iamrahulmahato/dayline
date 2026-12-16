@@ -1,0 +1,236 @@
+/* Super To-Do design tokens and base styles. */
+
+:root {
+  --paper: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #141414;
+  --ink-2: #5e5e5b;
+  --ink-3: #9a9a95;
+  --line: #e4e2dc;
+  --signal: #ff5a1f;
+  --signal-ink: #c2410c;
+  /* Text on signal fills. #141414 in both themes keeps 4.5:1 or better. */
+  --on-signal: #141414;
+  --pressed: rgba(20, 20, 20, 0.05);
+  --scrim: rgba(20, 20, 20, 0.28);
+  --bar: rgba(246, 245, 241, 0.86);
+  --shadow-sheet: 0 -1px 0 rgba(20, 20, 20, 0.04), 0 -12px 40px rgba(20, 20, 20, 0.12);
+  --shadow-lift: 0 2px 6px rgba(20, 20, 20, 0.08), 0 10px 28px rgba(20, 20, 20, 0.14);
+  --shadow-toast: 0 6px 24px rgba(20, 20, 20, 0.18);
+
+  --font-ui: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+
+  --fs-meta: 13px;
+  --fs-body: 16px;
+  --fs-task: 17px;
+  --fs-section: 22px;
+  --fs-title: 34px;
+
+  --radius-control: 8px;
+  --radius-sheet: 14px;
+  --gutter: 20px;
+  --column: 560px;
+  --tap: 44px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /* Set from the visualViewport API while the keyboard is open. */
+  --kb: 0px;
+  --vvh: 100dvh;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+
+  /* Glow on the timeline, the focus ring, and the progress head. */
+  --glow-halo: 0.1;
+  --glow-mid: 0.26;
+  --glow-spot: 0.22;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e0e0d;
+    --surface: #161615;
+    --ink: #edece8;
+    --ink-2: #a3a29d;
+    --ink-3: #6e6d69;
+    --line: #262624;
+    --signal: #ff6a33;
+    --signal-ink: #ff6a33;
+    --pressed: rgba(237, 236, 232, 0.06);
+    --scrim: rgba(0, 0, 0, 0.55);
+    --bar: rgba(14, 14, 13, 0.86);
+    --shadow-sheet: 0 -1px 0 rgba(255, 255, 255, 0.04), 0 -12px 40px rgba(0, 0, 0, 0.6);
+    --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.6);
+    --shadow-toast: 0 6px 24px rgba(0, 0, 0, 0.6);
+    --glow-halo: 0.16;
+    --glow-mid: 0.42;
+    --glow-spot: 0.34;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0e0e0d;
+  --surface: #161615;
+  --ink: #edece8;
+  --ink-2: #a3a29d;
+  --ink-3: #6e6d69;
+  --line: #262624;
+  --signal: #ff6a33;
+  --signal-ink: #ff6a33;
+  --pressed: rgba(237, 236, 232, 0.06);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --bar: rgba(14, 14, 13, 0.86);
+  --shadow-sheet: 0 -1px 0 rgba(255, 255, 255, 0.04), 0 -12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.6);
+  --shadow-toast: 0 6px 24px rgba(0, 0, 0, 0.6);
+  --glow-halo: 0.16;
+  --glow-mid: 0.42;
+  --glow-spot: 0.34;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+  scroll-padding-top: 64px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+}
+
+input,
+textarea {
+  /* 16px stops iOS from zooming on focus. */
+  font-size: var(--fs-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--signal) 28%, transparent);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: calc(var(--safe-top) + 8px);
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

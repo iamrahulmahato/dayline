@@ -1,0 +1,23 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 28px;
+  min-height: 100dvh;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 24px) var(--gutter) calc(var(--safe-bottom) + 24px);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-title);
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  margin-top: 10px;
+  color: var(--ink-2);
+}

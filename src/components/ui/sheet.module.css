@@ -1,0 +1,113 @@
+.root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* A sheet that is animating out lets taps through to whatever is under it. */
+.root[data-closing] .scrim,
+.root[data-closing] .panel {
+  pointer-events: none;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--column);
+  max-height: calc(var(--vvh) - var(--safe-top) - 24px);
+  margin-bottom: var(--kb);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+  pointer-events: auto;
+  outline: none;
+}
+
+.grabber {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 28px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.grabber span {
+  width: 36px;
+  height: 3px;
+  background: var(--ink-3);
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 calc(var(--gutter) - 10px) 4px var(--gutter);
+  touch-action: none;
+}
+
+/* Sheets without a visible title keep the close button in the top corner. */
+.cornerClose {
+  position: absolute;
+  top: 6px;
+  right: calc(var(--gutter) - 12px);
+  z-index: 1;
+}
+
+.title {
+  font-size: var(--fs-section);
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px var(--gutter) calc(20px + var(--safe-bottom));
+}
+
+.panel[data-footer="true"] .body {
+  padding-bottom: 20px;
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 12px var(--gutter) calc(12px + var(--safe-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+:root[data-kb="open"] .footer,
+:root[data-kb="open"] .body {
+  padding-bottom: 12px;
+}
+
+.footer > * {
+  flex: 1 1 0;
+}
+
+/* Three buttons share 320px on a small phone: trim the side padding. */
+.footer:has(> :nth-child(3)) > * {
+  padding-inline: 10px;
+}

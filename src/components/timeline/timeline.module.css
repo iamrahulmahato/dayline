@@ -1,0 +1,454 @@
+/* The day as one glowing line. Positions come from timeline.tsx. */
+
+.timeline {
+  position: relative;
+  margin-top: 4px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Line layers: a wide faint halo, a soft glow, and a sharp core. */
+.halo,
+.glow,
+.core,
+.coreFuture,
+.flow,
+.segment,
+.planSegment,
+.branch,
+.connector,
+.overflowLine {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.halo {
+  stroke: var(--signal);
+  stroke-width: 18px;
+  opacity: var(--glow-halo);
+}
+
+.glow {
+  stroke: var(--signal);
+  stroke-width: 7px;
+  opacity: var(--glow-mid);
+}
+
+.core {
+  stroke: var(--signal);
+  stroke-width: 2.5px;
+}
+
+.coreFuture {
+  stroke: var(--signal);
+  stroke-width: 2px;
+  opacity: 0.4;
+}
+
+.flow {
+  stroke: var(--signal);
+  stroke-width: 2px;
+  stroke-dasharray: 2 14;
+  opacity: 0.9;
+}
+
+.segment {
+  stroke: var(--signal);
+  stroke-width: 7px;
+  opacity: 0.85;
+}
+
+.planSegment {
+  stroke: var(--signal);
+  stroke-width: 5px;
+  opacity: 0.28;
+}
+
+.connector {
+  stroke: var(--line);
+  stroke-width: 1.5px;
+}
+
+.branch {
+  stroke: var(--signal-ink);
+  stroke-width: 1.75px;
+}
+
+.overflowLine {
+  stroke: var(--signal-ink);
+  stroke-width: 2px;
+  stroke-dasharray: 3 7;
+  opacity: 0.7;
+}
+
+.tick {
+  stroke: var(--line);
+  stroke-width: 1.5px;
+}
+
+.node,
+.nodeDone,
+.nodePlanned,
+.nodeOverdue,
+.nodeOverflow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.node {
+  fill: var(--paper);
+  stroke: var(--signal);
+  stroke-width: 2.5px;
+}
+
+.nodeDone {
+  fill: var(--signal);
+}
+
+.nodeCheck {
+  fill: none;
+  stroke: var(--on-signal);
+  stroke-width: 1.75px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nodePlanned {
+  fill: var(--paper);
+  stroke: var(--ink-2);
+  stroke-width: 1.5px;
+  stroke-dasharray: 2.5 2.5;
+}
+
+.nodeOverdue {
+  fill: var(--paper);
+  stroke: var(--signal-ink);
+  stroke-width: 2px;
+}
+
+.nodeOverflow {
+  fill: var(--paper);
+  stroke: var(--ink-3);
+  stroke-width: 1.5px;
+}
+
+.nowCore {
+  fill: var(--signal);
+}
+
+.nowRing {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.5px;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.comet {
+  fill: var(--signal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow {
+    animation: flow 1.4s linear infinite;
+  }
+
+  .nowRing {
+    animation: pulse 2.4s var(--ease-out) infinite;
+  }
+
+  .branch {
+    animation: flicker 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  54% {
+    opacity: 0.45;
+  }
+}
+
+/* Labels on the left. Decorative: each card says its own time. */
+.hour {
+  position: absolute;
+  left: var(--gutter);
+  width: 40px;
+  margin-top: -9px;
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.nowLabel {
+  position: absolute;
+  left: calc(var(--gutter) - 8px);
+  width: 48px;
+  margin-top: -9px;
+  padding: 0 2px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--signal-ink);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.nowRule {
+  position: absolute;
+  left: 84px;
+  right: var(--gutter);
+  height: 1px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--signal) 55%, transparent), transparent 80%);
+}
+
+.endLabel {
+  position: absolute;
+  left: var(--gutter);
+  width: 52px;
+  margin-top: -9px;
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  line-height: 18px;
+  text-align: right;
+}
+
+.zone {
+  position: absolute;
+  left: 100px;
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 44px;
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.zoneOver {
+  color: var(--signal-ink);
+}
+
+.zoneButton {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 120ms var(--ease-out);
+}
+
+.zoneButton:active {
+  opacity: 0.6;
+}
+
+/* Cards */
+.cards {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: absolute;
+  left: 100px;
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 64px;
+  padding: 0 6px 0 2px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.card > [role="checkbox"] {
+  margin-left: 0;
+}
+
+.card[data-kind="planned"] {
+  background: transparent;
+  box-shadow: none;
+  outline: 1.5px dashed color-mix(in srgb, var(--ink-3) 70%, transparent);
+  outline-offset: -1.5px;
+}
+
+.card[data-kind="overdue"],
+.card[data-kind="earlier"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal-ink) 45%, transparent);
+}
+
+.card[data-kind="overflow"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.card[data-kind="done"] {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Done cards step back through the check, not the text: their text stays ink-2 for AA. */
+.card[data-kind="done"] > [role="checkbox"] {
+  opacity: 0.6;
+}
+
+.card[data-next="true"] {
+  /* Solid, so the "now" rule doesn't run through the task to do next. */
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--signal) 80%, transparent),
+    0 0 26px -8px color-mix(in srgb, var(--signal) 70%, transparent);
+  outline: none;
+}
+
+.cardBody {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 52px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardBody:active {
+  opacity: 0.7;
+}
+
+.cardTime {
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card[data-kind="overdue"] .cardTime,
+.card[data-kind="earlier"] .cardTime {
+  color: var(--signal-ink);
+  font-weight: 500;
+}
+
+.card[data-next="true"] .cardTime {
+  color: var(--signal-ink);
+  font-weight: 600;
+}
+
+.cardTitle {
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card[data-kind="done"] .cardTitle {
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+
+.cardAction {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 120ms var(--ease-out);
+}
+
+.cardAction:active {
+  opacity: 0.55;
+}
+
+.cardAction[data-tone="start"] {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  padding: 0;
+  color: var(--signal-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 45%, transparent);
+}
+
+.empty {
+  position: absolute;
+  left: 100px;
+  right: var(--gutter);
+}
+
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
+
+.emptyBody {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.clear {
+  position: absolute;
+  left: 100px;
+  right: var(--gutter);
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
