@@ -2,7 +2,9 @@
 
 A calm, mobile-first to-do list that lays your day out on a timeline and reminds you on time, by phone notification or Telegram, until each task is done. It installs from the browser as an app on Android and iPhone.
 
-To put it online, follow [SETUP.md](SETUP.md).
+**Live app:** https://super-todo-ten.vercel.app. Sign in with ID `demo` and password `demo1234`, or tap **Create an account**.
+
+To put your own copy online, follow [SETUP.md](SETUP.md).
 
 ## What it does
 
