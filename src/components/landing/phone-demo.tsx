@@ -36,7 +36,7 @@ export function Notification() {
     <div className={styles.notification} aria-hidden="true">
       <div className={styles.notificationHead}>
         <LogoMark size={16} />
-        <span>Super To-Do</span>
+        <span>Dayline</span>
         <span className={styles.notificationTime}>now</span>
       </div>
       <p className={styles.notificationTitle}>Call the dentist</p>

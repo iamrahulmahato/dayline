@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/today",
-    name: "Super To-Do",
-    short_name: "To-Do",
-    description: "A calm to-do list that reminds you on time.",
+    name: "Dayline",
+    short_name: "Dayline",
+    description: "Your whole day on one line. Plans your day and reminds you until each task is done.",
     start_url: "/today",
     scope: "/",
     display: "standalone",
@@ -20,6 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: "Today", url: "/today", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Timeline", url: "/timeline", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "Upcoming", url: "/upcoming", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
     ],
   };

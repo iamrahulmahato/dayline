@@ -309,3 +309,23 @@
   font-size: var(--fs-body);
   font-variant-numeric: tabular-nums;
 }
+
+/* Add to calendar: two equal buttons, then a one-line reason. */
+.calendarRow {
+  display: flex;
+  gap: 8px;
+}
+
+.calendarRow > * {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 12px;
+  text-decoration: none;
+}
+
+.calendarNote {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  line-height: 18px;
+}

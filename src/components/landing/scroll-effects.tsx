@@ -2,7 +2,7 @@
 
 import { m, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, type ReactNode } from "react";
-import { BellIcon, FlameIcon, MicIcon, MoonIcon, PlayIcon, SendIcon } from "@/components/icons";
+import { BellIcon, CalendarIcon, FlameIcon, MicIcon, MoonIcon, PlayIcon, SendIcon } from "@/components/icons";
 import styles from "./landing.module.css";
 
 /**
@@ -34,7 +34,7 @@ export function TimelineReveal({ children }: { children: ReactNode }) {
   );
 }
 
-type FeatureIconName = "mic" | "bell" | "play" | "moon" | "flame" | "send";
+export type FeatureIconName = "mic" | "bell" | "play" | "moon" | "flame" | "send" | "calendar";
 
 const ICONS: Record<FeatureIconName, ReactNode> = {
   mic: <MicIcon />,
@@ -43,6 +43,7 @@ const ICONS: Record<FeatureIconName, ReactNode> = {
   moon: <MoonIcon />,
   flame: <FlameIcon />,
   send: <SendIcon />,
+  calendar: <CalendarIcon />,
 };
 
 // Each icon does its own small thing once, when it scrolls fully into view,
@@ -54,6 +55,7 @@ const MOVES: Record<FeatureIconName, { keyframes: Record<string, number[]>; orig
   moon: { keyframes: { rotate: [0, -32, 8, 0] }, origin: "50% 50%", duration: 0.9 },
   flame: { keyframes: { scaleY: [1, 1.25, 0.9, 1.12, 1], scaleX: [1, 0.92, 1.04, 0.97, 1] }, origin: "50% 90%", duration: 0.9 },
   send: { keyframes: { x: [0, 14, -14, 0], y: [0, -14, 14, 0], opacity: [1, 0, 0, 1] }, origin: "50% 50%", duration: 0.8 },
+  calendar: { keyframes: { y: [0, -6, 0, -3, 0] }, origin: "50% 100%", duration: 0.7 },
 };
 
 export function FeatureIcon({ name }: { name: FeatureIconName }) {

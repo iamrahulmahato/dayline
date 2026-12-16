@@ -1,0 +1,362 @@
+/* Hero background: thin lines that branch like a day does. */
+.strands {
+  position: absolute;
+  inset: -40px calc(-1 * var(--gutter)) 0;
+  width: calc(100% + 2 * var(--gutter));
+  height: calc(100% + 40px);
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 85%);
+}
+
+.strand {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.25px;
+  stroke-linecap: round;
+  opacity: 0.16;
+}
+
+.strandFlow {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 2 26;
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strandFlow {
+    animation: strand-flow 2.4s linear infinite;
+  }
+}
+
+@keyframes strand-flow {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+
+.strandNode {
+  fill: var(--paper);
+  stroke: var(--signal);
+  stroke-width: 2px;
+}
+
+/* Numbers that count up. */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: var(--radius-sheet);
+  background: var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px 16px;
+  background: var(--surface);
+}
+
+.statValue {
+  color: var(--signal-ink);
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* The quick-add bar, typing by itself. */
+.typeDemo {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: var(--radius-sheet);
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 24px 48px -28px rgba(20, 20, 20, 0.35);
+}
+
+.typeChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.typeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--signal) 12%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 45%, transparent);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.typeChipDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.typeBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink-2);
+}
+
+.typeBar > svg {
+  flex: none;
+}
+
+.typeText {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 13px 0;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 20px;
+  margin-left: 1px;
+  vertical-align: -4px;
+  background: var(--signal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caret {
+    animation: caret 1s steps(1) infinite;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.typeResult {
+  min-height: 60px;
+}
+
+.typeRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.typeRing {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--signal-ink);
+}
+
+.typeRowText {
+  display: grid;
+  min-width: 0;
+}
+
+.typeRowTitle {
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 24px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.typeRowMeta {
+  color: var(--signal-ink);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dayline next to most to-do lists. */
+.compareWrap {
+  margin: 28px calc(-1 * var(--gutter)) 0;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+}
+
+.compare {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+}
+
+.compare th,
+.compare td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.compare thead th {
+  padding-top: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.compare tbody th {
+  padding-left: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+}
+
+.compare thead .usHead {
+  color: var(--signal-ink);
+  font-weight: 700;
+}
+
+.usCell {
+  width: 30%;
+  background: color-mix(in srgb, var(--signal) 7%, transparent);
+}
+
+.compare td:last-child {
+  width: 26%;
+}
+
+.yes {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.no {
+  color: var(--ink-2);
+  font-size: 18px;
+}
+
+.cellText {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.usCell .cellText {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Phones: a bar at the bottom once the hero's buttons are gone. */
+.mobileCta {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + var(--safe-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius-sheet);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: saturate(1.3) blur(14px);
+  backdrop-filter: saturate(1.3) blur(14px);
+  box-shadow: var(--shadow-toast);
+}
+
+.mobileCta > a {
+  flex: none;
+  text-decoration: none;
+}
+
+.mobileCtaText {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mobileCtaText svg {
+  flex: none;
+  color: var(--signal-ink);
+}
+
+@media (min-width: 768px) {
+  .mobileCta {
+    display: none;
+  }
+}
+
+/* Wide screens: the lines live on the phone's side, clear of the text. */
+@media (min-width: 960px) {
+  .strands {
+    -webkit-mask-image: linear-gradient(to right, transparent 38%, #000 70%);
+    mask-image: linear-gradient(to right, transparent 38%, #000 70%);
+  }
+}
+
+/* Phones: fainter, so the headline reads first. */
+@media (max-width: 959px) {
+  .strand {
+    opacity: 0.1;
+  }
+
+  .strandFlow {
+    opacity: 0.22;
+  }
+}

@@ -1,7 +1,7 @@
 import type { ReactNode, SVGProps } from "react";
 
 /**
- * Super To-Do icon set. Drawn on a 24px grid with a 1.5px stroke, round caps
+ * Dayline icon set. Drawn on a 24px grid with a 1.5px stroke, round caps
  * and joins, in currentColor. Decorative by default (aria-hidden); give the
  * surrounding control the accessible name.
  */

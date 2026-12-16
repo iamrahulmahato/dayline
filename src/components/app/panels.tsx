@@ -2,6 +2,7 @@
 
 import { TOP_LIMIT } from "@/lib/tasks";
 import { AllClear, EmptyState } from "./empty-state";
+import { NextUp } from "./next-up";
 import styles from "./lists.module.css";
 import { useDoneGroups, useTodayView, useUpcomingGroups } from "./store";
 import { TaskList, type RowHandlers } from "./task-list";
@@ -9,12 +10,17 @@ import { TodayBanners } from "./today-banners";
 import { WeekStats } from "./week-stats";
 import { TopThree } from "./top-three";
 
-export function TodayPanel({ onReview, ...handlers }: RowHandlers & { onReview: () => void }) {
+export function TodayPanel({
+  onReview,
+  onFocus,
+  ...handlers
+}: RowHandlers & { onReview: () => void; onFocus: (id: string) => void }) {
   const view = useTodayView();
   if (view.total === 0) return <EmptyState kind="today" />;
   const hasTop = view.top.length > 0;
   return (
     <div className={styles.panel}>
+      <NextUp onOpen={handlers.onOpen} onFocus={onFocus} />
       <TodayBanners onReview={onReview} />
       {hasTop ? (
         <section aria-labelledby="top-heading">

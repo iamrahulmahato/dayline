@@ -12,7 +12,7 @@ export default function LoginPage() {
     <main className={styles.screen}>
       <Link href="/" className={styles.brand}>
         <LogoMark size={28} />
-        Super To-Do
+        Dayline
       </Link>
       <div className={styles.preview}>
         <SampleRows />

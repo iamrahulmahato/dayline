@@ -3,16 +3,17 @@ import Link from "next/link";
 import { ChevronDownIcon } from "@/components/icons";
 import { HeroVisual } from "@/components/landing/hero-visual";
 import { StoryMoment } from "@/components/landing/phone-demo";
-import { FeatureIcon, TimelineReveal } from "@/components/landing/scroll-effects";
+import { FeatureIcon, TimelineReveal, type FeatureIconName } from "@/components/landing/scroll-effects";
+import { CompareTable, HeroStrands, MobileCta, StatsStrip, TypeDemo } from "@/components/landing/showcase";
 import styles from "@/components/landing/landing.module.css";
-import { LogoMark } from "@/components/logo";
+import { Wordmark } from "@/components/logo";
 import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-rows";
 import { Timeline } from "@/components/timeline/timeline";
 import controlStyles from "@/components/ui/controls.module.css";
 import { nextUp, planDay } from "@/lib/plan";
 
 export const metadata: Metadata = {
-  title: { absolute: "Super To-Do: plans your day, reminds you on time" },
+  title: { absolute: "Dayline: your whole day on one line" },
   alternates: { canonical: "/" },
 };
 
@@ -51,7 +52,12 @@ const SAMPLE_DAY = planDay(
   { startMinutes: 8 * 60, endMinutes: 13 * 60 },
 );
 
-const FEATURES: { icon: Parameters<typeof FeatureIcon>[0]["name"]; title: string; body: string }[] = [
+const FEATURES: { icon: FeatureIconName; title: string; body: string }[] = [
+  {
+    icon: "calendar",
+    title: "Rings with the internet off",
+    body: "Tap Add to calendar on any task. Your phone's own calendar keeps the alarm, so it rings on time even on a plane.",
+  },
   {
     icon: "mic",
     title: "Type it the way you'd say it",
@@ -107,7 +113,7 @@ const FAQ = [
   },
   {
     q: "Does it work offline?",
-    a: "It opens offline, but changes need a connection. If a change can't be saved, it's undone on screen and you can retry with one tap.",
+    a: "It opens offline, and Add to calendar puts a task's alarm in your phone's own calendar, which rings without internet. Changes to the list need a connection; if one can't be saved, it's undone on screen and you can retry with one tap.",
   },
   {
     q: "Can I use it on my computer too?",
@@ -119,9 +125,8 @@ export default function LandingPage() {
   return (
     <div className={styles.page}>
       <header className={styles.bar}>
-        <Link href="/" className={styles.brand} aria-label="Super To-Do home">
-          <LogoMark size={28} />
-          Super To-Do
+        <Link href="/" className={styles.brand} aria-label="Dayline home">
+          <Wordmark size={30} />
         </Link>
         <Link href="/today" className={styles.barLink}>
           Sign in
@@ -130,13 +135,18 @@ export default function LandingPage() {
 
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
+          <HeroStrands />
           <div className={styles.heroText}>
+            <p className={styles.heroBadge}>
+              <span className={styles.heroBadgeDot} />
+              New: reminders that ring with the internet off
+            </p>
             <h1 id="hero-title" className={styles.heroTitle}>
-              Your day, on one calm page.
+              Your whole day on <span className={styles.heroAccent}>one line.</span>
             </h1>
             <p className={styles.heroBody}>
-              Super To-Do is a to-do list for your phone. It lays today out on a timeline, reminds you by notification
-              or Telegram until each task is done, and stays quiet the rest of the time.
+              Dayline is the to-do list that plans your day for you. It fits your tasks into a glowing timeline, keeps
+              reminding you until each one is done, and stays quiet the rest of the time.
             </p>
             <div className={styles.actions}>
               <Link href="/today" className={[controlStyles.button, controlStyles.signal].join(" ")}>
@@ -148,6 +158,42 @@ export default function LandingPage() {
             </div>
           </div>
           <HeroVisual plan={SAMPLE_DAY} />
+        </section>
+
+        <section className={styles.section} aria-labelledby="numbers-title">
+          <p className={styles.eyebrow}>In numbers</p>
+          <h2 id="numbers-title" className={styles.sectionTitle}>
+            Built to get things done, not to collect them.
+          </h2>
+          <StatsStrip />
+        </section>
+
+        <section className={styles.section} aria-labelledby="only-title">
+          <p className={styles.eyebrow}>Only in Dayline</p>
+          <h2 id="only-title" className={styles.sectionTitle}>
+            What other lists leave to you.
+          </h2>
+          <p className={styles.sectionLede}>
+            Most lists store your tasks and wait. Dayline plans when to do them, follows up until they&apos;re done, and
+            tidies up what&apos;s left at night.
+          </p>
+          <CompareTable />
+        </section>
+
+        <section className={styles.section} aria-labelledby="type-title">
+          <div className={styles.split}>
+            <div>
+              <p className={styles.eyebrow}>Capture</p>
+              <h2 id="type-title" className={styles.sectionTitle}>
+                Type it the way you&apos;d say it.
+              </h2>
+              <p className={styles.sectionLede}>
+                The day, the time, how long it takes, and how important it is, read straight from your words. This
+                demo runs on the same parser as the app. Or tap the mic and just say it.
+              </p>
+            </div>
+            <TypeDemo />
+          </div>
         </section>
 
 
@@ -219,7 +265,7 @@ export default function LandingPage() {
               <ol className={styles.steps}>
                 <li>Open this page in Chrome.</li>
                 <li>Tap the menu (three dots), then Add to Home screen, or Install app.</li>
-                <li>Open Super To-Do from your Home screen and sign in with your ID and password.</li>
+                <li>Open Dayline from your Home screen and sign in with your ID and password.</li>
                 <li>Open Settings (your initials, top right) and turn on Phone notifications.</li>
               </ol>
             </div>
@@ -229,7 +275,7 @@ export default function LandingPage() {
               <ol className={styles.steps}>
                 <li>Open this page in Safari.</li>
                 <li>Tap Share, then Add to Home Screen, then Add.</li>
-                <li>Open Super To-Do from your Home Screen and sign in with your ID and password.</li>
+                <li>Open Dayline from your Home Screen and sign in with your ID and password.</li>
                 <li>Open Settings, tap Turn on next to Phone notifications, then Allow.</li>
               </ol>
             </div>
@@ -256,7 +302,7 @@ export default function LandingPage() {
 
         <section className={styles.final} aria-labelledby="final-title">
           <h2 id="final-title" className={styles.sectionTitle}>
-            Plan today in a minute.
+            Put your day on one line.
           </h2>
           <p className={styles.sectionLede}>Pick an ID and a password. Your first list is one line away.</p>
           <div className={styles.actions}>
@@ -267,7 +313,8 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className={styles.footer}>Super To-Do. Made to be opened many times a day, and closed quickly.</footer>
+      <footer className={styles.footer}>Dayline. Made to be opened many times a day, and closed quickly.</footer>
+      <MobileCta />
     </div>
   );
 }

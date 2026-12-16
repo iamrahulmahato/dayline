@@ -1,4 +1,4 @@
-/* Super To-Do service worker: reminders, notification buttons, offline page. */
+/* Dayline service worker: reminders, notification buttons, offline page. */
 
 const VERSION = "v1";
 const STATIC_CACHE = `st-static-${VERSION}`;
@@ -64,9 +64,9 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "Super To-Do", body: event.data ? event.data.text() : "" };
+    data = { title: "Dayline", body: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "Super To-Do";
+  const title = data.title || "Dayline";
   const options = {
     body: data.body || "",
     tag: data.tag || undefined,

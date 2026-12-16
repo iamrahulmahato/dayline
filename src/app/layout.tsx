@@ -11,22 +11,22 @@ const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", disp
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
 
 const description =
-  "A calm to-do list for your phone. It plans your day on a timeline and reminds you on time, by notification or Telegram.";
+  "Dayline puts your whole day on one glowing line. It plans your free time, reminds you until each task is done, and works with your phone's calendar offline.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl()),
-  title: { default: "Super To-Do", template: "%s · Super To-Do" },
+  title: { default: "Dayline", template: "%s · Dayline" },
   description,
-  applicationName: "Super To-Do",
-  appleWebApp: { capable: true, title: "Super To-Do", statusBarStyle: "default" },
+  applicationName: "Dayline",
+  appleWebApp: { capable: true, title: "Dayline", statusBarStyle: "default" },
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
-    siteName: "Super To-Do",
-    title: "Super To-Do",
+    siteName: "Dayline",
+    title: "Dayline",
     description,
   },
-  twitter: { card: "summary_large_image", title: "Super To-Do", description },
+  twitter: { card: "summary_large_image", title: "Dayline", description },
 };
 
 export const viewport: Viewport = {

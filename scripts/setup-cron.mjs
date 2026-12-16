@@ -13,7 +13,7 @@ if (!env.CRON_SECRET) {
   process.exit(1);
 }
 if (!base.startsWith("https://")) {
-  console.error(`Set APP_URL in ${file} to the app's address, like https://super-todo.vercel.app`);
+  console.error(`Set APP_URL in ${file} to the app's address, like https://super-todo-ten.vercel.app`);
   process.exit(1);
 }
 console.log("cron-job.org settings:");

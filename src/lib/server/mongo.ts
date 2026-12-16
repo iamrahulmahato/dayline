@@ -89,7 +89,7 @@ const cache: Cache = (holder.__superTodoMongo ??= { client: null, db: null, read
 function connect(): Promise<Db> {
   if (!cache.db) {
     const client = new MongoClient(mongoUri(), {
-      appName: "super-todo",
+      appName: "dayline",
       maxPoolSize: 10,
       serverSelectionTimeoutMS: 8000,
     });

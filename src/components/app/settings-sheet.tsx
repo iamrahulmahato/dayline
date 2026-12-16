@@ -91,7 +91,7 @@ const PUSH_NOTE: Record<PushState, string> = {
   loading: "Checking this device",
   unavailable: "Not set up on this server yet",
   unsupported: "This browser can't show notifications",
-  "needs-install": "Add Super To-Do to your Home Screen first, then turn this on from there",
+  "needs-install": "Add Dayline to your Home Screen first, then turn this on from there",
   denied: "Blocked. Allow notifications for this site in your browser settings",
   off: "Off on this device",
   on: "On for this device",
@@ -411,7 +411,7 @@ function SettingsBody() {
       </div>
 
       <p className={styles.footnote}>
-        Super To-Do. <Link href="/">About this app</Link>
+        Dayline. <Link href="/">About this app</Link>
       </p>
     </>
   );

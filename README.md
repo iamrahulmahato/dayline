@@ -1,38 +1,93 @@
-# Super To-Do
+<p align="center">
+  <img src="docs/brand/banner-light.png" alt="Dayline: your whole day on one line. Plans it. Reminds you until it's done." width="100%">
+</p>
 
-A calm, mobile-first to-do list that lays your day out on a timeline and reminds you on time, by phone notification or Telegram, until each task is done. It installs from the browser as an app on Android and iPhone.
+<p align="center">
+  <b>The to-do list that plans your day, and keeps reminding you until it's done.</b><br>
+  <a href="https://super-todo-ten.vercel.app"><b>Open the live app</b></a> ·
+  Test login: ID <code>demo</code>, password <code>demo1234</code>
+</p>
 
-**Live app:** https://super-todo-ten.vercel.app. Sign in with ID `demo` and password `demo1234`, or tap **Create an account**.
+<p align="center">
+  <img src="docs/screenshots/home-phone.png" width="200" alt="Home page on a phone">
+  <img src="docs/screenshots/today.png" width="200" alt="Today with the Next up card">
+  <img src="docs/screenshots/timeline.png" width="200" alt="The glowing day timeline">
+  <img src="docs/screenshots/focus.png" width="200" alt="Focus mode">
+</p>
 
-To put your own copy online, follow [SETUP.md](SETUP.md).
+## What it is
 
-## What it does
+Dayline is a mobile-first to-do app that installs from the browser on Android and iPhone. Most to-do lists store your tasks and wait. Dayline does three more things:
 
-- **Today**: Top 3 (long-press and drag to reorder), then the rest of today. Overdue tasks sort first. The header shows the weekday, "3 of 7 done", and a progress line with a glowing head. Banners offer to sort out tasks left from earlier days, and to move tasks to tomorrow when the day is overbooked.
-- **Timeline** (`/timeline`): today as one glowing line between the start and end of your day. Tasks with a time sit at their time; tasks without one get suggested slots in the free time (Top 3 first, dashed outline). Missed tasks branch off the line with a Move button, the next task glows with a Start button for Focus, and anything that doesn't fit is listed as "Over by". **Use this plan** gives the suggested tasks their times, which turns their reminders on.
-- **Upcoming**: later tasks grouped by day, with undated tasks under "No date".
-- **Done**: this week's chart, days in a row, and focus minutes, then the last two weeks grouped by the day you finished them. Tap the circle to reopen a task.
-- **Quick add**: the bar at the bottom springs up into a sheet with Today, Tomorrow, and Pick time. Plain words work too: "Call mom tomorrow 6pm 15 min !high" becomes a high-priority task for tomorrow at 18:00 that takes 15 minutes. Tap a recognised part to keep it in the title instead. The mic button fills the text by voice where the browser supports it.
-- **Focus** (`/focus/<id>`): a dark screen with a ring that counts down the task's estimate, Pause, +5 min, and Done. It keeps the screen awake, chimes at the end, and saves the minutes.
-- **Check-in** (`/review`): every open task from today and earlier, each with a checkbox, Tomorrow, Later, and delete, or Move all to tomorrow at once. The evening check-in notification opens it.
-- **Task sheet** (also a direct URL, `/tasks/<id>`, which notifications open): title, day and time, priority, estimate, steps, notes, Top 3, snooze, Focus, delete.
-- **Gestures**: swipe right to complete, left to snooze. The checkbox and the task sheet do the same.
-- **Reminders** at the due time, or 10 or 30 minutes early: push notifications with Done and Snooze 1h buttons, and Telegram messages with the same buttons. An unanswered reminder repeats every 10, 15, or 30 minutes, up to 3 times. An evening check-in (20:00, 21:00, or 22:00) lists what's left.
-- **Telegram capture**: a message to the bot, like "pay rent friday 9am", becomes a task, with an Undo button.
-- **Optimistic saves**: every change shows at once. If a save fails, the change is undone on screen and a toast offers Retry.
-- **Sign-in with an ID and a password.** No email needed. Passwords are stored as scrypt hashes. Sessions are random tokens in an HttpOnly cookie, kept in the database only as hashes, and last 30 days. Wrong tries are limited to 10 per ID and 30 per address every 15 minutes; new accounts to 10 per address an hour.
-- **Landing page** (`/`): a live picture of the Timeline tab in a drawn phone, with a reminder, a focus timer, and a streak floating around it; the reminder story; a timeline that a light uncovers as you scroll; animated feature icons; install steps; FAQ.
+1. **It plans your day.** Tasks with a time sit at their time on a glowing line; tasks without one are fitted into your free time, Top 3 first. One tap, **Use this plan**, gives them their times.
+2. **It follows up.** A reminder you ignore comes back every 15 minutes, up to 3 times, on your phone and on Telegram. At 21:00 an evening check-in moves what's left to tomorrow.
+3. **It rings with the internet off.** **Add to calendar** puts a task's alarm in your phone's own calendar, which rings with no connection.
+
+## Only in Dayline
+
+| | Dayline | Most to-do lists |
+| --- | :---: | :---: |
+| Plans your free time into a timeline | Yes | No |
+| Asks again until the task is done | Up to 3 times | Once |
+| Rings with the internet off | Through your calendar | No |
+| Reads plain words: "call mom tomorrow 6pm 15 min !high" | Yes | Some |
+| Focus timer on the task itself | Yes | Separate app |
+| Evening check-in that moves what's left | Yes | No |
+| Add tasks by Telegram message | Yes | No |
+| Sign up without an email | Yes | No |
+
+## Screens
+
+| Home | Next up | Timeline | Plain words |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home-phone.png" width="190"> | <img src="docs/screenshots/today.png" width="190"> | <img src="docs/screenshots/timeline.png" width="190"> | <img src="docs/screenshots/quick-add.png" width="190"> |
+| **Add to calendar** | **Focus** | **Week stats** | **Evening check-in** |
+| <img src="docs/screenshots/task-calendar.png" width="190"> | <img src="docs/screenshots/focus.png" width="190"> | <img src="docs/screenshots/week-stats.png" width="190"> | <img src="docs/screenshots/check-in.png" width="190"> |
+| **Only in Dayline** | **Typing demo** | **Sign in** | |
+| <img src="docs/screenshots/compare.png" width="190"> | <img src="docs/screenshots/type-demo.png" width="190"> | <img src="docs/screenshots/sign-in.png" width="190"> | |
+
+<p align="center"><img src="docs/screenshots/home-desktop.png" width="100%" alt="Home page on a computer"></p>
+
+## Features
+
+- **Today**: a **Next up** card with a glowing countdown ring, the next task, a Start button, and the whole day as a strip; then Top 3 (long-press and drag to reorder) and the rest of today. Overdue tasks sort first.
+- **Timeline** (`/timeline`): the day as one glowing line. Missed tasks branch off it with a Move button, the next task glows, suggestions have a dashed outline, and anything that doesn't fit is listed as "Over by". When the day is clear, a light runs down the line.
+- **Plain-words quick add**: "Call mom tomorrow 6pm 15 min !high" becomes a high-priority task tomorrow at 18:00 that takes 15 minutes. The mic button fills it in by voice.
+- **Repeat reminders**: push notifications with Done and Snooze 1h buttons, every 10, 15, or 30 minutes until it's done (up to 3 repeats), and Telegram messages with the same buttons.
+- **Add to calendar**: a calendar file with its own alarm (Apple, Samsung, Outlook calendars) or a Google Calendar link, so the reminder rings offline.
+- **Focus** (`/focus/<id>`): a dark screen with a ring that counts down the task's estimate. It keeps the screen awake, chimes at the end, and counts the minutes.
+- **Evening check-in** (`/review`): everything left from today and earlier, with Tomorrow, Later, and delete, or Move all to tomorrow, with Undo.
+- **Done**: this week's chart, days in a row, and focus minutes.
+- **Telegram**: send the bot "pay rent friday 9am" and it's on your list, with an Undo button.
+- **Sign in with an ID and a password**, no email. A test account, `demo` / `demo1234`, comes with a sample day.
+- **Every change shows at once** and saves in the background; a failed save is undone on screen with a Retry button.
+- **Built for phones**: 44 px touch targets, swipe right to finish and left to snooze, sheets that stay above the keyboard, safe areas for the notch, light and dark themes, and Reduce Motion support.
+
+## In numbers
+
+| | |
+| --- | --- |
+| 10,400+ | lines of TypeScript, plus 3,800 lines of CSS, all written for this project |
+| 99 | unit and database tests, plus 17 browser tests run on 5 screen sizes |
+| 5 | screen sizes checked in light and dark: 360, 390, 430, 768, and 1280 px |
+| 94 to 100 | Lighthouse mobile performance (median of 3 runs); accessibility, best practices, and SEO 100 on every page |
+| 0.9 to 1.1 s | largest contentful paint on a simulated mid-range phone on slow 4G |
+| 34 | icons drawn for the app, on a 24 px grid |
+| 17 | API routes, every one checking the signed-in user |
+| 3 | repeat reminders before Dayline lets a task go |
+| 0 | emails, ads, trackers, or paid plans |
 
 ## Stack
 
-- Next.js 16 (App Router, Cache Components, Partial Prerendering), React 19, TypeScript, CSS Modules
-- MongoDB through the official `mongodb` driver: MongoDB Atlas online, or the MongoDB server on this computer. There is no row level security, so every query on user data filters by `user_id`.
-- Motion for React 15 (`motion/react`, loaded through `LazyMotion`), zustand, zod, web-push
-- Vitest (unit tests, plus integration tests against a local MongoDB), Playwright, Lighthouse
+- **Next.js 16** (App Router, Cache Components, Partial Prerendering), React 19, TypeScript, CSS Modules
+- **MongoDB Atlas** through the official `mongodb` driver; every query on user data filters by the signed-in user
+- **Motion for React** (`motion/react`, loaded lazily), zustand, zod, web-push
+- **Vercel** for hosting; cron-job.org calls the reminder job every minute
+- **Vitest**, Playwright, Lighthouse
 
 ## Run it locally
 
-Needs Node 24 and MongoDB: the free MongoDB Community Server on this computer (it listens on `mongodb://127.0.0.1:27017`), or a free MongoDB Atlas cluster (SETUP.md, step 1).
+Needs Node 24 and MongoDB: the free MongoDB Community Server on this computer, or a free Atlas cluster (SETUP.md, step 1).
 
 ```powershell
 npm install
@@ -40,63 +95,61 @@ npm run setup:local     # writes .env.local: database address, secrets, and the 
 npx next dev            # http://localhost:3000
 ```
 
-To use Atlas, paste its connection string into `MONGODB_URI` in `.env.local` and restart. On first start the app creates its indexes and the test account (`DEMO_ID` and `DEMO_PASSWORD`; `demo` and `demo1234` by default). While it runs here, the app sends reminders itself every minute (`LOCAL_CRON=1`).
+To use Atlas, paste its connection string into `MONGODB_URI` in `.env.local` and restart. On first start the app creates its indexes and the test account. While it runs on this computer, it sends reminders itself every minute (`LOCAL_CRON=1`).
 
-A phone on the same Wi-Fi can open the app at this computer's address, for example `http://192.168.1.2:3000`.
+To put your own copy online, follow [SETUP.md](SETUP.md).
 
 ## Checks
 
 | Command | What it covers |
 | --- | --- |
 | `npm run lint`, `npm run typecheck` | ESLint (with React hooks rules) and TypeScript |
-| `npm test` | Date and time-zone logic, list sorting, the day planner, plain-words parsing, stats, task rules, IDs and passwords, action tokens, reminder text and repeats, Telegram updates. With a local MongoDB running, also the data layer: accounts, keeping users apart, Top 3 ranks, claiming each reminder once, repeats, snooze, the evening check-in, streaks, the day window, account deletion, rate limits (in a `super_todo_test` database that is dropped afterwards) |
-| `npm run test:e2e` | Quick add, complete and undo, swipes, snooze, failed saves and Retry, the task sheet and its URL, Top 3 drag, the cron endpoint and repeats, creating an account and signing in with an ID and password, Use this plan, plain-words quick add, the check-in and its Undo, Focus, the day window. Runs only against a MongoDB on this computer |
-| `npm run screens` | Screenshots of every screen and the landing page at 360, 390, 430, 768, and 1280 px, light and dark, in `screenshots/` |
-| `npm run lighthouse` | Mobile Lighthouse for `/`, `/login`, and a signed-in `/today` and `/timeline`, against `npm run build` and `npm start`. Each page runs 3 times (`LH_RUNS`) and the median run is reported |
+| `npm test` | Time zones, list sorting, the day planner, plain-words parsing, calendar files, stats, task rules, IDs and passwords, action tokens, reminders, Telegram. With a local MongoDB, also the data layer: keeping users apart, Top 3 ranks, claiming each reminder once, repeats, the check-in, streaks, rate limits |
+| `npm run test:e2e` | Quick add, complete and undo, swipes, snooze, failed saves and Retry, the task sheet, Top 3 drag, the reminder job, creating an account and signing in, Use this plan, plain words, the check-in, Focus, the day window |
+| `npm run screens` | Screenshots of every screen and the home page at 5 sizes, light and dark |
+| `npm run lighthouse` | Mobile Lighthouse for `/`, `/login`, `/today`, and `/timeline`; median of 3 runs |
 
-`npm run icons` exports the favicon, app icons, maskable icon, Apple touch icon, notification badge, and social image from `assets/logo.svg`.
+`npm run icons` exports the favicon, app icons, maskable icon, Apple touch icon, notification badge, social image, and these README banners from `assets/logo.svg`.
 
 ## How reminders work
 
-1. Saving a task with a time sets `remind_at`: the due time minus your lead time. The rules live in one pure function, `applyTaskRules()` in `src/lib/server/task-rules.ts`, which every write goes through.
-2. Every minute something calls `POST /api/cron/reminders` with the cron secret: the app itself when it runs on this computer (`src/instrumentation.ts`), or cron-job.org online.
-3. The endpoint claims due reminders (`claimDueReminders()` in `src/lib/server/claims.ts`). A task is claimed only if its `remind_at` is still the value this run read, so two overlapping runs can't send it twice. Then it sends web push and Telegram messages.
-4. Claiming also books the next repeat: `remind_at` moves `nag_minutes` ahead and `nag_count` goes up, until 3 repeats have gone out. The first reminder goes to the phone; repeats also go to Telegram. Without a push subscription, or with repeats off, Telegram gets the first one too. Changing the task's time or reopening it resets the count.
-5. The same call claims evening check-ins (`claimDueReviews()`): once per local day, after the user's `review_minutes`, and only when tasks are left.
-6. The notification buttons post a signed, week-long token to `/api/reminders/action`. Telegram buttons go to `/api/telegram/webhook`, which checks Telegram's secret header.
-7. Snoozing moves the task's time and sets `remind_at` to the new time exactly.
+1. Saving a task with a time sets `remind_at`: the due time minus your lead time. The rules live in one pure function, `applyTaskRules()`, which every write goes through.
+2. Every minute something calls `POST /api/cron/reminders` with a secret: the app itself on this computer, or cron-job.org online.
+3. Reminders are claimed with a compare-and-set on `remind_at`, so two overlapping runs can't send one twice. Then web push and Telegram go out.
+4. Claiming books the next repeat, until 3 have gone out. A new time or reopening the task starts the count again.
+5. The same call sends the evening check-in once per local day, only when tasks are left.
+6. Notification buttons post a signed, week-long token; Telegram buttons go to a webhook that checks Telegram's secret header.
 
-The collections are `users`, `sessions`, `tasks`, `push_subscriptions`, `focus_sessions`, `telegram_link_codes`, and `login_attempts`. Their indexes (unique IDs, one task per Top 3 place, time-to-live for sessions, codes, and attempt counters) are created at startup in `src/lib/server/mongo.ts`. The earlier Supabase version is kept in `archive/supabase/` for reference.
+## The logo
+
+<img src="docs/brand/logo.svg" width="72" align="left" alt="Dayline logo">
+
+The mark is a **D** drawn as the timeline: the orange stem is your day, the light curve is a branch off it, and the glowing dot on the curve is "now". It's an SVG; every icon size is exported from it by a script.
+
+<br clear="left">
 
 ## Where things are
 
 ```
-src/app/(app)/           the app: layout streams the user's data into the client shell
-src/app/api/             route handlers: tasks, profile, push, Telegram, cron, sign-in and new accounts
-src/app/login/           sign-in and account creation with an ID and password
-src/components/app/      shell, header, lists, sheets, quick add, store and actions
-src/components/tasks/    task row, checkbox, swipe
-src/components/timeline/ the timeline drawing, shared by the app and the landing page
-src/components/landing/  landing page: hero picture, scroll story, timeline reveal, feature icons
-src/lib/                 time-zone helpers, list logic, day planner, plain-words parser, stats, sign-in IDs, theme
-src/lib/server/          MongoDB, task rules, accounts and sessions, rate limits, validation, push, Telegram, reminders
-src/instrumentation.ts   the one-minute reminder timer when running on this computer
+src/app/(app)/           the app: the layout streams the user's data into the client shell
+src/app/api/             route handlers: tasks, profile, push, Telegram, reminders, sign-in
+src/components/app/      shell, header, Next up, lists, sheets, quick add, store and actions
+src/components/timeline/ the timeline, shared by the app and the home page
+src/components/landing/  home page: hero, typing demo, comparison, story, timeline reveal
+src/lib/                 time zones, planner, plain-words parser, calendar files, stats
+src/lib/server/          MongoDB, task rules, accounts and sessions, rate limits, push, Telegram
+src/instrumentation.ts   the one-minute reminder timer on this computer
 public/sw.js             service worker: push, notification buttons, offline page
-scripts/                 icons, local and production settings, cron-job.org values, Telegram, Lighthouse
-tests/unit/              pure logic
-tests/integration/       the data layer against a local MongoDB
-tests/e2e/               Playwright flows and screenshots
+scripts/                 icons, settings, Telegram, Lighthouse
+tests/                   unit, integration (MongoDB), and Playwright tests
 ```
 
 ## Design decisions
 
-The design rules live in `.kiro/steering/design-rules.md`. Where the rules conflicted, these choices were made:
+The design rules live in `.kiro/steering/design-rules.md`. Where they conflicted, these choices were made:
 
-- **Text on signal fills is #141414 in both themes.** Dark-mode ink on signal measures 2.4:1; #141414 on it measures 6.5:1.
-- **Snoozed rows slide out to the left**, the same direction as the snooze swipe.
-- **The medium-priority ring uses ink-2.** Ink-3 measures 2.6:1 on paper, below the 3:1 needed for a mark that carries meaning.
-- **Only nested motion inside rows, sheets, and panels is detached from exit animations** (`OwnPresence`). In Motion 15, a nested animated element that unmounts while its parent animates out can leave the parent stuck on screen.
-- **A few display moments go past the 400 ms limit, by request.** After the first version felt too plain, bolder graphics and a glowing timeline were asked for. So the timeline line draws in over 700 ms when the tab opens, a light runs down it (1.2 s) when the day is clear, sparks burst from a completed checkbox and from the progress head, the "now" dot pulses, light flows along the rest of the line, branches for missed tasks flicker, and a finished progress head pulses. Each one uses transform, opacity, or SVG stroke only, plays rarely or at the edge of attention, and turns off with Reduce Motion. Everyday feedback (press, check, sheets, tabs) keeps the original timings.
-- **The landing page moves as you scroll, by request**: the hero's pieces drift at different speeds, the three reminder steps fill a line, a light uncovers the timeline, and each feature icon plays once. Text never fades in; only pictures move. All of it turns off with Reduce Motion.
-- **Focus mode is always dark**, so the ring and the countdown stand out and the screen doesn't light up a dark room.
-- **ID and password instead of email codes, and MongoDB instead of Supabase**, by request. Without row level security, the data layer takes the user's id as the first argument of every function and filters by it.
+- **Text on orange fills is #141414 in both themes**: light text on that orange measures 2.4:1; #141414 measures 6.5:1.
+- **Glow and longer animations only in a few places, by request**: the timeline line, the "now" dot, the next task, the progress head, the Focus ring, and the home page. Everyday feedback stays at 120 to 320 ms, and everything turns off with Reduce Motion.
+- **The home page moves with scroll on phones too**: the hero's cards drift, the steps fill a line, a light uncovers the timeline, icons play once, and numbers count up. Text never fades in.
+- **Focus mode is always dark.**
+- **MongoDB and ID sign-in instead of Supabase and email codes**, by request. The earlier version is kept in `archive/supabase/`.

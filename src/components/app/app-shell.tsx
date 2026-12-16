@@ -147,7 +147,7 @@ function AppFrame({ children }: { children: ReactNode }) {
           ? "Task"
           : TITLES[tab];
   useEffect(() => {
-    document.title = `${screenTitle} · Super To-Do`;
+    document.title = `${screenTitle} · Dayline`;
   }, [screenTitle]);
 
   const openTask = useCallback((id: string) => {
@@ -221,7 +221,7 @@ function AppFrame({ children }: { children: ReactNode }) {
             >
               <OwnPresence>
                 {tab === "today" ? (
-                  <TodayPanel {...handlers} onReview={openReview} />
+                  <TodayPanel {...handlers} onReview={openReview} onFocus={openFocus} />
                 ) : tab === "timeline" ? (
                   <TimelinePanel intro={navigated} onOpen={openTask} onSnooze={setSnoozeId} onFocus={openFocus} />
                 ) : tab === "upcoming" ? (

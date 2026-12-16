@@ -43,11 +43,11 @@ export type TelegramDeps = {
 export const COPY = {
   linked:
     "Connected. Reminders will arrive here with Done and Snooze 1h buttons. To add a task, send it as a message, like: Call mom tomorrow 6pm 15 min",
-  invalidLink: "That link has expired. Open Super To-Do, go to Settings, and tap Connect Telegram again.",
+  invalidLink: "That link has expired. Open Dayline, go to Settings, and tap Connect Telegram again.",
   welcome:
-    "This bot sends reminders from Super To-Do. To connect, open the app, go to Settings, and tap Connect Telegram.",
+    "This bot sends reminders from Dayline. To connect, open the app, go to Settings, and tap Connect Telegram.",
   disconnected: "Disconnected. Reminders won't come here anymore.",
-  notConnected: "This chat isn't connected to Super To-Do. Open the app, go to Settings, and tap Connect Telegram.",
+  notConnected: "This chat isn't connected to Dayline. Open the app, go to Settings, and tap Connect Telegram.",
   help: "Send a task as a message to add it, like: Call mom tomorrow 6pm 15 min. Tap Done or Snooze 1h on a reminder to update it.",
   gone: "This task is already done or was deleted.",
   failed: "Couldn't update the task. Try again from the app.",

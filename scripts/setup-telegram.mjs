@@ -37,13 +37,13 @@ await call("setWebhook", {
 });
 await call("setMyCommands", {
   commands: [
-    { command: "start", description: "Connect this chat to Super To-Do" },
+    { command: "start", description: "Connect this chat to Dayline" },
     { command: "stop", description: "Stop reminders in this chat" },
   ],
 });
-await call("setMyShortDescription", { short_description: "Reminders from Super To-Do, with Done and Snooze 1h buttons." });
+await call("setMyShortDescription", { short_description: "Reminders from Dayline, with Done and Snooze 1h buttons." });
 await call("setMyDescription", {
-  description: "This bot sends your Super To-Do reminders. To connect, open the app, go to Settings, and tap Connect Telegram.",
+  description: "This bot sends your Dayline reminders. To connect, open the app, go to Settings, and tap Connect Telegram.",
 });
 const info = await call("getWebhookInfo");
 console.log(`@${me.username} now sends updates to ${info.url}`);

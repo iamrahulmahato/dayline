@@ -17,6 +17,7 @@ import {
 import { Checkbox } from "@/components/tasks/checkbox";
 import { Button, Chip, Chips, IconButton, Segmented } from "@/components/ui/controls";
 import { Sheet } from "@/components/ui/sheet";
+import { canAddToCalendar, googleCalendarUrl, icsFileName, icsFor } from "@/lib/calendar";
 import { isOverdue, type Priority, type Step, type Task } from "@/lib/tasks";
 import {
   addDays,
@@ -269,6 +270,7 @@ function TaskEditor({ task, onDeleted }: { task: Task; onDeleted: () => void }) 
           ) : null}
         </div>
       ) : null}
+      {canAddToCalendar(task) ? <AddToCalendar task={task} /> : null}
 
       <div className={styles.group}>
         <p className={styles.label}>
@@ -434,5 +436,55 @@ function StepRow({ step, onChange, onRemove }: { step: Step; onChange: (s: Step)
         <CloseIcon size={20} />
       </IconButton>
     </li>
+  );
+}
+
+/**
+ * The phone's own calendar rings the alarm, so the reminder works even with
+ * the internet off. The file works with Apple, Samsung, and Outlook
+ * calendars; Google Calendar gets a link instead.
+ */
+function AddToCalendar({ task }: { task: Task }) {
+  const lead = useApp((s) => s.profile.remind_lead_minutes);
+  const now = useApp((s) => s.now);
+  const [saved, setSaved] = useState(false);
+
+  function download() {
+    const ics = icsFor(task, { leadMinutes: lead, appUrl: window.location.origin, now });
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = icsFileName(task);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    setSaved(true);
+  }
+
+  return (
+    <div className={styles.group}>
+      <p className={styles.label}>
+        <CalendarIcon size={16} />
+        Ring even when offline
+      </p>
+      <div className={styles.calendarRow}>
+        <Button variant="secondary" onClick={download}>
+          <CalendarIcon size={18} />
+          Calendar app
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={() => window.open(googleCalendarUrl(task, window.location.origin), "_blank", "noopener,noreferrer")}
+        >
+          Google Calendar
+        </Button>
+      </div>
+      <p className={styles.calendarNote} aria-live="polite">
+        {saved
+          ? "Open the downloaded file to add it. Your calendar keeps the alarm, so it rings without internet."
+          : "Your phone's calendar keeps the alarm, so this task rings on time even without internet."}
+      </p>
+    </div>
   );
 }

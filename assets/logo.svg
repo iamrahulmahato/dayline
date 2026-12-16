@@ -1,13 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Super To-Do mark: an ink circle with a check, and a signal dot for "something is due".
-       The dot sits in a notch cut out of the circle. Source for `npm run icons`. -->
-  <defs>
-    <mask id="notch">
-      <rect width="512" height="512" fill="#fff"/>
-      <circle cx="372" cy="146" r="74" fill="#000"/>
-    </mask>
-  </defs>
-  <circle class="disc" cx="236" cy="276" r="148" fill="#141414" mask="url(#notch)"/>
-  <path class="check" d="M170 280l46 46 92-100" fill="none" stroke="#F6F5F1" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="dot" cx="372" cy="146" r="60" fill="#FF5A1F"/>
+  <!-- Dayline mark: an ink tile with a "D" drawn as the timeline. The orange stem
+       is the day, the light curve is a branch off it, and the glowing dot is
+       "now". Source for `npm run icons`. -->
+  <rect class="tile" width="512" height="512" rx="116" fill="#141414"/>
+  <path class="bowl" d="M196 136H244A120 120 0 0 1 244 376H196" fill="none" stroke="#F6F5F1" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="stem" d="M196 136V376" fill="none" stroke="#FF5A1F" stroke-width="40" stroke-linecap="round"/>
+  <circle class="halo" cx="364" cy="256" r="58" fill="#FF5A1F" opacity="0.22"/>
+  <circle class="dot" cx="364" cy="256" r="34" fill="#FF5A1F" stroke="#141414" stroke-width="14"/>
 </svg>

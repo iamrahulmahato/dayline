@@ -1,4 +1,4 @@
-# Putting Super To-Do online
+# Putting Dayline online
 
 Everything runs on free plans: MongoDB Atlas (the database), Vercel (the app), and cron-job.org (the one-minute timer that sends reminders). You only do the parts that need your own accounts. Kiro runs every command.
 
@@ -55,7 +55,7 @@ Skip this if you only want phone notifications. You can add it later.
 
 1. In Telegram, search for **@BotFather**. Pick the one with the blue check mark and tap **Start**.
 2. Send `/newbot`.
-3. When it asks for a name, send `Super To-Do`.
+3. When it asks for a name, send `Dayline`.
 4. When it asks for a username, send something that ends in `bot` and isn't taken, like `yourname_todo_bot`.
 5. BotFather replies with a token that looks like `123456789:AAH...`. Keep it private: anyone with it can control the bot.
 6. After Kiro has run step 4a below, open `.env.deploy` in the project folder, find `TELEGRAM_BOT_TOKEN=`, paste the token after the `=`, and save. Don't paste the token into the chat.
@@ -90,7 +90,7 @@ Vercel's free plan can't run a job every minute, so a free service calls the app
 
 1. Open https://cron-job.org and click **Sign up**. Confirm your email.
 2. Click **Create cronjob**.
-3. **Title**: `Super To-Do reminders`. **URL**: the address Kiro gives you, ending in `/api/cron/reminders`.
+3. **Title**: `Dayline reminders`. **URL**: the address Kiro gives you, ending in `/api/cron/reminders`.
 4. **Execution schedule**: **Every 1 minute(s)**.
 5. Open the **Advanced** tab:
    - **Request method**: **POST**.
@@ -103,7 +103,7 @@ Vercel's free plan can't run a job every minute, so a free service calls the app
 
 1. Open the app's address in Chrome.
 2. Tap the menu (three dots), then **Add to Home screen** or **Install app**.
-3. Open Super To-Do from the Home screen. Tap **Create an account**, pick an ID and a password (or sign in with `demo` / `demo1234` to look around).
+3. Open Dayline from the Home screen. Tap **Create an account**, pick an ID and a password (or sign in with `demo` / `demo1234` to look around).
 4. Tap your initials (top right), then **Turn on** next to Phone notifications, then **Allow**.
 5. Tap **Send a test reminder**. A notification should arrive within a few seconds.
 
@@ -111,7 +111,7 @@ Vercel's free plan can't run a job every minute, so a free service calls the app
 
 1. Open the app's address in Safari.
 2. Tap **Share**, then **Add to Home Screen**, then **Add**.
-3. Open Super To-Do from the Home Screen (not from Safari). iPhone only sends notifications to the installed app.
+3. Open Dayline from the Home Screen (not from Safari). iPhone only sends notifications to the installed app.
 4. Create an account with an ID and a password.
 5. Tap your initials, then **Turn on** next to Phone notifications, then **Allow**.
 6. Tap **Send a test reminder**.

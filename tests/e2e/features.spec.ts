@@ -101,16 +101,18 @@ test("the check-in moves what's left to tomorrow, and Undo puts it all back", as
 
   await sheet.getByRole("button", { name: "Move all to tomorrow" }).click();
   await expect.poll(async () => (await dbTask("Book train tickets"))?.due_on).toBe(londonDay(1));
+  // Moves are saved one by one, so wait for the last as well.
+  await expect.poll(async () => (await dbTask("Pick up the dry cleaning"))?.due_on).toBe(londonDay(1));
+  await expect.poll(async () => (await dbTask("Finish the report"))?.top_rank).toBeNull();
   const moved = await dbTask("Pick up the dry cleaning");
-  expect(moved?.due_on).toBe(londonDay(1));
   expect(londonTime(moved!.due_at!)).toBe("18:00");
   expect((await dbTask("Finish the report"))?.top_rank).toBeNull();
   expect((await dbTask("Dinner with Sam"))?.due_on).toBe(londonDay(1));
 
   await page.getByRole("button", { name: "Undo" }).click();
   await expect.poll(async () => (await dbTask("Finish the report"))?.top_rank).toBe(1);
-  expect((await dbTask("Book train tickets"))?.due_on).toBe(londonDay(-1));
-  expect((await dbTask("Pick up the dry cleaning"))?.due_on).toBe(londonDay(0));
+  await expect.poll(async () => (await dbTask("Book train tickets"))?.due_on).toBe(londonDay(-1));
+  await expect.poll(async () => (await dbTask("Pick up the dry cleaning"))?.due_on).toBe(londonDay(0));
 });
 
 test("Focus counts down, and Done completes the task and saves the time", async ({ page }) => {

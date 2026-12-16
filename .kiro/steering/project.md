@@ -2,7 +2,9 @@
 inclusion: always
 ---
 
-# Super To-Do: product and stack
+# Dayline: product and stack
+
+The app was renamed from Super To-Do to **Dayline** (logo: a "D" drawn as the timeline, `assets/logo.svg`, exported by `npm run icons`). Keep the database name `super_todo` and the Vercel project `super-todo` (live at https://super-todo-ten.vercel.app); renaming them would orphan data and links.
 
 The design rules are in design-rules.md. This file records what was built and the decisions that later work should keep. README.md has the full picture and SETUP.md the deploy steps.
 
@@ -27,6 +29,9 @@ The design rules are in design-rules.md. This file records what was built and th
 - `MONGODB_URI` in `.env.local` is the user's Atlas connection string once they paste it; it contains the database password, so never ask for it in chat or print it. E2E tests refuse to run against anything but a MongoDB on this computer; integration tests use the `super_todo_test` database and drop it.
 
 ## Timeline, plan, and capture
+
+- Today opens with **Next up** (`next-up.tsx`): the `nextUp()` task, a countdown ring (fills over the last hour, then through the task), a Start button for Focus, and a strip of the day from the hour before the first task to the hour after the last.
+- **Add to calendar** (`src/lib/calendar.ts`) is the offline answer: an .ics file with a VALARM at the reminder time (9:00 for untimed tasks) and a stable UID, or a Google Calendar link. Web push can't arrive without internet; the phone calendar can.
 
 - `planDay()` in `src/lib/plan.ts` is the one planner: the Timeline tab, Today's banners, and the landing page all use it. Timed tasks keep their time; untimed ones get first-fit slots after now inside the user's day window (`day_start_minutes`, `day_end_minutes`), Top 3 first, on 5-minute steps, using the estimate or 30 minutes. What doesn't fit is overflow.
 - Suggestions change nothing until "Use this plan", which writes `due_on` and `due_at` through `POST /api/tasks/bulk` (which also turns reminders on).

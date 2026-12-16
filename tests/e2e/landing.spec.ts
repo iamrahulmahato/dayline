@@ -26,6 +26,23 @@ for (const scheme of ["light", "dark"] as const) {
     await page.waitForTimeout(3500);
     await shot("hero-visual");
 
+    for (const [name, heading, wait] of [
+      ["numbers", "Built to get things done, not to collect them.", 1500],
+      ["compare", "What other lists leave to you.", 1500],
+      ["type", "Type it the way you'd say it.", 3200],
+    ] as const) {
+      await page.getByRole("heading", { name: heading }).evaluate((el) => el.scrollIntoView({ block: "start" }));
+      await page.waitForTimeout(wait);
+      await shot(name);
+    }
+    if (info.project.name === "android-360") {
+      await page.evaluate(() => window.scrollTo({ top: 0 }));
+      await page.waitForTimeout(400);
+      await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight * 0.4 }));
+      await page.waitForTimeout(900);
+      await shot("sticky-cta");
+    }
+
     await page.getByRole("heading", { name: "Quiet by default. Clear when it's time." }).scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 300);
     await page.waitForTimeout(2000);
