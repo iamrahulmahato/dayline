@@ -4,7 +4,7 @@ inclusion: always
 
 # Dayline: product and stack
 
-The app was renamed from Super To-Do to **Dayline** (logo: a "D" drawn as the timeline, `assets/logo.svg`, exported by `npm run icons`). Keep the database name `super_todo` and the Vercel project `super-todo` (live at https://super-todo-ten.vercel.app); renaming them would orphan data and links.
+The app was renamed from Super To-Do to **Dayline** (logo: a "D" drawn as the timeline, `assets/logo.svg`, exported by `npm run icons`). Keep the database name `super_todo` and the Vercel project `super-todo`. The GitHub repo is `iamrahulmahato/dayline`; the app lives at https://dayline-tasks.vercel.app (the old https://super-todo-ten.vercel.app still works).
 
 The design rules are in design-rules.md. This file records what was built and the decisions that later work should keep. README.md has the full picture and SETUP.md the deploy steps.
 

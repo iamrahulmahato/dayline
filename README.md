@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>The to-do list that plans your day, and keeps reminding you until it's done.</b><br>
-  <a href="https://super-todo-ten.vercel.app"><b>Open the live app</b></a> ·
+  <a href="https://dayline-tasks.vercel.app"><b>Open the live app</b></a> ·
   Test login: ID <code>demo</code>, password <code>demo1234</code>
 </p>
 
