@@ -3,11 +3,14 @@
 import { AnimatePresence, animate, m, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Art, type ArtKind } from "@/components/art";
 import { CheckIcon, MicIcon, PlusIcon } from "@/components/icons";
 import { OwnPresence } from "@/components/own-presence";
 import controlStyles from "@/components/ui/controls.module.css";
+import { CATEGORY_TONE, categoryFor, type Tone } from "@/lib/category";
 import { EASE_IN, EASE_OUT, SPRING } from "@/lib/motion";
 import { describeParsed, parseTask } from "@/lib/parse";
+import { FeatureArt } from "./scroll-effects";
 import styles from "./showcase.module.css";
 
 /**
@@ -43,7 +46,7 @@ export function HeroStrands() {
 }
 
 /** A number that counts up once, when it scrolls into view. */
-function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
+function CountUp({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, amount: 0.8 });
@@ -62,25 +65,29 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   return (
     <span ref={ref} className="tnum">
       {value}
-      {suffix}
     </span>
   );
 }
 
-const STATS = [
-  { to: 3, suffix: "×", label: "it asks again until a task is done" },
-  { to: 4, suffix: "", label: "ways to add a task: type, talk, Telegram, plain words" },
-  { to: 5, suffix: " min", label: "steps the planner uses to fit your free time" },
-  { to: 0, suffix: "", label: "emails needed to sign up: just an ID and a password" },
+const STATS: { to: number; unit: string; label: string; art: ArtKind; tone: Tone }[] = [
+  { to: 3, unit: "×", label: "it asks again until a task is done", art: "clock", tone: "peach" },
+  { to: 4, unit: "", label: "ways to add a task: type, talk, Telegram, plain words", art: "call", tone: "sky" },
+  { to: 5, unit: "min", label: "steps the planner uses to fit your free time", art: "task", tone: "butter" },
+  { to: 0, unit: "", label: "emails needed to sign up: just an ID and a password", art: "mail", tone: "lilac" },
 ];
 
+/** The numbers as pastel tiles: a big count, its picture, and what it means. */
 export function StatsStrip() {
   return (
     <ul className={styles.stats}>
       {STATS.map((s) => (
-        <li key={s.label} className={styles.stat}>
-          <span className={styles.statValue}>
-            <CountUp to={s.to} suffix={s.suffix} />
+        <li key={s.label} className={styles.stat} data-tone={s.tone}>
+          <span className={styles.statTop}>
+            <span className={styles.statValue}>
+              <CountUp to={s.to} />
+              {s.unit ? <span className={styles.statUnit}>{s.unit}</span> : null}
+            </span>
+            <FeatureArt kind={s.art} size={44} />
           </span>
           <span className={styles.statLabel}>{s.label}</span>
         </li>
@@ -132,6 +139,7 @@ export function TypeDemo() {
 
   const parsed = parseTask(phrase, DEMO_NOW, DEMO_ZONE);
   const chips = describeParsed(parsed, DEMO_NOW, DEMO_ZONE);
+  const kind = categoryFor(parsed.title);
 
   return (
     <div ref={ref} className={styles.typeDemo} aria-hidden="true">
@@ -172,11 +180,14 @@ export function TypeDemo() {
               exit={{ opacity: 0, y: 8, transition: { duration: 0.15, ease: EASE_IN } }}
             >
               <OwnPresence>
-                <span className={styles.typeRing} />
+                <span className={styles.typeTile} data-tone={CATEGORY_TONE[kind]}>
+                  <Art kind={kind} size={28} />
+                </span>
                 <span className={styles.typeRowText}>
                   <span className={styles.typeRowTitle}>{parsed.title}</span>
                   <span className={styles.typeRowMeta}>{chips.map((c) => c.label).join(" · ")}</span>
                 </span>
+                <span className={styles.typeRing} />
               </OwnPresence>
             </m.div>
           ) : null}

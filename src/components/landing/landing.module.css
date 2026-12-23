@@ -19,8 +19,9 @@
   align-items: center;
   gap: 10px;
   min-height: var(--tap);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   text-decoration: none;
 }
 
@@ -214,19 +215,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sheet);
-  background: var(--surface);
+  padding: 8px 16px 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tile-butter);
   box-shadow: var(--shadow-toast);
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
   white-space: nowrap;
-}
-
-.streakChip svg {
-  color: var(--signal-ink);
 }
 
 .streakChip strong {
@@ -320,10 +317,10 @@
   max-width: 14ch;
   text-wrap: balance;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: 48px;
   line-height: 52px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 .heroBody {
@@ -348,26 +345,27 @@
 .section {
   max-width: var(--landing-max);
   margin: 0 auto;
-  padding: 64px 0;
-  border-top: 1px solid var(--line);
+  padding: 56px 0;
 }
 
 .eyebrow {
   margin-bottom: 12px;
   color: var(--ink-2);
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  line-height: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .sectionTitle {
   max-width: 20ch;
   text-wrap: balance;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   line-height: 40px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 .sectionLede {
@@ -434,9 +432,10 @@
 .screenClear {
   padding: 28px var(--gutter) 0;
   font-family: var(--font-display);
+  font-weight: 700;
   font-size: var(--fs-title);
   line-height: 40px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 .notificationSlot {
@@ -524,18 +523,19 @@
   width: 32px;
   height: 32px;
   margin-bottom: 16px;
-  border-radius: var(--radius-control);
+  border-radius: 50%;
   box-shadow: inset 0 0 0 1px var(--line);
   background: var(--surface);
   font-size: var(--fs-meta);
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .captionTitle {
   font-size: var(--fs-section);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 28px;
+  letter-spacing: -0.025em;
 }
 
 .captionBody {
@@ -671,7 +671,7 @@
 .captionStepOn {
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-control);
+  border-radius: 50%;
   background: var(--signal);
 }
 
@@ -684,70 +684,90 @@
   color: var(--on-signal);
 }
 
+/* Features as a bento of pastel tiles, each with its own picture. */
 .features {
   display: grid;
+  gap: 12px;
   margin-top: 28px;
-  border-top: 1px solid var(--line);
 }
 
 .feature {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 16px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-areas:
+    "title art"
+    "body body";
+  column-gap: 12px;
+  row-gap: 10px;
+  align-items: center;
+  padding: 20px 20px 22px;
+  border-radius: var(--radius-tile);
+  background: var(--tone);
 }
 
-.featureIcon {
-  display: grid;
-  place-items: start center;
-  padding-top: 2px;
-  color: var(--ink);
+.featureArt {
+  grid-area: art;
+  justify-self: end;
 }
 
 .featureTitle {
-  font-size: var(--fs-body);
-  font-weight: 600;
-  line-height: 24px;
+  grid-area: title;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.025em;
 }
 
 .featureBody {
+  grid-area: body;
   max-width: 46ch;
-  margin-top: 4px;
-  color: var(--ink-2);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .install {
   display: grid;
-  gap: 40px;
-  margin-top: 36px;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.installCard {
+  position: relative;
+  padding: 22px 20px 20px;
+  border-radius: var(--radius-tile);
+  background: var(--tone);
+}
+
+.installArt {
+  position: absolute;
+  top: 16px;
+  right: 18px;
 }
 
 .installCard h3 {
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   font-size: var(--fs-section);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 28px;
+  letter-spacing: -0.025em;
 }
 
 .installNote {
-  color: var(--ink-2);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
   font-size: var(--fs-meta);
   line-height: 18px;
 }
 
 .steps {
   display: grid;
-  gap: 0;
-  margin-top: 16px;
-  border-top: 1px solid var(--line);
+  gap: 12px;
+  margin-top: 22px;
   counter-reset: step;
 }
 
 .steps li {
   position: relative;
-  padding: 14px 0 14px 40px;
-  border-bottom: 1px solid var(--line);
+  min-height: 28px;
+  padding: 2px 0 0 42px;
   counter-increment: step;
 }
 
@@ -755,22 +775,37 @@
   content: counter(step);
   position: absolute;
   left: 0;
-  top: 14px;
-  width: 24px;
-  color: var(--ink-2);
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
   font-size: var(--fs-meta);
-  font-weight: 600;
-  line-height: 24px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
+/* Questions as soft rounded rows; the open one turns pastel. */
 .faq {
+  display: grid;
+  gap: 8px;
   margin-top: 28px;
-  border-top: 1px solid var(--line);
 }
 
 .faq details {
-  border-bottom: 1px solid var(--line);
+  padding: 0 16px 0 18px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color 200ms var(--ease-out);
+}
+
+.faq details[open] {
+  background: var(--tile-butter);
+  box-shadow: none;
 }
 
 .faq summary {
@@ -778,9 +813,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 56px;
+  min-height: 60px;
   padding: 12px 0;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
 }
@@ -791,25 +826,56 @@
 
 .faq summary svg {
   flex: none;
-  color: var(--ink-2);
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
   transition: transform 200ms var(--ease-out);
 }
 
 .faq details[open] summary svg {
   transform: rotate(180deg);
+  background: var(--surface);
 }
 
 .faq details p {
   max-width: 60ch;
   padding: 0 0 18px;
-  color: var(--ink-2);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .final {
   max-width: var(--landing-max);
   margin: 0 auto;
-  padding: 72px 0 56px;
-  border-top: 1px solid var(--line);
+  padding: 40px 0 56px;
+}
+
+/* The last call to action, as one big tile with a trophy. */
+.finalTile {
+  position: relative;
+  padding: 32px 24px 28px;
+  border-radius: 32px;
+  background: var(--tone);
+  overflow: hidden;
+}
+
+.finalTile .sectionTitle {
+  max-width: 11ch;
+  padding-right: 64px;
+}
+
+.finalArt {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+}
+
+.finalLede {
+  max-width: 34ch;
+  margin-top: 14px;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .footer {
@@ -830,12 +896,38 @@
 
   .install {
     grid-template-columns: 1fr 1fr;
-    gap: 48px;
   }
 
   .features {
     grid-template-columns: 1fr 1fr;
-    column-gap: 48px;
+  }
+
+  .feature:first-child {
+    grid-column: span 2;
+  }
+
+  .finalTile {
+    padding: 48px 48px 44px;
+  }
+
+  .finalTile .sectionTitle {
+    max-width: 16ch;
+  }
+
+  .finalArt {
+    top: 32px;
+    right: 48px;
+  }
+}
+
+@media (min-width: 960px) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* First and last tiles are wide: 2 + 1, 1 + 1 + 1, 1 + 2. */
+  .feature:last-child {
+    grid-column: span 2;
   }
 }
 

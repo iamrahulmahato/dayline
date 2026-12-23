@@ -1,0 +1,21 @@
+/* A slow float for big marks, out of step with the pictures around it. */
+.float {
+  display: inline-block;
+  line-height: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float {
+    animation: mark-float 4.6s ease-in-out infinite;
+  }
+}
+
+@keyframes mark-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}

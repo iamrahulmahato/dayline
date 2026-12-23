@@ -4,17 +4,19 @@ import { AnimatePresence, m } from "motion/react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import type { Mood } from "@/components/live-mark";
 import { OwnPresence } from "@/components/own-presence";
-import { EASE_OUT } from "@/lib/motion";
-import { initialsFor } from "@/lib/tasks";
-import { formatDuration, formatLongDate, weekdayName } from "@/lib/time";
+import { EASE_IN, EASE_OUT, SPRING } from "@/lib/motion";
+import { initialsFor, isOverdue } from "@/lib/tasks";
+import { formatDuration, formatLongDate, weekdayName, zonedParts } from "@/lib/time";
 import { useActions } from "./actions";
+import { BottomNavView } from "./bottom-nav";
 import { Celebration } from "./celebration";
 import { HeaderView, RollingNumber } from "./header";
 import { useClock, useForegroundRefresh, useKeyboardInset, useServiceWorkerSync, useTimeZoneSync } from "./hooks";
-import { goTo, parseRoute, type Tab } from "./nav";
+import { goTo, parseRoute, TABS, type Tab } from "./nav";
 import { DonePanel, TodayPanel, UpcomingPanel } from "./panels";
-import { QuickAdd } from "./quick-add";
+import { QuickAdd, type QuickAddHandle } from "./quick-add";
 import { ReviewSheet } from "./review-sheet";
 import { SettingsSheet } from "./settings-sheet";
 import styles from "./shell.module.css";
@@ -27,6 +29,7 @@ import {
   useDayPlan,
   useDoneThisWeek,
   useStoreApi,
+  useTaskList,
   useTodayView,
   useUpcomingGroups,
   type InitialData,
@@ -52,19 +55,41 @@ const TITLES: Record<Tab, string> = { today: "Today", timeline: "Timeline", upco
 
 function AppHeader({
   tab,
-  onSelectTab,
+  onOpenReview,
   onOpenSettings,
 }: {
   tab: Tab;
-  onSelectTab: (tab: Tab) => void;
+  onOpenReview: () => void;
   onOpenSettings: () => void;
 }) {
   const view = useTodayView();
+  const tasks = useTaskList();
+  const now = useApp((s) => s.now);
+  // The bell is loud only when something is overdue.
+  const alerts = tasks.filter((t) => t.status === "open" && isOverdue(t, now, view.today)).length;
   const plan = useDayPlan();
   const profile = useApp((s) => s.profile);
+  const timeZone = useApp((s) => s.timeZone);
+  const celebrateAt = useApp((s) => s.celebrateAt);
   const upcoming = useUpcomingGroups();
   const doneThisWeek = useDoneThisWeek();
   const planned = upcoming.reduce((n, g) => n + g.tasks.length, 0);
+  const winking = useWinkOnDone(view.doneToday);
+
+  // The logo reacts to the day: a wink for each task you finish, wide eyes
+  // while something is overdue, happy when it's all done, asleep outside your day.
+  const clock = zonedParts(now, timeZone);
+  const minute = clock.hour * 60 + clock.minute;
+  const night = minute >= profile.day_end_minutes || minute < profile.day_start_minutes;
+  const mood: Mood = winking
+    ? "wink"
+    : alerts > 0
+      ? "wide"
+      : view.total > 0 && view.open === 0
+        ? "happy"
+        : night
+          ? "sleep"
+          : "idle";
 
   const title = tab === "today" ? weekdayName(view.today) : TITLES[tab];
   let meta: ReactNode;
@@ -98,19 +123,45 @@ function AppHeader({
       progress={view.total === 0 ? 0 : view.doneToday / view.total}
       progressLabel={`${view.doneToday} of ${view.total} done today`}
       initials={initialsFor(profile)}
-      tab={tab}
-      onSelectTab={onSelectTab}
+      alerts={alerts}
+      onOpenReview={onOpenReview}
       onOpenSettings={onOpenSettings}
+      mood={mood}
+      celebrate={celebrateAt}
+      follow
     />
   );
+}
+
+/** True for a moment each time the done count goes up. */
+function useWinkOnDone(done: number): boolean {
+  const [lastDone, setLastDone] = useState(done);
+  const [winkFor, setWinkFor] = useState<number | null>(null);
+  if (done !== lastDone) {
+    setLastDone(done);
+    setWinkFor(done > lastDone ? done : null);
+  }
+  useEffect(() => {
+    if (winkFor === null) return;
+    const timer = setTimeout(() => setWinkFor(null), 1400);
+    return () => clearTimeout(timer);
+  }, [winkFor]);
+  return winkFor !== null;
 }
 
 function AppFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const route = parseRoute(pathname);
   const [lastTab, setLastTab] = useState<Tab>(route.tab ?? "today");
-  if (route.tab && route.tab !== lastTab) setLastTab(route.tab);
+  // Which way the new tab slides in: from the right when it's further along the menu.
+  const [slide, setSlide] = useState(1);
+  if (route.tab && route.tab !== lastTab) {
+    setSlide(TABS.findIndex((t) => t.id === route.tab) > TABS.findIndex((t) => t.id === lastTab) ? 1 : -1);
+    setLastTab(route.tab);
+  }
   const tab = route.tab ?? lastTab;
+  const quickAdd = useRef<QuickAddHandle>(null);
+  const [adding, setAdding] = useState(false);
 
   // Screens draw themselves in after a tab change, but not on a direct load.
   const [firstPath] = useState(pathname);
@@ -121,7 +172,6 @@ function AppFrame({ children }: { children: ReactNode }) {
   const actions = useActions();
   const [snoozeId, setSnoozeId] = useState<string | null>(null);
   const pushedSheet = useRef(false);
-  const headerEnd = useRef<HTMLDivElement>(null);
 
   useClock(actions);
   useForegroundRefresh(actions, store);
@@ -189,10 +239,9 @@ function AppFrame({ children }: { children: ReactNode }) {
 
   const selectTab = useCallback(
     (next: Tab) => {
-      const stickAt = headerEnd.current?.offsetTop ?? 0;
       if (next !== tab || route.taskId || route.settings || route.review) goTo(`/${next}`);
-      // Start the new list at its top, with the tabs still in reach.
-      if (window.scrollY > stickAt) window.scrollTo({ top: stickAt });
+      // Start the new tab at its top.
+      if (window.scrollY > 0) window.scrollTo({ top: 0 });
     },
     [tab, route.taskId, route.settings, route.review],
   );
@@ -207,21 +256,25 @@ function AppFrame({ children }: { children: ReactNode }) {
         Skip to the list
       </a>
       <div className={styles.app} inert={sheetOpen || undefined}>
-        <AppHeader tab={tab} onSelectTab={selectTab} onOpenSettings={openSettings} />
-        <div ref={headerEnd} aria-hidden="true" />
+        <AppHeader tab={tab} onOpenReview={openReview} onOpenSettings={openSettings} />
         <main id="list" className={styles.main} tabIndex={-1}>
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="popLayout" initial={false} custom={slide}>
             <m.div
               key={tab}
               className={styles.panel}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15, ease: EASE_OUT }}
+              custom={slide}
+              variants={{
+                enter: (d: number) => ({ opacity: 0, x: 28 * d }),
+                center: { opacity: 1, x: 0, transition: { ...SPRING, opacity: { duration: 0.2, ease: EASE_OUT } } },
+                exit: (d: number) => ({ opacity: 0, x: -20 * d, transition: { duration: 0.14, ease: EASE_IN } }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
             >
               <OwnPresence>
                 {tab === "today" ? (
-                  <TodayPanel {...handlers} onReview={openReview} onFocus={openFocus} />
+                  <TodayPanel {...handlers} onReview={openReview} onFocus={openFocus} onShowTab={selectTab} />
                 ) : tab === "timeline" ? (
                   <TimelinePanel intro={navigated} onOpen={openTask} onSnooze={setSnoozeId} onFocus={openFocus} />
                 ) : tab === "upcoming" ? (
@@ -234,7 +287,14 @@ function AppFrame({ children }: { children: ReactNode }) {
           </AnimatePresence>
         </main>
       </div>
-      <QuickAdd tab={tab} inert={sheetOpen} onShowTab={selectTab} />
+      <BottomNavView
+        tab={tab}
+        onSelect={selectTab}
+        onAdd={() => quickAdd.current?.open()}
+        adding={adding}
+        inert={sheetOpen}
+      />
+      <QuickAdd tab={tab} inert={sheetOpen} onShowTab={selectTab} handle={quickAdd} onOpenChange={setAdding} />
       <TaskSheet taskId={route.taskId} onClose={closeSheet} onSnooze={setSnoozeId} onFocus={openFocus} />
       <SettingsSheet open={route.settings} onClose={closeSheet} />
       <ReviewSheet open={route.review} onClose={closeSheet} onSnooze={setSnoozeId} />

@@ -1,25 +1,38 @@
-/* Dayline design tokens and base styles. */
+/* Dayline design tokens and base styles: bright paper, pastel tiles, bold type, big round corners. */
 
 :root {
-  --paper: #f6f5f1;
+  --paper: #fbfaf7;
   --surface: #ffffff;
   --ink: #141414;
   --ink-2: #5e5e5b;
   --ink-3: #9a9a95;
-  --line: #e4e2dc;
+  --line: #ebe9e3;
+  /* Pastel tiles. Text on them is --ink, which keeps 4.5:1 or better. */
+  --tile-peach: #ffe1d2;
+  --tile-mint: #d5efc2;
+  --tile-sky: #d7e6fc;
+  --tile-butter: #fcefbd;
+  --tile-lilac: #e7e0fc;
+  --tile-rose: #fcdce5;
+  --tile-veil: rgba(255, 255, 255, 0.55);
+  --sky-strong: #2453c9;
+  --sky-soft: #93b4ef;
+  --mint-strong: #2b7a3d;
+  --shadow-nav: 0 1px 0 rgba(20, 20, 20, 0.04), 0 12px 32px rgba(20, 20, 20, 0.14);
   --signal: #ff5a1f;
   --signal-ink: #c2410c;
   /* Text on signal fills. #141414 in both themes keeps 4.5:1 or better. */
   --on-signal: #141414;
   --pressed: rgba(20, 20, 20, 0.05);
   --scrim: rgba(20, 20, 20, 0.28);
-  --bar: rgba(246, 245, 241, 0.86);
+  --bar: rgba(251, 250, 247, 0.86);
   --shadow-sheet: 0 -1px 0 rgba(20, 20, 20, 0.04), 0 -12px 40px rgba(20, 20, 20, 0.12);
   --shadow-lift: 0 2px 6px rgba(20, 20, 20, 0.08), 0 10px 28px rgba(20, 20, 20, 0.14);
   --shadow-toast: 0 6px 24px rgba(20, 20, 20, 0.18);
 
   --font-ui: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  /* Display moments use the same family, bold and tight. */
+  --font-display: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --fs-meta: 13px;
   --fs-body: 16px;
@@ -27,8 +40,10 @@
   --fs-section: 22px;
   --fs-title: 34px;
 
-  --radius-control: 8px;
-  --radius-sheet: 14px;
+  --radius-control: 14px;
+  --radius-sheet: 28px;
+  --radius-tile: 26px;
+  --radius-pill: 999px;
   --gutter: 20px;
   --column: 560px;
   --tap: 44px;
@@ -60,6 +75,17 @@
     --ink-2: #a3a29d;
     --ink-3: #6e6d69;
     --line: #262624;
+    --tile-peach: #3b2419;
+    --tile-mint: #1e3320;
+    --tile-sky: #172439;
+    --tile-butter: #362d14;
+    --tile-lilac: #29223b;
+    --tile-rose: #3b1f29;
+    --tile-veil: rgba(255, 255, 255, 0.08);
+    --sky-strong: #93b4ef;
+    --sky-soft: #36548a;
+    --mint-strong: #85d494;
+    --shadow-nav: 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.6);
     --signal: #ff6a33;
     --signal-ink: #ff6a33;
     --pressed: rgba(237, 236, 232, 0.06);
@@ -82,6 +108,17 @@
   --ink-2: #a3a29d;
   --ink-3: #6e6d69;
   --line: #262624;
+  --tile-peach: #3b2419;
+  --tile-mint: #1e3320;
+  --tile-sky: #172439;
+  --tile-butter: #362d14;
+  --tile-lilac: #29223b;
+  --tile-rose: #3b1f29;
+  --tile-veil: rgba(255, 255, 255, 0.08);
+  --sky-strong: #93b4ef;
+  --sky-soft: #36548a;
+  --mint-strong: #85d494;
+  --shadow-nav: 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.6);
   --signal: #ff6a33;
   --signal-ink: #ff6a33;
   --pressed: rgba(237, 236, 232, 0.06);
@@ -196,6 +233,31 @@ textarea {
 
 .tnum {
   font-variant-numeric: tabular-nums;
+}
+
+/* Tile colors, set with data-tone and read as --tone. */
+[data-tone="peach"] {
+  --tone: var(--tile-peach);
+}
+
+[data-tone="mint"] {
+  --tone: var(--tile-mint);
+}
+
+[data-tone="sky"] {
+  --tone: var(--tile-sky);
+}
+
+[data-tone="butter"] {
+  --tone: var(--tile-butter);
+}
+
+[data-tone="lilac"] {
+  --tone: var(--tile-lilac);
+}
+
+[data-tone="rose"] {
+  --tone: var(--tile-rose);
 }
 
 .visually-hidden {

@@ -150,9 +150,9 @@
   max-width: 22ch;
   font-family: var(--font-display);
   font-size: 30px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 36px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   text-align: center;
 }
 

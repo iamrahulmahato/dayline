@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, m } from "motion/react";
-import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { useEffect, useImperativeHandle, useMemo, useRef, useState, type FormEvent, type PointerEvent, type Ref } from "react";
 import { ClockIcon, CloseIcon, MicIcon, PlusIcon, SunIcon } from "@/components/icons";
 import { Button, Chip, Chips } from "@/components/ui/controls";
 import { FADE_IN, FADE_OUT, SPRING } from "@/lib/motion";
@@ -20,14 +20,21 @@ const keepFocus = (e: PointerEvent) => e.preventDefault();
 
 const NO_SKIP: ReadonlySet<ParseKind> = new Set();
 
+/** What the + in the bottom menu calls. */
+export type QuickAddHandle = { open: () => void };
+
 export function QuickAdd({
   tab,
   inert,
   onShowTab,
+  handle,
+  onOpenChange,
 }: {
   tab: Tab;
   inert?: boolean;
   onShowTab: (tab: Tab) => void;
+  handle?: Ref<QuickAddHandle>;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const actions = useActions();
   const timeZone = useApp((s) => s.timeZone);
@@ -49,6 +56,12 @@ export function QuickAdd({
   const parsedDay = parsed.found.includes("day") || parsed.found.includes("time");
 
   useEffect(() => () => stopListening.current?.(), []);
+
+  // Focusing in the same tap keeps the keyboard coming up on iPhone.
+  useImperativeHandle(handle, () => ({ open: () => inputRef.current?.focus() }), []);
+  useEffect(() => {
+    onOpenChange?.(open);
+  }, [open, onOpenChange]);
 
   function expand() {
     if (open) return;

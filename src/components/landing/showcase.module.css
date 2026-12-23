@@ -45,36 +45,48 @@
   stroke-width: 2px;
 }
 
-/* Numbers that count up. */
+/* Numbers that count up, on pastel tiles. */
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1px;
+  gap: 12px;
   margin-top: 28px;
-  overflow: hidden;
-  border-radius: var(--radius-sheet);
-  background: var(--line);
-  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .stat {
   display: grid;
   align-content: start;
-  gap: 6px;
-  padding: 18px 16px;
-  background: var(--surface);
+  gap: 10px;
+  min-height: 164px;
+  padding: 16px 14px 18px 16px;
+  border-radius: var(--radius-tile);
+  background: var(--tone);
+}
+
+.statTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
 }
 
 .statValue {
-  color: var(--signal-ink);
   font-family: var(--font-display);
+  font-weight: 700;
   font-size: 48px;
   line-height: 48px;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.statUnit {
+  margin-left: 2px;
+  font-size: 22px;
   letter-spacing: -0.02em;
 }
 
 .statLabel {
-  color: var(--ink-2);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
   font-size: 14px;
   line-height: 20px;
 }
@@ -114,12 +126,11 @@
   gap: 8px;
   min-height: 40px;
   padding: 0 14px;
-  border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--signal) 12%, var(--surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--tile-peach);
   color: var(--ink);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -135,8 +146,8 @@
   align-items: center;
   gap: 12px;
   min-height: 52px;
-  padding: 0 14px;
-  border-radius: var(--radius-control);
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
   background: var(--paper);
   box-shadow: inset 0 0 0 2px var(--ink);
   color: var(--ink-2);
@@ -181,20 +192,30 @@
   min-height: 60px;
 }
 
+/* The new task, drawn like an app row: picture tile, text, check on the right. */
 .typeRow {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 60px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  min-height: 64px;
+  padding: 0 4px;
+}
+
+.typeTile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--tone);
 }
 
 .typeRing {
   flex: none;
-  width: 22px;
-  height: 22px;
-  margin-left: 2px;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
   border-radius: 50%;
   box-shadow: inset 0 0 0 2px var(--signal-ink);
 }
@@ -207,7 +228,9 @@
 .typeRowTitle {
   overflow: hidden;
   font-size: 17px;
+  font-weight: 600;
   line-height: 24px;
+  letter-spacing: -0.015em;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -227,10 +250,12 @@
   overflow-x: auto;
 }
 
+/* Separate borders, so the Dayline column can be one rounded peach tile. */
 .compare {
   width: 100%;
   min-width: 320px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 .compare th,
@@ -242,29 +267,45 @@
 }
 
 .compare thead th {
-  padding-top: 0;
+  padding-top: 12px;
   color: var(--ink-2);
   font-size: var(--fs-meta);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 18px;
 }
 
 .compare tbody th {
   padding-left: 0;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 20px;
   text-align: left;
 }
 
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
 .compare thead .usHead {
-  color: var(--signal-ink);
+  border-radius: 20px 20px 0 0;
+  background: var(--tile-peach);
+  color: var(--ink);
+  font-size: 14px;
   font-weight: 700;
 }
 
 .usCell {
   width: 30%;
-  background: color-mix(in srgb, var(--signal) 7%, transparent);
+  background: var(--tile-peach);
+}
+
+.compare .usHead,
+.compare .usCell {
+  border-bottom-color: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.compare tbody tr:last-child .usCell {
+  border-radius: 0 0 20px 20px;
 }
 
 .compare td:last-child {
@@ -308,12 +349,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 8px 8px 16px;
-  border-radius: var(--radius-sheet);
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   -webkit-backdrop-filter: saturate(1.3) blur(14px);
   backdrop-filter: saturate(1.3) blur(14px);
-  box-shadow: var(--shadow-toast);
+  box-shadow: var(--shadow-nav);
 }
 
 .mobileCta > a {

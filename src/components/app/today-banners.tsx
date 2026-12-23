@@ -1,5 +1,6 @@
 "use client";
 
+import { Art } from "@/components/art";
 import { addDays, formatDuration } from "@/lib/time";
 import { useActions } from "./actions";
 import styles from "./review.module.css";
@@ -19,7 +20,10 @@ export function TodayBanners({ onReview }: { onReview: () => void }) {
   return (
     <div className={styles.banners}>
       {earlier > 0 ? (
-        <div className={styles.banner} role="status">
+        <div className={styles.banner} data-tone="rose" role="status">
+          <span className={styles.bannerArt}>
+            <Art kind="task" size={40} />
+          </span>
           <p className={styles.bannerText}>
             <strong>{earlier}</strong>{" "}
             {earlier === 1 ? "task left from an earlier day." : "tasks left from earlier days."}
@@ -30,7 +34,10 @@ export function TodayBanners({ onReview }: { onReview: () => void }) {
         </div>
       ) : null}
       {over ? (
-        <div className={styles.banner} role="status">
+        <div className={styles.banner} data-tone="butter" role="status">
+          <span className={styles.bannerArt}>
+            <Art kind="clock" size={40} />
+          </span>
           <p className={styles.bannerText}>
             Today is over by <strong className="tnum">{formatDuration(plan.overMinutes)}</strong>.
           </p>

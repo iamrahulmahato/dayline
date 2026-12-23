@@ -159,3 +159,18 @@ Apply these rules to every task. They replace the "Mobile-first UI" line in the 
 ## Check before calling a screen done
 
 If you can take screenshots (for example with Playwright), capture each changed screen at 360×800 and 390×844 in light and dark mode, and run Lighthouse in mobile mode. Compare the results with these rules and fix anything that breaks one.
+
+## December 2026 redesign (overrides the rules above where they conflict)
+
+The user asked for the look and motion of the "mintday" frames in `inspire-video/` (kept out of git), and for a living logo inspired by bloub.meowsora.com (ideas only; nothing copied). Keep Dayline's orange as the brand color.
+
+- Feel: bright paper (#FBFAF7, line #EBE9E3) with pastel tiles: `--tile-peach`, `--tile-mint`, `--tile-sky`, `--tile-butter`, `--tile-lilac`, `--tile-rose` (dark variants in globals.css). Set a tile color with `data-tone="peach"` and read it as `--tone`. Text on tiles is ink, or ink mixed to 72% for secondary text (70% for bold 12px eyebrows); lower mixes fail 4.5:1.
+- Type: Instrument Sans only. Display text (screen titles, big numbers, empty states, landing headings) is 700 with -0.035em tracking. Instrument Serif is gone.
+- Radii: controls 14px, tiles 26px, sheets 28px; buttons, chips, segmented controls, and the menu are pills. These replace "8px / 14px, nothing else is rounded".
+- Navigation: a floating pill menu at the bottom (Today, Timeline, a black round +, Upcoming, Done) replaces the text tabs; the active item gets a peach pill that slides (layoutId "nav-pill"). The + opens quick add. The header is not sticky: Dayline mark, a bell (check-in, badge = overdue count), the initials avatar, then the big title, the meta line, and a 6px progress pill with a glowing head.
+- Today starts with tiles: a big "Next up" tile (category picture, countdown, day strip, round Start button), then "Done today" (week bars) and "In a row" (streak). Rows have a 44px picture tile on the left and the round check on the right.
+- Pictures: `src/components/art.tsx`, flat toy-like SVG objects (shade, highlight, ground shadow, no gradients, no ids). `categoryFor()` in `src/lib/category.ts` picks one from the task title. These are allowed despite "no stock 3D illustrations": they are drawn here, in code.
+- Living logo: `LiveMark` (`src/components/live-mark.tsx`) is the D mark with two eyes. It blinks, glances, follows the pointer or the last tap, and has moods: idle, happy, wink, wide (overdue, the "now" dot pulses), sleep (outside the day window, z's drift up), think (three dots), shy (password typing), oops (shake). A change of mood gives the tile a small jelly squash; `celebrate` sends colored rings around it once (front half over the tile, back half behind). The static `LogoMark` and every exported icon have the same eyes (`EYES` in logo.tsx, `EYE` in scripts/icons.mjs; keep them equal).
+- Motion: tab changes slide in the direction of the menu (spring, opacity 200ms). Display moments may run past 400ms: the orbit rings (1.5s), mood squash (420ms), tile pictures popping in, the sleep z's, and slow floats on big pictures. Everyday feedback keeps 120/200/320ms. All of it is transform, opacity, or SVG stroke, and stops with Reduce Motion.
+- Shadows: allowed on the floating menu, the toast, sheets, and a dragged row.
+- Landing page: features, numbers, install steps, and the final call to action are pastel tiles with pictures; the compare table's Dayline column is one rounded peach tile; FAQ rows are rounded and turn butter when open; eyebrows are 12px bold uppercase. Section hairlines are gone. The top-left mark follows the pointer.

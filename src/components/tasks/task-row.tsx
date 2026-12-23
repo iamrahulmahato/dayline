@@ -2,6 +2,8 @@
 
 import { m } from "motion/react";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { Art } from "@/components/art";
+import { CATEGORY_TONE, categoryFor } from "@/lib/category";
 import { EASE_OUT } from "@/lib/motion";
 import { isDueSoon, isOverdue, taskMeta, type ListContext, type Task } from "@/lib/tasks";
 import { dateKey } from "@/lib/time";
@@ -86,16 +88,20 @@ export function TaskRow({
     onOpen?.();
   }
 
+  const kind = categoryFor(task.title);
+
   return (
     <div className={[styles.row, done ? styles.done : ""].join(" ")}>
-
-      <Checkbox
-        checked={checked}
-        onToggle={onToggle}
-        tone={tone}
-        animate={animateCheck}
-        label={done ? `Mark "${task.title}" not done` : `Mark "${task.title}" done`}
-      />
+      <span className={styles.tile} data-tone={CATEGORY_TONE[kind]} aria-hidden="true">
+        <m.span
+          className={styles.tileArt}
+          initial={false}
+          animate={checked && animateCheck ? { scale: [1, 1.22, 1], rotate: [0, -10, 0] } : { scale: 1, rotate: 0 }}
+          transition={{ duration: 0.42, ease: EASE_OUT }}
+        >
+          <Art kind={kind} size={30} />
+        </m.span>
+      </span>
       <a className={styles.body} href={`/tasks/${task.id}`} onClick={open} draggable={false}>
         <span className={styles.titleLine}>
           <StrikeTitle text={task.title} striking={completing} />
@@ -115,6 +121,13 @@ export function TaskRow({
           </span>
         ) : null}
       </a>
+      <Checkbox
+        checked={checked}
+        onToggle={onToggle}
+        tone={tone}
+        animate={animateCheck}
+        label={done ? `Mark "${task.title}" not done` : `Mark "${task.title}" done`}
+      />
     </div>
   );
 }

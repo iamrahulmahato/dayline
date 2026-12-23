@@ -1,26 +1,30 @@
 "use client";
 
-import { TOP_LIMIT } from "@/lib/tasks";
+import { useState } from "react";
+import { TOP_LIMIT, type Task } from "@/lib/tasks";
+import { dateKey, formatDayHeading } from "@/lib/time";
 import { AllClear, EmptyState } from "./empty-state";
-import { NextUp } from "./next-up";
 import styles from "./lists.module.css";
-import { useDoneGroups, useTodayView, useUpcomingGroups } from "./store";
+import type { Tab } from "./nav";
+import { TodayTiles } from "./next-up";
+import { useApp, useDoneGroups, useTaskList, useTodayView, useUpcomingGroups, useWeek } from "./store";
 import { TaskList, type RowHandlers } from "./task-list";
 import { TodayBanners } from "./today-banners";
-import { WeekStats } from "./week-stats";
 import { TopThree } from "./top-three";
+import { BiggerPicture, WeekStats } from "./week-stats";
 
 export function TodayPanel({
   onReview,
   onFocus,
+  onShowTab,
   ...handlers
-}: RowHandlers & { onReview: () => void; onFocus: (id: string) => void }) {
+}: RowHandlers & { onReview: () => void; onFocus: (id: string) => void; onShowTab: (tab: Tab) => void }) {
   const view = useTodayView();
   if (view.total === 0) return <EmptyState kind="today" />;
   const hasTop = view.top.length > 0;
   return (
     <div className={styles.panel}>
-      <NextUp onOpen={handlers.onOpen} onFocus={onFocus} />
+      <TodayTiles onOpen={handlers.onOpen} onFocus={onFocus} onShowTab={onShowTab} />
       <TodayBanners onReview={onReview} />
       {hasTop ? (
         <section aria-labelledby="top-heading">
@@ -32,7 +36,7 @@ export function TodayPanel({
       ) : null}
       {view.rest.length > 0 ? (
         <section aria-labelledby="today-heading">
-          <h2 id="today-heading" className={hasTop ? styles.section : "visually-hidden"}>
+          <h2 id="today-heading" className={styles.section}>
             {hasTop ? "Also today" : "Today"}
           </h2>
           <TaskList tasks={view.rest} context="today" {...handlers} />
@@ -63,13 +67,50 @@ export function UpcomingPanel(handlers: RowHandlers) {
   );
 }
 
+/**
+ * The week up top (tap a day to see it), what you finished that day, what
+ * the week was about, then anything older from the last two weeks.
+ */
 export function DonePanel(handlers: RowHandlers) {
+  const days = useWeek();
   const groups = useDoneGroups();
+  const tasks = useTaskList();
+  const timeZone = useApp((s) => s.timeZone);
+  const view = useTodayView();
+  const [picked, setPicked] = useState<string | null>(null);
+  const selected = picked && days.some((d) => d.key === picked) ? picked : view.today;
+
+  const doneByDay: Record<string, Task[]> = {};
+  const weekStart = days[0]?.key ?? view.today;
+  for (const t of tasks) {
+    if (t.status !== "done" || !t.completed_at) continue;
+    const key = dateKey(Date.parse(t.completed_at), timeZone);
+    if (key < weekStart) continue;
+    (doneByDay[key] ??= []).push(t);
+  }
+  const dayTasks = (doneByDay[selected] ?? []).sort((a, b) => (b.completed_at ?? "").localeCompare(a.completed_at ?? ""));
+  const weekTasks = Object.values(doneByDay).flat();
+  const earlier = groups.filter((g) => g.key < weekStart);
+  const heading = formatDayHeading(selected, view.today);
+
   return (
     <div className={styles.panel}>
-      <WeekStats />
-      {groups.length === 0 ? <EmptyState kind="done" /> : null}
-      {groups.map((group) => (
+      <WeekStats days={days} doneByDay={doneByDay} selected={selected} onSelect={setPicked} />
+      {weekTasks.length === 0 && earlier.length === 0 ? <EmptyState kind="done" /> : null}
+      {weekTasks.length > 0 ? (
+        <section aria-labelledby="done-day">
+          <h2 id="done-day" className={styles.section}>
+            {heading === "Today" || heading === "Yesterday" ? `Done ${heading.toLowerCase()}` : `Done ${heading}`}
+          </h2>
+          {dayTasks.length > 0 ? (
+            <TaskList tasks={dayTasks} context="done" {...handlers} />
+          ) : (
+            <p className={styles.subtle}>Nothing finished that day.</p>
+          )}
+        </section>
+      ) : null}
+      <BiggerPicture tasks={weekTasks} />
+      {earlier.map((group) => (
         <section key={group.key} aria-labelledby={`done-${group.key}`}>
           <h2 id={`done-${group.key}`} className={styles.section}>
             {group.label}

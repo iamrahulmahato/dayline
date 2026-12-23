@@ -2,8 +2,9 @@
 
 import { LayoutGroup, m, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BottomNavView } from "@/components/app/bottom-nav";
 import { HeaderView, RollingNumber } from "@/components/app/header";
-import { FlameIcon } from "@/components/icons";
+import { Art } from "@/components/art";
 import { SAMPLE_ZONE } from "@/components/sample-rows";
 import { Timeline } from "@/components/timeline/timeline";
 import { EASE_OUT } from "@/lib/motion";
@@ -66,7 +67,7 @@ export function HeroVisual({ plan }: { plan: DayPlan }) {
                     progress={total > 0 ? done / total : 0}
                     progressLabel={`${done} of ${total} done today`}
                     initials="AM"
-                    tab="timeline"
+                    alerts={1}
                   />
                 </LayoutGroup>
                 <div className={styles.heroTimeline}>
@@ -82,6 +83,9 @@ export function HeroVisual({ plan }: { plan: DayPlan }) {
                     />
                   ) : null}
                 </div>
+                <LayoutGroup id="hero-nav">
+                  <BottomNavView tab="timeline" inline />
+                </LayoutGroup>
               </div>
             </div>
           </div>
@@ -96,7 +100,7 @@ export function HeroVisual({ plan }: { plan: DayPlan }) {
       </Float>
       <Float className={styles.floatStreak} y={streakY} delay={2} shown={shown} reduce={reduce}>
         <span className={styles.streakChip}>
-          <FlameIcon size={18} />
+          <Art kind="flame" size={28} />
           <span>
             <strong className="tnum">5</strong> days in a row
           </span>

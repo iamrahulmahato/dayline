@@ -1,17 +1,21 @@
 .app {
-  --dock: 72px;
   min-height: 100dvh;
+  /* Nothing inside may widen the page: the progress head and a tab sliding
+     in move right of the screen edge, and on phones a wider page makes the
+     browser zoom out and lift the fixed menu and toasts. */
+  overflow-x: clip;
 }
 
+/* Room at the bottom for the floating menu. */
 :root {
-  --dock: 72px;
+  --dock: 88px;
 }
 
 .main {
   position: relative;
   max-width: var(--column);
   margin: 0 auto;
-  padding: 0 var(--safe-right) calc(var(--dock) + var(--safe-bottom) + 48px) var(--safe-left);
+  padding: 0 var(--safe-right) calc(var(--dock) + var(--safe-bottom) + 40px) var(--safe-left);
   outline: none;
 }
 
@@ -21,45 +25,49 @@
 
 /* Static shell while the list streams in. Same box sizes as the real header. */
 .skeletonTitle {
-  width: 168px;
+  display: block;
+  width: 180px;
   height: 40px;
+  border-radius: 12px;
 }
 
 .skeletonMeta {
-  width: 132px;
-  height: 18px;
+  display: block;
+  width: 150px;
+  height: 20px;
   margin-top: 2px;
+  border-radius: 8px;
 }
 
 .skeletonBlock {
-  display: block;
   background: var(--line);
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
-.skeletonRows {
-  padding: 20px var(--gutter) 0;
-}
-
-.skeletonRow {
-  display: flex;
-  align-items: center;
+.skeletonTiles {
+  display: grid;
   gap: 12px;
-  height: 57px;
-  border-bottom: 1px solid var(--line);
+  padding: 16px var(--gutter) 0;
 }
 
-.skeletonRow::before {
-  content: "";
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px var(--line);
-}
-
-.skeletonRow span {
-  height: 14px;
+.skeletonHero,
+.skeletonPair > span {
+  display: block;
+  border-radius: var(--radius-tile);
   background: var(--line);
-  opacity: 0.6;
+  opacity: 0.55;
+}
+
+.skeletonHero {
+  height: 196px;
+}
+
+.skeletonPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.skeletonPair > span {
+  height: 150px;
 }

@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="docs/screenshots/home-phone.png" width="200" alt="Home page on a phone">
-  <img src="docs/screenshots/today.png" width="200" alt="Today with the Next up card">
+  <img src="docs/screenshots/today.png" width="200" alt="Today with its Next up, Done today, and streak tiles">
   <img src="docs/screenshots/timeline.png" width="200" alt="The glowing day timeline">
   <img src="docs/screenshots/focus.png" width="200" alt="Focus mode">
 </p>
@@ -50,14 +50,17 @@ Dayline is a mobile-first to-do app that installs from the browser on Android an
 
 ## Features
 
-- **Today**: a **Next up** card with a glowing countdown ring, the next task, a Start button, and the whole day as a strip; then Top 3 (long-press and drag to reorder) and the rest of today. Overdue tasks sort first.
+- **Today**: pastel tiles first: **Next up** (the next task with its picture, how soon, the whole day as a strip, and a Start button), **Done today** with the week's bars, and your streak. Then Top 3 (long-press and drag to reorder) and the rest of today. Overdue tasks sort first.
+- **A picture for every task**: Dayline reads the title ("Call the dentist", "Pay rent", "Buy a birthday card") and gives the row a small drawn picture on a colored tile.
+- **A logo that's alive**: the D has eyes. It blinks, follows your finger, winks when you finish a task, looks wide-eyed while something is overdue, smiles when the day is done, and sleeps at night. On the sign-in page it watches you type your ID and shuts its eyes for your password.
+- **A floating menu**: Today, Timeline, Upcoming, and Done around a big **+** that opens quick add.
 - **Timeline** (`/timeline`): the day as one glowing line. Missed tasks branch off it with a Move button, the next task glows, suggestions have a dashed outline, and anything that doesn't fit is listed as "Over by". When the day is clear, a light runs down the line.
 - **Plain-words quick add**: "Call mom tomorrow 6pm 15 min !high" becomes a high-priority task tomorrow at 18:00 that takes 15 minutes. The mic button fills it in by voice.
 - **Repeat reminders**: push notifications with Done and Snooze 1h buttons, every 10, 15, or 30 minutes until it's done (up to 3 repeats), and Telegram messages with the same buttons.
 - **Add to calendar**: a calendar file with its own alarm (Apple, Samsung, Outlook calendars) or a Google Calendar link, so the reminder rings offline.
 - **Focus** (`/focus/<id>`): a dark screen with a ring that counts down the task's estimate. It keeps the screen awake, chimes at the end, and counts the minutes.
 - **Evening check-in** (`/review`): everything left from today and earlier, with Tomorrow, Later, and delete, or Move all to tomorrow, with Undo.
-- **Done**: this week's chart, days in a row, and focus minutes.
+- **Done**: this week as bars you can tap to see that day, days in a row, focus minutes, and what the week was about.
 - **Telegram**: send the bot "pay rent friday 9am" and it's on your list, with an Undo button.
 - **Sign in with an ID and a password**, no email. A test account, `demo` / `demo1234`, comes with a sample day.
 - **Every change shows at once** and saves in the background; a failed save is undone on screen with a Retry button.
@@ -67,12 +70,13 @@ Dayline is a mobile-first to-do app that installs from the browser on Android an
 
 | | |
 | --- | --- |
-| 10,400+ | lines of TypeScript, plus 3,800 lines of CSS, all written for this project |
-| 99 | unit and database tests, plus 17 browser tests run on 5 screen sizes |
+| 14,200+ | lines of TypeScript, plus 4,500 lines of CSS, all written for this project |
+| 116 | unit and database tests, plus 20 browser tests run on 5 screen sizes |
 | 5 | screen sizes checked in light and dark: 360, 390, 430, 768, and 1280 px |
-| 94 to 100 | Lighthouse mobile performance (median of 3 runs); accessibility, best practices, and SEO 100 on every page |
-| 0.9 to 1.1 s | largest contentful paint on a simulated mid-range phone on slow 4G |
-| 34 | icons drawn for the app, on a 24 px grid |
+| 95 to 100 | Lighthouse mobile performance (median of 3 runs); accessibility, best practices, and SEO 100 on every page |
+| 0.9 to 1.2 s | largest contentful paint on a simulated mid-range phone on slow 4G |
+| 36 | icons drawn for the app, on a 24 px grid |
+| 17 | pictures drawn in code for tasks and tiles, plus 8 moods for the logo |
 | 17 | API routes, every one checking the signed-in user |
 | 3 | repeat reminders before Dayline lets a task go |
 | 0 | emails, ads, trackers, or paid plans |
@@ -124,7 +128,7 @@ To put your own copy online, follow [SETUP.md](SETUP.md).
 
 <img src="docs/brand/logo.svg" width="72" align="left" alt="Dayline logo">
 
-The mark is a **D** drawn as the timeline: the orange stem is your day, the light curve is a branch off it, and the glowing dot on the curve is "now". It's an SVG; every icon size is exported from it by a script.
+The mark is a **D** drawn as the timeline: the orange stem is your day, the light curve is a branch off it, and the glowing dot on the curve is "now". Two eyes inside the D keep watch. It's an SVG; every icon size is exported from it by a script, and in the app it's alive (`LiveMark`): it blinks, glances, follows the pointer, and has 8 moods, from happy to asleep, with a ring of color around it when your day is done.
 
 <br clear="left">
 
@@ -133,7 +137,8 @@ The mark is a **D** drawn as the timeline: the orange stem is your day, the ligh
 ```
 src/app/(app)/           the app: the layout streams the user's data into the client shell
 src/app/api/             route handlers: tasks, profile, push, Telegram, reminders, sign-in
-src/components/app/      shell, header, Next up, lists, sheets, quick add, store and actions
+src/components/app/      shell, header, bottom menu, Today's tiles, lists, sheets, quick add, store and actions
+src/components/art.tsx   the pictures for tasks and tiles; live-mark.tsx is the living logo
 src/components/timeline/ the timeline, shared by the app and the home page
 src/components/landing/  home page: hero, typing demo, comparison, story, timeline reveal
 src/lib/                 time zones, planner, plain-words parser, calendar files, stats
@@ -150,6 +155,7 @@ The design rules live in `.kiro/steering/design-rules.md`. Where they conflicted
 
 - **Text on orange fills is #141414 in both themes**: light text on that orange measures 2.4:1; #141414 measures 6.5:1.
 - **Glow and longer animations only in a few places, by request**: the timeline line, the "now" dot, the next task, the progress head, the Focus ring, and the home page. Everyday feedback stays at 120 to 320 ms, and everything turns off with Reduce Motion.
-- **The home page moves with scroll on phones too**: the hero's cards drift, the steps fill a line, a light uncovers the timeline, icons play once, and numbers count up. Text never fades in.
+- **The home page moves with scroll on phones too**: the hero's cards drift, the steps fill a line, a light uncovers the timeline, pictures play once, and numbers count up. Text never fades in.
 - **Focus mode is always dark.**
 - **MongoDB and ID sign-in instead of Supabase and email codes**, by request. The earlier version is kept in `archive/supabase/`.
+- **Pastel tiles, bold type, pictures, and a floating menu instead of the paper-notebook look**, by request (December 2026). Dayline's orange stays the brand color, and every tile color keeps text at 4.5:1 or better.

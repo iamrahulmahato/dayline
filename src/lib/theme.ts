@@ -3,7 +3,7 @@
 export type ThemePreference = "system" | "light" | "dark";
 
 const KEY = "st-theme";
-const LIGHT = "#f6f5f1";
+const LIGHT = "#fbfaf7";
 const DARK = "#0e0e0d";
 
 /** Runs in <head> before first paint so a forced theme never flashes. */

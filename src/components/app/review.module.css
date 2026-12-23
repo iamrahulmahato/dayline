@@ -60,8 +60,8 @@
   align-items: center;
   gap: 6px;
   min-height: var(--tap);
-  padding: 0 12px;
-  border-radius: var(--radius-control);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink);
   font-size: 14px;
@@ -79,9 +79,10 @@
 
 .clearTitle {
   font-family: var(--font-display);
+  font-weight: 700;
   font-size: var(--fs-title);
   line-height: 40px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 .clearAction {
@@ -95,42 +96,56 @@
   padding: 16px var(--gutter) 0;
 }
 
+/* A pastel tile: picture on the left, the sentence, then a pill button under it. */
 .banner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
-  min-height: 56px;
-  padding: 6px 6px 6px 14px;
-  border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--signal) 9%, var(--surface));
-  box-shadow: inset 3px 0 0 var(--signal);
+  column-gap: 12px;
+  row-gap: 8px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 20px;
+  background: var(--tone, var(--tile-rose));
+}
+
+.bannerArt {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
 }
 
 .bannerText {
-  flex: 1 1 auto;
   min-width: 0;
   font-size: 15px;
   line-height: 20px;
 }
 
 .bannerText strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .bannerButton {
-  flex: none;
+  justify-self: start;
   min-height: var(--tap);
-  padding: 0 12px;
-  border-radius: var(--radius-control);
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  transition: opacity 120ms var(--ease-out);
+  transition:
+    transform 120ms var(--ease-out),
+    opacity 120ms var(--ease-out);
 }
 
 .bannerButton:active {
+  transform: scale(0.97);
+  opacity: 0.8;
+}
+
+.bannerButton:disabled {
   opacity: 0.55;
 }

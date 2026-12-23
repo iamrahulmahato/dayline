@@ -145,6 +145,15 @@ export async function signIn(page: Page, loginId: string) {
   await settled(page);
 }
 
+/** Opens quick add with the + in the bottom menu, and returns its text field (focused). */
+export async function openQuickAdd(page: Page) {
+  await page.getByRole("navigation", { name: "Lists" }).getByRole("button", { name: "Add a task" }).click();
+  const input = page.getByRole("textbox", { name: "Add a task" });
+  await input.waitFor({ state: "visible" });
+  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Add a task");
+  return input;
+}
+
 /** The list streams in after the static shell; wait until it has replaced the placeholder. */
 export async function settled(page: Page) {
   await page.waitForFunction(() => !document.querySelector('div[hidden][id^="S:"]') && !!document.querySelector("main#list"));

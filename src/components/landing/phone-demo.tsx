@@ -2,6 +2,7 @@
 
 import {
   AnimatePresence,
+  LayoutGroup,
   m,
   useInView,
   useMotionValueEvent,
@@ -11,6 +12,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BottomNavView } from "@/components/app/bottom-nav";
 import { HeaderView } from "@/components/app/header";
 import { LogoMark } from "@/components/logo";
 import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-rows";
@@ -71,7 +73,10 @@ function Screen({
         progress={done / 3}
         progressLabel={`${done} of 3 done today`}
         initials="AM"
-        tab="today"
+        alerts={0}
+        // The logo looks up when the reminder lands, and cheers when the day is clear.
+        mood={stage >= 4 ? "happy" : stage >= 1 && stage < 3 ? "wide" : "idle"}
+        celebrate={stage >= 4 ? 1 : 0}
       />
       <div className={styles.screenList}>
         <AnimatePresence initial={false}>
@@ -116,6 +121,9 @@ function Screen({
           )}
         </AnimatePresence>
       </div>
+      <LayoutGroup id="story-nav">
+        <BottomNavView tab="today" inline />
+      </LayoutGroup>
       <m.div
         className={styles.notificationSlot}
         style={bannerY ? { y: bannerY } : undefined}

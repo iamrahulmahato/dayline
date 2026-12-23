@@ -18,6 +18,9 @@
 /screenshots
 /lighthouse
 
+# design reference frames (not part of the app)
+/inspire-video
+
 # next.js
 /.next/
 /out/

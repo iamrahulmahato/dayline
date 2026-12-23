@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { clearFocus, ensureUser, findTask, resetTasks, settled, signIn, updateUser } from "./helpers";
+import { clearFocus, ensureUser, findTask, openQuickAdd, resetTasks, settled, signIn, updateUser } from "./helpers";
 
 /** Screenshots of the timeline, focus, check-in, stats, and plain-words quick add. */
 
@@ -50,8 +50,7 @@ for (const scheme of ["light", "dark"] as const) {
     await shot(page, project, `done-stats-${scheme}`);
 
     await page.getByRole("link", { name: "Today", exact: true }).click();
-    const input = page.getByRole("textbox", { name: "Add a task" });
-    await input.click();
+    const input = await openQuickAdd(page);
     await input.fill("Call mom tomorrow 6pm 15 min !high");
     await shot(page, project, `quick-add-parsed-${scheme}`);
     await page.keyboard.press("Escape");

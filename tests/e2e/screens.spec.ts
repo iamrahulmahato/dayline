@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { ensureUser, findTask, resetTasks, SAMPLE_DAY, signIn } from "./helpers";
+import { ensureUser, findTask, openQuickAdd, resetTasks, SAMPLE_DAY, signIn } from "./helpers";
 
 /**
  * Captures every screen at each project's viewport in light and dark mode,
@@ -42,8 +42,13 @@ for (const scheme of SCHEMES) {
     await expect(page.getByRole("heading", { name: "Done", level: 1 })).toBeVisible();
     await shot(page, project, `done-${scheme}`);
 
-    await page.getByRole("link", { name: "Today" }).click();
-    await page.getByRole("link", { name: /Finish the quarterly report draft/ }).click();
+    await page.getByRole("link", { name: "Today", exact: true }).click();
+    await page
+      .getByRole("main")
+      .getByRole("listitem")
+      .filter({ hasText: "Finish the quarterly report draft" })
+      .getByRole("link")
+      .click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await shot(page, project, `task-sheet-${scheme}`);
 
@@ -59,8 +64,8 @@ for (const scheme of SCHEMES) {
     await shot(page, project, `settings-${scheme}`);
     await page.keyboard.press("Escape");
 
-    await page.getByRole("textbox", { name: "Add a task" }).click();
-    await page.getByRole("textbox", { name: "Add a task" }).fill("Buy oat milk");
+    const input = await openQuickAdd(page);
+    await input.fill("Buy oat milk");
     await shot(page, project, `quick-add-${scheme}`);
     await page.keyboard.press("Escape");
 

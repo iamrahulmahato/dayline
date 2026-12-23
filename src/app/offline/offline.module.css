@@ -11,10 +11,10 @@
 
 .title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   line-height: 40px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 .body {

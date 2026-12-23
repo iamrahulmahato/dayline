@@ -7,21 +7,35 @@ import opentype from "opentype.js";
 import sharp from "sharp";
 
 const require = createRequire(import.meta.url);
-const PAPER = "#F6F5F1";
+const PAPER = "#FBFAF7";
 const SURFACE = "#FFFFFF";
 const INK = "#141414";
 const INK_2 = "#5E5E5B";
-const LINE = "#E4E2DC";
+const LINE = "#EBE9E3";
 const SIGNAL = "#FF5A1F";
 const SIGNAL_INK = "#C2410C";
 const DARK = { paper: "#0E0E0D", surface: "#161615", ink: "#EDECE8", ink2: "#A3A29D", line: "#262624", signal: "#FF6A33" };
+
+// The eyes inside the D, as in src/components/logo.tsx (EYES).
+const EYE = { left: 248, right: 302, y: 230, width: 34, height: 72 };
+
+/** The two eyes, as rects or with a class instead of a fill. */
+function eyes(fill, attrs = "") {
+  return [EYE.left, EYE.right]
+    .map(
+      (x) =>
+        `<rect ${attrs} x="${x - EYE.width / 2}" y="${EYE.y - EYE.height / 2}" width="${EYE.width}" height="${EYE.height}" rx="${EYE.width / 2}"${fill ? ` fill="${fill}"` : ""}/>`,
+    )
+    .join("");
+}
 
 /** The glyph without its tile, on the 512 grid. `ring` is the tile color around the dot. */
 function glyph({ bowl = PAPER, stem = SIGNAL, ring = INK } = {}) {
   return `<path d="M196 136H244A120 120 0 0 1 244 376H196" fill="none" stroke="${bowl}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M196 136V376" fill="none" stroke="${stem}" stroke-width="40" stroke-linecap="round"/>
 <circle cx="364" cy="256" r="58" fill="${stem}" opacity="0.22"/>
-<circle cx="364" cy="256" r="34" fill="${stem}" stroke="${ring}" stroke-width="14"/>`;
+<circle cx="364" cy="256" r="34" fill="${stem}" stroke="${ring}" stroke-width="14"/>
+${eyes(bowl)}`;
 }
 
 // The glyph's visual centre (stem plus dot), so it sits centred in a tile.
@@ -45,17 +59,18 @@ function badgeSvg(size) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
 <g transform="translate(256 256) scale(1.1) translate(${-CENTRE.x} ${-CENTRE.y})">
 <path d="M196 136H244A120 120 0 0 1 244 376H196M196 136V376" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="364" cy="256" r="40" fill="#fff"/></g></svg>`;
+<circle cx="364" cy="256" r="40" fill="#fff"/>${eyes("#fff")}</g></svg>`;
 }
 
 /** SVG favicon that turns light on dark browser chrome. */
 function faviconSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><style>.t{fill:${INK}}.b{stroke:${PAPER}}.r{stroke:${INK}}@media (prefers-color-scheme: dark){.t{fill:${DARK.ink}}.b{stroke:${DARK.paper}}.r{stroke:${DARK.ink}}}</style>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><style>.t{fill:${INK}}.b{stroke:${PAPER}}.e{fill:${PAPER}}.r{stroke:${INK}}@media (prefers-color-scheme: dark){.t{fill:${DARK.ink}}.b{stroke:${DARK.paper}}.e{fill:${DARK.paper}}.r{stroke:${DARK.ink}}}</style>
 <rect class="t" width="512" height="512" rx="116"/>
 <g transform="translate(256 256) scale(0.92) translate(${-CENTRE.x} ${-CENTRE.y})">
 <path class="b" d="M196 136H244A120 120 0 0 1 244 376H196" fill="none" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M196 136V376" fill="none" stroke="${SIGNAL}" stroke-width="40" stroke-linecap="round"/>
-<circle class="r" cx="364" cy="256" r="34" fill="${SIGNAL}" stroke-width="14"/></g></svg>
+<circle class="r" cx="364" cy="256" r="34" fill="${SIGNAL}" stroke-width="14"/>
+${eyes(null, 'class="e"')}</g></svg>
 `;
 }
 
@@ -94,10 +109,10 @@ function loadFont(file) {
 }
 
 const fonts = {
-  serif: loadFont("@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff"),
   sans: loadFont("@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff"),
   medium: loadFont("@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff"),
-  bold: loadFont("@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff"),
+  // Display text is bold and tight, like the app's titles.
+  heavy: loadFont("@fontsource/instrument-sans/files/instrument-sans-latin-700-normal.woff"),
 };
 
 /** Path data for a line of text, with tracking in em units. */
@@ -165,8 +180,9 @@ function banner({ width, height, theme, tagline, sub }) {
   const left = Math.round(width * 0.07);
   const markSize = 96;
   const markY = Math.round(height * 0.2);
-  const name = text(fonts.bold, "Dayline", left + markSize + 24, markY + 72, 78, -0.035);
-  const tag = text(fonts.serif, tagline, left, markY + markSize + 96, 64, -0.02);
+  const name = text(fonts.heavy, "Dayline", left + markSize + 24, markY + 72, 78, -0.045);
+  // Narrower pictures get a smaller line, so it ends well before the timeline.
+  const tag = text(fonts.heavy, tagline, left, markY + markSize + 96, width < 1400 ? 46 : 56, -0.04);
   const subline = text(fonts.sans, sub, left, markY + markSize + 150, 28);
   const tileFill = theme === "dark" ? DARK.ink : INK;
   const bowl = theme === "dark" ? DARK.paper : PAPER;

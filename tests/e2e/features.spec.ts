@@ -6,6 +6,7 @@ import {
   focusSessions,
   getUser,
   londonDay,
+  openQuickAdd,
   resetTasks,
   settled,
   signIn,
@@ -74,8 +75,7 @@ test("Use this plan gives each suggested task its time, Top 3 first", async ({ p
 test("quick add reads the day, time, length, and priority from the words", async ({ page }) => {
   await resetTasks(userId, []);
   await signIn(page, LOGIN);
-  const input = page.getByRole("textbox", { name: "Add a task" });
-  await input.click();
+  const input = await openQuickAdd(page);
   await input.fill("Call mom tomorrow 6pm 15 min !high");
   await input.press("Enter");
 

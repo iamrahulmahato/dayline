@@ -3,11 +3,11 @@
 }
 
 .section {
-  padding: 28px var(--gutter) 10px;
+  padding: 26px var(--gutter) 6px;
   font-size: var(--fs-section);
   line-height: 28px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .panel > section:first-child .section {
@@ -29,55 +29,22 @@
   padding: 40px var(--gutter) 24px;
 }
 
-.art {
-  margin: 0 0 4px -8px;
-  overflow: visible;
-}
-
-.artLine,
-.artFaint {
-  stroke: var(--signal);
-  stroke-linecap: round;
-}
-
-.artLine {
-  stroke-width: 2.5px;
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--signal) 60%, transparent));
-}
-
-.artFaint {
-  stroke-width: 2px;
-  opacity: 0.35;
-}
-
-.artNode {
-  fill: var(--paper);
-  stroke: var(--ink-3);
-  stroke-width: 1.5px;
-}
-
-.artOrb {
-  fill: var(--signal);
-}
-
-.artDone {
-  fill: var(--signal);
-}
-
-.artCheck {
-  fill: none;
-  stroke: var(--on-signal);
-  stroke-width: 1.75px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.emptyArt {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 4px;
+  border-radius: 32px;
+  background: var(--tone);
 }
 
 .emptyTitle {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   line-height: 40px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 .emptyBody {

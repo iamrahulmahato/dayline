@@ -1,16 +1,22 @@
 "use client";
 
-import { m } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { MouseEvent } from "react";
-import { PlayIcon } from "@/components/icons";
+import { Art } from "@/components/art";
+import { ArrowUpRightIcon, PlayIcon } from "@/components/icons";
+import { LiveMark } from "@/components/live-mark";
+import { OwnPresence } from "@/components/own-presence";
+import { CATEGORY_TONE, categoryFor } from "@/lib/category";
 import { EASE_OUT } from "@/lib/motion";
 import { nextUp, type DayPlan } from "@/lib/plan";
+import { currentStreak } from "@/lib/stats";
 import { formatTime, zonedParts } from "@/lib/time";
+import { RollingNumber } from "./header";
+import type { Tab } from "./nav";
 import styles from "./next-up.module.css";
-import { useApp, useDayPlan } from "./store";
+import { useApp, useDayPlan, useTodayView, useWeek } from "./store";
 
 const HOUR = 3_600_000;
-const R = 24;
 
 /** "in 25 min", "in 1 h 5 min", "now". */
 function until(ms: number): string {
@@ -22,9 +28,8 @@ function until(ms: number): string {
   return rest === 0 ? `in ${h} h` : `in ${h} h ${rest} min`;
 }
 
-/** Where each of today's tasks sits on a strip from the first hour to the last. */
+/** Today as a strip, from the hour before the first task to the hour after the last. */
 function DayStrip({ plan, timeZone }: { plan: DayPlan; timeZone: string }) {
-  // From the hour before the first task to the hour after the last, on the user's clock.
   const floorHour = (t: number) => {
     const p = zonedParts(t, timeZone);
     return t - (p.minute * 60 + p.second) * 1000 - (t % 1000);
@@ -65,59 +70,61 @@ function DayStrip({ plan, timeZone }: { plan: DayPlan; timeZone: string }) {
   );
 }
 
-/**
- * The top of Today: the one task to do next, how soon it starts, a Start
- * button for Focus, and today drawn as a strip. Tapping it opens the task.
- */
-export function NextUp({ onOpen, onFocus }: { onOpen: (id: string) => void; onFocus: (id: string) => void }) {
-  const plan = useDayPlan();
-  const timeZone = useApp((s) => s.timeZone);
-  const next = nextUp(plan);
-  if (!next) return null;
-
-  const running = next.start <= plan.now;
-  // The ring fills over the last hour before the start, then through the task itself.
-  const fill = running
-    ? Math.min(1, (plan.now - next.start) / Math.max(1, next.end - next.start))
-    : Math.max(0.04, 1 - (next.start - plan.now) / HOUR);
-  const lead = running ? `Now · until ${formatTime(next.end, timeZone)}` : `Next ${until(next.start - plan.now)}`;
-  const planned = next.kind === "planned";
-  const done = plan.items.filter((i) => i.kind === "done").length;
-
-  function open(event: MouseEvent<HTMLAnchorElement>) {
+function goHandler(run: () => void) {
+  return (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
-    onOpen(next!.task.id);
-  }
+    run();
+  };
+}
 
+/** The big tile: the one task to do next, how soon, and a Start button for Focus. */
+function NextTile({
+  plan,
+  timeZone,
+  onOpen,
+  onFocus,
+}: {
+  plan: DayPlan;
+  timeZone: string;
+  onOpen: (id: string) => void;
+  onFocus: (id: string) => void;
+}) {
+  const next = nextUp(plan)!;
+  const running = next.start <= plan.now;
+  const kind = categoryFor(next.task.title);
   return (
-    <section className={styles.card} aria-label="Next up">
-      <div className={styles.row}>
-        <div className={styles.ring} aria-hidden="true">
-          <svg viewBox="0 0 60 60" className={styles.ringSvg}>
-            <circle className={styles.ringTrack} cx="30" cy="30" r={R} />
-            <m.circle
-              className={styles.ringFill}
-              cx="30"
-              cy="30"
-              r={R}
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: fill }}
-              transition={{ duration: 0.9, ease: EASE_OUT }}
-            />
-          </svg>
-          <span className={styles.ringText}>{running ? "Now" : `${Math.max(0, Math.round((next.start - plan.now) / 60_000))}`}</span>
-          {running ? null : <span className={styles.ringUnit}>min</span>}
-        </div>
-        <a className={styles.body} href={`/tasks/${next.task.id}`} onClick={open}>
-          <span className={styles.lead}>{lead}</span>
-          <span className={styles.title}>{next.task.title}</span>
-          <span className={styles.meta}>
-            {formatTime(next.start, timeZone)}–{formatTime(next.end, timeZone)}
-            {planned ? " · suggested slot" : ""}
-            {done > 0 ? ` · ${done} done today` : ""}
-          </span>
+    <section className={styles.hero} data-tone={CATEGORY_TONE[kind]} aria-label="Next up">
+      <div className={styles.heroText}>
+        <span className={styles.eyebrow}>Next up</span>
+        <span className={styles.when}>{running ? "Now" : until(next.start - plan.now)}</span>
+        <a className={styles.heroTitle} href={`/tasks/${next.task.id}`} onClick={goHandler(() => onOpen(next.task.id))}>
+          {next.task.title}
         </a>
+        <span className={styles.heroMeta}>
+          {formatTime(next.start, timeZone)}–{formatTime(next.end, timeZone)}
+          {next.kind === "planned" ? " · free slot" : ""}
+        </span>
+      </div>
+      <div className={styles.heroArt}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <m.div
+            key={next.task.id}
+            initial={{ scale: 0.4, rotate: -14, opacity: 0 }}
+            animate={{ scale: 1, rotate: 0, opacity: 1, transition: { type: "spring", visualDuration: 0.45, bounce: 0.35 } }}
+            exit={{ scale: 0.6, opacity: 0, transition: { duration: 0.15 } }}
+          >
+            <OwnPresence>
+              <div className={styles.bob}>
+                <Art kind={kind} size={92} />
+              </div>
+            </OwnPresence>
+          </m.div>
+        </AnimatePresence>
+        <span className={styles.spark} aria-hidden="true" />
+      </div>
+      <div className={styles.heroBottom}>
+        <DayStrip plan={plan} timeZone={timeZone} />
         <button
           type="button"
           className={styles.start}
@@ -128,7 +135,111 @@ export function NextUp({ onOpen, onFocus }: { onOpen: (id: string) => void; onFo
           <PlayIcon size={22} />
         </button>
       </div>
-      <DayStrip plan={plan} timeZone={timeZone} />
     </section>
+  );
+}
+
+/** When nothing is scheduled next: either the day is done, or it needs a plan. */
+function RestTile({ allDone, onShowTab }: { allDone: boolean; onShowTab: (tab: Tab) => void }) {
+  return (
+    <section className={styles.hero} data-tone={allDone ? "mint" : "lilac"} aria-label="Next up">
+      <div className={styles.heroText}>
+        <span className={styles.eyebrow}>{allDone ? "Today" : "Next up"}</span>
+        <span className={[styles.when, allDone ? "" : styles.whenLong].join(" ")}>
+          {allDone ? "All done" : "Nothing scheduled"}
+        </span>
+        {allDone ? (
+          <span className={styles.heroMeta}>Enjoy the rest of the day.</span>
+        ) : (
+          <a className={styles.heroLink} href="/timeline" onClick={goHandler(() => onShowTab("timeline"))}>
+            Plan the rest of the day
+            <ArrowUpRightIcon size={18} />
+          </a>
+        )}
+      </div>
+      <div className={styles.heroArt} aria-hidden="true">
+        {/* All done: the mark cheers, and rings go round it once. Otherwise it thinks about a plan. */}
+        <LiveMark size={76} mood={allDone ? "happy" : "think"} celebrate={allDone ? 1 : 0} float />
+        <span className={styles.spark} />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The top of Today, in tiles: what's next, how much is done, and the streak.
+ * Each tile is a door: tap through to the task, Focus, or the week's stats.
+ */
+export function TodayTiles({
+  onOpen,
+  onFocus,
+  onShowTab,
+}: {
+  onOpen: (id: string) => void;
+  onFocus: (id: string) => void;
+  onShowTab: (tab: Tab) => void;
+}) {
+  const plan = useDayPlan();
+  const view = useTodayView();
+  const week = useWeek();
+  const stats = useApp((s) => s.stats);
+  const timeZone = useApp((s) => s.timeZone);
+  const streak = currentStreak(stats, view.doneToday);
+  const focusToday = week[week.length - 1]?.focusMinutes ?? 0;
+  const max = Math.max(1, ...week.map((d) => d.done));
+  const hasNext = nextUp(plan) !== null;
+
+  return (
+    <div className={styles.bento}>
+      {hasNext ? (
+        <NextTile plan={plan} timeZone={timeZone} onOpen={onOpen} onFocus={onFocus} />
+      ) : (
+        <RestTile allDone={view.total > 0 && view.open === 0} onShowTab={onShowTab} />
+      )}
+      <div className={styles.pair}>
+        <a className={styles.tile} data-tone="mint" href="/done" onClick={goHandler(() => onShowTab("done"))}>
+          <span className={styles.tileHead}>
+            Done today
+            <ArrowUpRightIcon size={18} />
+          </span>
+          <span className={styles.big}>
+            <RollingNumber value={view.doneToday} />
+            <span className={styles.of}>/{view.total}</span>
+          </span>
+          <span className={styles.sub}>{view.open === 0 ? "Nothing left" : `${view.open} left`}</span>
+          <span className={styles.bars} aria-hidden="true">
+            {week.map((d, i) => (
+              <m.span
+                key={d.key}
+                className={styles.bar}
+                data-today={d.isToday ? "true" : undefined}
+                style={{ height: `${Math.max(12, (d.done / max) * 100)}%` }}
+                initial={{ scaleY: 0 }}
+                animate={{ scaleY: 1 }}
+                transition={{ type: "spring", visualDuration: 0.5, bounce: 0.25, delay: 0.1 + i * 0.04 }}
+              />
+            ))}
+          </span>
+        </a>
+        <a className={styles.tile} data-tone="butter" href="/done" onClick={goHandler(() => onShowTab("done"))}>
+          <span className={styles.tileHead}>
+            In a row
+            <ArrowUpRightIcon size={18} />
+          </span>
+          <span className={styles.big}>
+            <RollingNumber value={streak} />
+            <span className={styles.of}> {streak === 1 ? "day" : "days"}</span>
+          </span>
+          <span className={styles.sub}>
+            {focusToday > 0 ? `${focusToday} min focused` : view.doneToday > 0 ? "Kept today" : "Finish one to keep it"}
+          </span>
+          <span className={styles.tileArt}>
+            <span className={styles.flicker}>
+              <Art kind="flame" size={58} />
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
   );
 }

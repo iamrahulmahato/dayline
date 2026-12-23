@@ -12,25 +12,78 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  align-self: flex-start;
+  min-height: var(--tap);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   text-decoration: none;
 }
 
-/* A few real rows show what the app is. Decorative, so they fade back. */
-.preview {
+/* The mark on a peach tile, watching the form below. Decorative. */
+.stage {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin: 24px calc(-1 * var(--gutter)) 0;
+  min-height: 0;
+  padding-top: 20px;
   pointer-events: none;
   user-select: none;
 }
 
-/* Short screens (landscape phones) drop the preview so the form stays visible. */
+.stageTile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(168px, 30dvh, 240px);
+  border-radius: var(--radius-sheet);
+  background: var(--tile-peach);
+}
+
+/* Two four-point glints that twinkle by the mark. */
+.glint {
+  position: absolute;
+  top: 22%;
+  left: calc(50% + 70px);
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.glint + .glint {
+  top: 64%;
+  left: calc(50% - 88px);
+  width: 11px;
+  height: 11px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glint {
+    animation: glint 2.8s ease-in-out infinite;
+  }
+
+  .glint + .glint {
+    animation-delay: -1.4s;
+  }
+}
+
+@keyframes glint {
+  0%,
+  100% {
+    transform: scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* Short screens (landscape phones) drop the picture so the form stays visible. */
 @media (max-height: 640px) {
-  .preview {
+  .stage {
     display: none;
   }
 }
@@ -53,10 +106,10 @@
 
 .title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: var(--fs-title);
   line-height: 40px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 .lede {

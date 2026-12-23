@@ -1,4 +1,4 @@
-/* Buttons, chips, and segmented controls. 8px radius, 44px tall or more. */
+/* Buttons, chips, and segmented controls: pill shaped, 44px tall or more. */
 
 .button {
   position: relative;
@@ -9,7 +9,7 @@
   min-height: 48px;
   min-width: var(--tap);
   padding: 0 20px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   font-size: var(--fs-body);
   font-weight: 600;
   line-height: 20px;
@@ -79,7 +79,7 @@
   place-items: center;
   width: var(--tap);
   height: var(--tap);
-  border-radius: var(--radius-control);
+  border-radius: 50%;
   color: var(--ink);
   transition: opacity 120ms var(--ease-out);
 }
@@ -102,7 +102,7 @@
   min-width: var(--tap);
   min-height: var(--tap);
   padding: 0 12px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink);
@@ -137,14 +137,14 @@
   grid-auto-columns: 1fr;
   gap: 4px;
   padding: 4px;
-  border-radius: calc(var(--radius-control) + 4px);
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--line) 60%, transparent);
 }
 
 .segment {
   min-height: var(--tap);
   padding: 0 8px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   color: var(--ink-2);
   font-size: 15px;
   font-weight: 500;

@@ -2,7 +2,7 @@
 
 import { m, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, type ReactNode } from "react";
-import { BellIcon, CalendarIcon, FlameIcon, MicIcon, MoonIcon, PlayIcon, SendIcon } from "@/components/icons";
+import { Art, type ArtKind } from "@/components/art";
 import styles from "./landing.module.css";
 
 /**
@@ -34,43 +34,37 @@ export function TimelineReveal({ children }: { children: ReactNode }) {
   );
 }
 
-export type FeatureIconName = "mic" | "bell" | "play" | "moon" | "flame" | "send" | "calendar";
+type Move = { keyframes: Record<string, number[]>; origin: string; duration: number };
 
-const ICONS: Record<FeatureIconName, ReactNode> = {
-  mic: <MicIcon />,
-  bell: <BellIcon />,
-  play: <PlayIcon />,
-  moon: <MoonIcon />,
-  flame: <FlameIcon />,
-  send: <SendIcon />,
-  calendar: <CalendarIcon />,
+// Each picture does its own small thing once, when it scrolls fully into
+// view, and ends where it started, so it reads fine without JavaScript too.
+const HOP: Move = { keyframes: { y: [0, -12, 0, -5, 0], scaleY: [1, 1.06, 0.92, 1.02, 1] }, origin: "50% 100%", duration: 0.8 };
+const MOVES: Partial<Record<ArtKind, Move>> = {
+  task: HOP,
+  call: { keyframes: { rotate: [0, -12, 10, -8, 5, 0] }, origin: "50% 60%", duration: 0.8 },
+  clock: { keyframes: { rotate: [0, 14, -12, 8, -4, 0], y: [0, -4, 0, -2, 0, 0] }, origin: "50% 30%", duration: 0.9 },
+  target: { keyframes: { scale: [1, 1.16, 0.94, 1.05, 1] }, origin: "50% 50%", duration: 0.8 },
+  moon: { keyframes: { rotate: [0, -28, 8, 0] }, origin: "50% 50%", duration: 0.9 },
+  flame: { keyframes: { scaleY: [1, 1.22, 0.9, 1.1, 1], scaleX: [1, 0.92, 1.04, 0.97, 1] }, origin: "50% 90%", duration: 0.9 },
+  mail: { keyframes: { x: [0, 16, -16, 0], y: [0, -12, 12, 0], opacity: [1, 0, 0, 1] }, origin: "50% 50%", duration: 0.8 },
+  trophy: { keyframes: { rotate: [0, -8, 8, -4, 0], y: [0, -10, 0, -4, 0] }, origin: "50% 100%", duration: 0.9 },
+  home: HOP,
 };
 
-// Each icon does its own small thing once, when it scrolls fully into view,
-// and ends where it started, so it reads fine without JavaScript too.
-const MOVES: Record<FeatureIconName, { keyframes: Record<string, number[]>; origin: string; duration: number }> = {
-  mic: { keyframes: { scale: [1, 1.22, 0.94, 1.08, 1] }, origin: "50% 50%", duration: 0.8 },
-  bell: { keyframes: { rotate: [0, 18, -14, 9, -5, 0] }, origin: "50% 15%", duration: 0.9 },
-  play: { keyframes: { x: [0, 7, -3, 0], scale: [1, 1.1, 1, 1] }, origin: "50% 50%", duration: 0.7 },
-  moon: { keyframes: { rotate: [0, -32, 8, 0] }, origin: "50% 50%", duration: 0.9 },
-  flame: { keyframes: { scaleY: [1, 1.25, 0.9, 1.12, 1], scaleX: [1, 0.92, 1.04, 0.97, 1] }, origin: "50% 90%", duration: 0.9 },
-  send: { keyframes: { x: [0, 14, -14, 0], y: [0, -14, 14, 0], opacity: [1, 0, 0, 1] }, origin: "50% 50%", duration: 0.8 },
-  calendar: { keyframes: { y: [0, -6, 0, -3, 0] }, origin: "50% 100%", duration: 0.7 },
-};
-
-export function FeatureIcon({ name }: { name: FeatureIconName }) {
+/** One of Dayline's pictures, with its own one-time move as it scrolls into view. */
+export function FeatureArt({ kind, size = 64, className }: { kind: ArtKind; size?: number; className?: string }) {
   const reduce = useReducedMotion();
-  const move = MOVES[name];
+  const move = MOVES[kind] ?? HOP;
   return (
     <m.span
-      className={styles.featureIcon}
+      className={className}
       aria-hidden="true"
-      style={{ transformOrigin: move.origin }}
+      style={{ display: "block", transformOrigin: move.origin }}
       whileInView={reduce ? undefined : move.keyframes}
       viewport={{ once: true, amount: 1 }}
-      transition={{ duration: move.duration, ease: "easeInOut", delay: 0.1 }}
+      transition={{ duration: move.duration, ease: "easeInOut", delay: 0.15 }}
     >
-      {ICONS[name]}
+      <Art kind={kind} size={size} />
     </m.span>
   );
 }

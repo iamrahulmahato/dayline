@@ -4,13 +4,13 @@ inclusion: always
 
 # Dayline: product and stack
 
-The app was renamed from Super To-Do to **Dayline** (logo: a "D" drawn as the timeline, `assets/logo.svg`, exported by `npm run icons`). Keep the database name `super_todo` and the Vercel project `super-todo`. The GitHub repo is `iamrahulmahato/dayline`; the app lives at https://dayline-tasks.vercel.app (the old https://super-todo-ten.vercel.app still works).
+The app was renamed from Super To-Do to **Dayline** (logo: a "D" drawn as the timeline, with two eyes inside the D, `assets/logo.svg`, exported by `npm run icons`; `LiveMark` is the animated version). Keep the database name `super_todo` and the Vercel project `super-todo`. The GitHub repo is `iamrahulmahato/dayline`; the app lives at https://dayline-tasks.vercel.app (the old https://super-todo-ten.vercel.app still works).
 
 The design rules are in design-rules.md. This file records what was built and the decisions that later work should keep. README.md has the full picture and SETUP.md the deploy steps.
 
 ## Product
 
-- Tabs: Today (Top 3, then "Also today", overdue first), Timeline, Upcoming (by day, then "No date"), Done (week stats, then the last 14 days).
+- Tabs, in the floating bottom menu around the + button: Today (tiles, then Top 3, then "Also today", overdue first), Timeline, Upcoming (by day, then "No date"), Done (the week as tappable bars, that day's done list, "The bigger picture" by category, then older days of the last 14).
 - Tasks have a title, notes, a day (`due_on`) and an optional time (`due_at`), priority, estimate, steps (array on the task), and a Top 3 rank.
 - Reminders fire at the due time minus the user's lead time (0, 10, or 30 minutes), by web push and Telegram, with Done and Snooze 1h buttons.
 - Unanswered reminders repeat every `nag_minutes` (default 15, 0 is off), at most 3 times. The first goes to the phone; repeats also go to Telegram; Telegram gets the first one too when there's no push subscription or repeats are off.
@@ -30,7 +30,7 @@ The design rules are in design-rules.md. This file records what was built and th
 
 ## Timeline, plan, and capture
 
-- Today opens with **Next up** (`next-up.tsx`): the `nextUp()` task, a countdown ring (fills over the last hour, then through the task), a Start button for Focus, and a strip of the day from the hour before the first task to the hour after the last.
+- Today opens with tiles (`TodayTiles` in `next-up.tsx`): **Next up** (the `nextUp()` task with its category picture, "in 25 min", a strip of the day from the hour before the first task to the hour after the last, and a round Start button for Focus), then **Done today** (count and week bars) and **In a row** (streak). With nothing next, the big tile says "All done" (the mark is happy and rings go round once) or "Nothing scheduled" (the mark thinks, with a link to plan the day).
 - **Add to calendar** (`src/lib/calendar.ts`) is the offline answer: an .ics file with a VALARM at the reminder time (9:00 for untimed tasks) and a stable UID, or a Google Calendar link. Web push can't arrive without internet; the phone calendar can.
 
 - `planDay()` in `src/lib/plan.ts` is the one planner: the Timeline tab, Today's banners, and the landing page all use it. Timed tasks keep their time; untimed ones get first-fit slots after now inside the user's day window (`day_start_minutes`, `day_end_minutes`), Top 3 first, on 5-minute steps, using the estimate or 30 minutes. What doesn't fit is overflow.
@@ -46,7 +46,11 @@ The design rules are in design-rules.md. This file records what was built and th
 - In-app navigation uses `window.history.pushState` (synced with `usePathname`), so tabs and sheets open without a server round trip.
 - Data goes through route handlers in `src/app/api` with zod validation, a same-origin check, and `requireUser()`.
 - Client state lives in a zustand store created per shell. Every change is optimistic, saves run in order per task, and a failed save rolls back with a Retry toast.
-- Motion 15 (`motion/react`): use `m.*` inside `LazyMotion`. Wrap the contents of anything with an `exit` animation in `OwnPresence`, otherwise a nested animated element that unmounts mid-exit can leave it stuck on screen. A second `HeaderView` on a page needs its own `LayoutGroup id`, or the tab underlines share a layout id.
+- Motion 15 (`motion/react`): use `m.*` inside `LazyMotion`. Wrap the contents of anything with an `exit` animation in `OwnPresence`, otherwise a nested animated element that unmounts mid-exit can leave it stuck on screen. A second `BottomNavView` on a page needs its own `LayoutGroup id`, or the active pills share the layout id "nav-pill".
+- Quick add stays mounted with its field hidden; the menu's + calls `QuickAddHandle.open()`, which focuses the field in the same tap so the iPhone keyboard opens. E2E tests open it with `openQuickAdd()` from `tests/e2e/helpers.ts`. The menu covers the bottom of the screen (`--dock` is 88px), so tests that drag rows scroll them to the middle first.
+- `.app` in `shell.module.css` has `overflow-x: clip`. Anything wider than the screen (the progress head's track, a tab sliding in) makes a phone zoom out its layout viewport, which lifts the fixed menu and toasts and made the Undo toast unclickable.
+- The header logo's mood (`AppHeader` in `app-shell.tsx`): a wink for 1.4 s after each task is done, wide while anything is overdue, happy when today is all done, asleep outside the day window, otherwise idle; `celebrateAt` sends the rings. On the sign-in page the mark follows the ID as it's typed, shuts its eyes for the password, peeks while it's shown, thinks while checking, shakes at an error, and smiles on success.
+- Text the tests rely on: the h2 "This week" on Done, "All clear for today." only in `AllClear`, "X of Y done" in Today's meta line, and no link name containing "Timeline" other than the menu's.
 - Dates go through `src/lib/time.ts` with an explicit IANA time zone; never use the server's local time.
 - Production values live in `.env.deploy`. Never name it `.env.production.local`: `next start` loads that over `.env.local`.
 - Client code that needs a random id uses `uuid()` from `src/lib/uuid.ts`; `crypto.randomUUID` is missing on plain http pages (a phone on the same Wi-Fi).
@@ -60,5 +64,6 @@ The design rules are in design-rules.md. This file records what was built and th
 - The medium-priority ring is ink-2, for 3:1 contrast.
 - Display moments may run past 400 ms, because the user asked for bolder graphics and a glowing, Marvel-style timeline: the timeline line drawing in (700 ms), the comet down the line when the day is clear (1.2 s), spark bursts (up to 1 s), and soft endless pulses (the "now" dot, the flowing future line, missed-task branches, a full progress head). They use transform, opacity, or SVG stroke only and turn off with Reduce Motion. Everyday feedback keeps the 120/200/320 ms timings.
 - The signal glow is allowed on the timeline line, the "now" dot, the next task's card, the progress head, and the Focus ring. No other glows, and still no blobs or gradients behind content.
-- The landing page moves with scroll on every device, because the user asked for animation while scrolling on mobile: hero parallax, the steps' fill line, the timeline reveal, and one-time feature icon moves. Only pictures move; text never fades in.
+- The landing page moves with scroll on every device, because the user asked for animation while scrolling on mobile: hero parallax, the steps' fill line, the timeline reveal, and one-time picture moves on the feature, number, and install tiles. Only pictures move; text never fades in.
+- The December 2026 redesign (pastel tiles, bold sans, pill menu, pictures, living logo) is described at the end of design-rules.md and wins over the older rules there.
 - Focus mode is always dark.

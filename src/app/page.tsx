@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ArtKind } from "@/components/art";
 import { ChevronDownIcon } from "@/components/icons";
 import { HeroVisual } from "@/components/landing/hero-visual";
 import { StoryMoment } from "@/components/landing/phone-demo";
-import { FeatureIcon, TimelineReveal, type FeatureIconName } from "@/components/landing/scroll-effects";
+import { FeatureArt, TimelineReveal } from "@/components/landing/scroll-effects";
 import { CompareTable, HeroStrands, MobileCta, StatsStrip, TypeDemo } from "@/components/landing/showcase";
 import styles from "@/components/landing/landing.module.css";
-import { Wordmark } from "@/components/logo";
+import { LiveMark } from "@/components/live-mark";
 import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-rows";
 import { Timeline } from "@/components/timeline/timeline";
 import controlStyles from "@/components/ui/controls.module.css";
+import type { Tone } from "@/lib/category";
 import { nextUp, planDay } from "@/lib/plan";
 
 export const metadata: Metadata = {
@@ -52,39 +54,46 @@ const SAMPLE_DAY = planDay(
   { startMinutes: 8 * 60, endMinutes: 13 * 60 },
 );
 
-const FEATURES: { icon: FeatureIconName; title: string; body: string }[] = [
+const FEATURES: { art: ArtKind; tone: Tone; title: string; body: string }[] = [
   {
-    icon: "calendar",
+    art: "task",
+    tone: "peach",
     title: "Rings with the internet off",
     body: "Tap Add to calendar on any task. Your phone's own calendar keeps the alarm, so it rings on time even on a plane.",
   },
   {
-    icon: "mic",
+    art: "call",
+    tone: "sky",
     title: "Type it the way you'd say it",
     body: "\u201cCall mom tomorrow 6pm 15 min\u201d becomes a task for tomorrow at 18:00 that takes 15 minutes. Or tap the mic and say it.",
   },
   {
-    icon: "bell",
+    art: "clock",
+    tone: "butter",
     title: "It asks again",
     body: "A reminder you don't answer comes back every 15 minutes, up to 3 times. You can change the gap or turn it off.",
   },
   {
-    icon: "play",
+    art: "target",
+    tone: "rose",
     title: "Focus on one task",
     body: "Press play on a task. The screen goes dark, a ring counts down its time, and the phone stays awake until you're done.",
   },
   {
-    icon: "moon",
+    art: "moon",
+    tone: "lilac",
     title: "An evening check-in",
     body: "At 21:00 it shows what's left. Move each task to tomorrow, finish it, or drop it, so the next day starts clean.",
   },
   {
-    icon: "flame",
+    art: "flame",
+    tone: "mint",
     title: "See your week",
-    body: "The Done tab shows the last 7 days, how many days in a row you finished something, and your focus time.",
+    body: "The Done tab shows the last 7 days as bars you can tap, how many days in a row you finished something, and what the week was about.",
   },
   {
-    icon: "send",
+    art: "mail",
+    tone: "sky",
     title: "Add from Telegram",
     body: "Send the bot a message like \u201cpay rent friday 9am\u201d and it's on your list, with an Undo button.",
   },
@@ -126,7 +135,8 @@ export default function LandingPage() {
     <div className={styles.page}>
       <header className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Dayline home">
-          <Wordmark size={30} />
+          <LiveMark size={32} follow />
+          <span>Dayline</span>
         </Link>
         <Link href="/today" className={styles.barLink}>
           Sign in
@@ -239,12 +249,10 @@ export default function LandingPage() {
           </h2>
           <ul className={styles.features}>
             {FEATURES.map((f) => (
-              <li key={f.title} className={styles.feature}>
-                <FeatureIcon name={f.icon} />
-                <div>
-                  <h3 className={styles.featureTitle}>{f.title}</h3>
-                  <p className={styles.featureBody}>{f.body}</p>
-                </div>
+              <li key={f.title} className={styles.feature} data-tone={f.tone}>
+                <h3 className={styles.featureTitle}>{f.title}</h3>
+                <FeatureArt kind={f.art} className={styles.featureArt} />
+                <p className={styles.featureBody}>{f.body}</p>
               </li>
             ))}
           </ul>
@@ -259,7 +267,8 @@ export default function LandingPage() {
             It installs from the browser in under a minute, with no app store. Then it opens like any other app.
           </p>
           <div className={styles.install}>
-            <div className={styles.installCard}>
+            <div className={styles.installCard} data-tone="mint">
+              <FeatureArt kind="call" size={56} className={styles.installArt} />
               <h3>Android</h3>
               <p className={styles.installNote}>In Chrome</p>
               <ol className={styles.steps}>
@@ -269,7 +278,8 @@ export default function LandingPage() {
                 <li>Open Settings (your initials, top right) and turn on Phone notifications.</li>
               </ol>
             </div>
-            <div className={styles.installCard}>
+            <div className={styles.installCard} data-tone="sky">
+              <FeatureArt kind="home" size={56} className={styles.installArt} />
               <h3>iPhone</h3>
               <p className={styles.installNote}>In Safari, iOS 16.4 or later</p>
               <ol className={styles.steps}>
@@ -301,14 +311,19 @@ export default function LandingPage() {
         </section>
 
         <section className={styles.final} aria-labelledby="final-title">
-          <h2 id="final-title" className={styles.sectionTitle}>
-            Put your day on one line.
-          </h2>
-          <p className={styles.sectionLede}>Pick an ID and a password. Your first list is one line away.</p>
-          <div className={styles.actions}>
-            <Link href="/today" className={[controlStyles.button, controlStyles.signal].join(" ")}>
-              Open the app
-            </Link>
+          <div className={styles.finalTile} data-tone="peach">
+            <span className={styles.finalArt} aria-hidden="true">
+              <LiveMark size={92} mood="happy" celebrate="view" float />
+            </span>
+            <h2 id="final-title" className={styles.sectionTitle}>
+              Put your day on one line.
+            </h2>
+            <p className={styles.finalLede}>Pick an ID and a password. Your first list is one line away.</p>
+            <div className={styles.actions}>
+              <Link href="/today" className={[controlStyles.button, controlStyles.primary].join(" ")}>
+                Open the app
+              </Link>
+            </div>
           </div>
         </section>
       </main>

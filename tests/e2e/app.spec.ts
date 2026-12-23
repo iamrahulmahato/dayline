@@ -5,6 +5,7 @@ import {
   deleteUserByLogin,
   ensureUser,
   findTask,
+  openQuickAdd,
   resetTasks,
   settled,
   signIn,
@@ -34,6 +35,8 @@ function row(page: Page, title: string): Locator {
 async function swipe(page: Page, target: Locator, dx: number) {
   // Motion loads its drag code after first paint.
   await page.waitForLoadState("networkidle");
+  // Clear of the floating menu at the bottom, as a thumb would be.
+  await target.evaluate((el) => el.scrollIntoView({ block: "center" }));
   const box = await target.boundingBox();
   if (!box) throw new Error("row not visible");
   const y = box.y + box.height / 2;
@@ -60,8 +63,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("quick add puts the task on Today at once and saves it", async ({ page }) => {
-  const input = page.getByRole("textbox", { name: "Add a task" });
-  await input.click();
+  const input = await openQuickAdd(page);
   await expect(page.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
   await input.fill("Buy oat milk");
   await input.press("Enter");
@@ -73,8 +75,7 @@ test("quick add puts the task on Today at once and saves it", async ({ page }) =
 });
 
 test("adding for tomorrow offers a way to see it", async ({ page }) => {
-  const input = page.getByRole("textbox", { name: "Add a task" });
-  await input.click();
+  const input = await openQuickAdd(page);
   await page.getByRole("button", { name: "Tomorrow" }).click();
   await input.fill("Post the parcel");
   await input.press("Enter");
@@ -181,6 +182,8 @@ test("Top 3 reorders with a long press and drag", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   const first = row(page, "First thing");
   const third = row(page, "Third thing");
+  // The tiles push the list down; bring all three rows above the floating menu.
+  await first.evaluate((el) => el.scrollIntoView({ block: "start" }));
   const from = (await first.boundingBox())!;
   const to = (await third.boundingBox())!;
   await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
-import { SampleRows } from "@/components/sample-rows";
 import { LoginForm } from "./login-form";
 import styles from "./login.module.css";
 
@@ -14,15 +13,11 @@ export default function LoginPage() {
         <LogoMark size={28} />
         Dayline
       </Link>
-      <div className={styles.preview}>
-        <SampleRows />
-      </div>
-      <div className={styles.content}>
-        <LoginForm />
+      <LoginForm>
         <p className={styles.small}>
           Your tasks are stored in your own account. You can delete the account and everything in it from Settings.
         </p>
-      </div>
+      </LoginForm>
     </main>
   );
 }

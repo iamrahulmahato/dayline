@@ -1,6 +1,8 @@
 "use client";
 
+import { m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { Art } from "@/components/art";
 import {
   CalendarIcon,
   ClockIcon,
@@ -18,6 +20,7 @@ import { Checkbox } from "@/components/tasks/checkbox";
 import { Button, Chip, Chips, IconButton, Segmented } from "@/components/ui/controls";
 import { Sheet } from "@/components/ui/sheet";
 import { canAddToCalendar, googleCalendarUrl, icsFileName, icsFor } from "@/lib/calendar";
+import { CATEGORY_TONE, categoryFor } from "@/lib/category";
 import { isOverdue, type Priority, type Step, type Task } from "@/lib/tasks";
 import {
   addDays,
@@ -198,9 +201,22 @@ function TaskEditor({ task, onDeleted }: { task: Task; onDeleted: () => void }) 
   const whenValue = task.due_on === today ? "today" : task.due_on === addDays(today, 1) ? "tomorrow" : task.due_on ? "pick" : "none";
   const isOpen = task.status === "open";
 
+  const kind = categoryFor(title);
   return (
     <>
-      <div className={styles.group}>
+      <div className={[styles.group, styles.hero].join(" ")} data-tone={CATEGORY_TONE[kind]}>
+        <m.div
+          key={kind}
+          className={styles.heroArt}
+          aria-hidden="true"
+          initial={{ scale: 0.45, rotate: -14, opacity: 0 }}
+          animate={{ scale: 1, rotate: 0, opacity: 1 }}
+          transition={{ type: "spring", visualDuration: 0.5, bounce: 0.4, delay: 0.06 }}
+        >
+          <span className={styles.heroBob}>
+            <Art kind={kind} size={88} />
+          </span>
+        </m.div>
         <textarea
           className={styles.titleInput}
           aria-label="Title"

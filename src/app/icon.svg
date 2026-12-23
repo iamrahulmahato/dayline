@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><style>.t{fill:#141414}.b{stroke:#F6F5F1}.r{stroke:#141414}@media (prefers-color-scheme: dark){.t{fill:#EDECE8}.b{stroke:#0E0E0D}.r{stroke:#EDECE8}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><style>.t{fill:#141414}.b{stroke:#FBFAF7}.e{fill:#FBFAF7}.r{stroke:#141414}@media (prefers-color-scheme: dark){.t{fill:#EDECE8}.b{stroke:#0E0E0D}.e{fill:#0E0E0D}.r{stroke:#EDECE8}}</style>
 <rect class="t" width="512" height="512" rx="116"/>
 <g transform="translate(256 256) scale(0.92) translate(-284 -256)">
 <path class="b" d="M196 136H244A120 120 0 0 1 244 376H196" fill="none" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M196 136V376" fill="none" stroke="#FF5A1F" stroke-width="40" stroke-linecap="round"/>
-<circle class="r" cx="364" cy="256" r="34" fill="#FF5A1F" stroke-width="14"/></g></svg>
+<circle class="r" cx="364" cy="256" r="34" fill="#FF5A1F" stroke-width="14"/>
+<rect class="e" x="231" y="194" width="34" height="72" rx="17"/><rect class="e" x="285" y="194" width="34" height="72" rx="17"/></g></svg>

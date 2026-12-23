@@ -329,3 +329,61 @@
   font-size: var(--fs-meta);
   line-height: 18px;
 }
+
+/* The top of a task: its picture on a colored ticket with a scalloped edge. */
+.hero {
+  margin: 4px 0 0;
+  padding: 14px 16px 26px;
+  border-radius: 24px;
+  background: var(--tone, var(--tile-peach));
+  text-align: center;
+  -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 96%, #000 100%) 50% 100% / 22px 100% repeat-x;
+  mask: radial-gradient(circle 7px at 50% 100%, transparent 96%, #000 100%) 50% 100% / 22px 100% repeat-x;
+}
+
+.hero .titleInput {
+  padding: 4px 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.hero .status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--tile-veil);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.heroArt {
+  display: grid;
+  place-items: center;
+  height: 100px;
+}
+
+.heroBob {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroBob {
+    animation: hero-bob 4s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
