@@ -61,7 +61,7 @@ export function FeatureArt({ kind, size = 64, className }: { kind: ArtKind; size
       aria-hidden="true"
       style={{ display: "block", transformOrigin: move.origin }}
       whileInView={reduce ? undefined : move.keyframes}
-      viewport={{ once: true, amount: 1 }}
+      viewport={{ once: true, amount: 0.8 }}
       transition={{ duration: move.duration, ease: "easeInOut", delay: 0.15 }}
     >
       <Art kind={kind} size={size} />

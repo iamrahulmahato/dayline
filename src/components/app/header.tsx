@@ -35,25 +35,47 @@ export function RollingNumber({ value }: { value: number }) {
   );
 }
 
-/** A rounded bar that fills with the day, with a glowing head at its end. */
-export function ProgressLine({ value, label }: { value: number; label: string }) {
+/** Up to this many tasks, the day's progress is drawn as one segment per task. */
+const MAX_SEGMENTS = 12;
+
+/**
+ * Today's progress: one segment per task (filled as each is done), or a
+ * rounded bar for a long day, with a glowing head at the end of what's done.
+ */
+export function ProgressLine({ value, label, segments = 0 }: { value: number; label: string; segments?: number }) {
   const ratio = Math.max(0, Math.min(1, value));
+  const count = segments >= 2 && segments <= MAX_SEGMENTS ? segments : 0;
+  const filled = Math.round(ratio * count);
   return (
     <div
       className={styles.track}
+      data-segmented={count > 0 ? "true" : undefined}
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(ratio * 100)}
     >
-      <m.div
-        className={styles.fill}
-        initial={false}
-        animate={{ scaleX: ratio }}
-        transition={{ duration: DURATION.sheet, ease: EASE_OUT }}
-        style={{ originX: 0 }}
-      />
+      {count > 0 ? (
+        Array.from({ length: count }, (_, i) => (
+          <span key={i} className={styles.segment}>
+            <m.span
+              className={styles.segmentFill}
+              initial={false}
+              animate={{ scaleX: i < filled ? 1 : 0 }}
+              transition={{ duration: DURATION.sheet, ease: EASE_OUT, delay: i < filled ? 0 : 0.05 }}
+            />
+          </span>
+        ))
+      ) : (
+        <m.div
+          className={styles.fill}
+          initial={false}
+          animate={{ scaleX: ratio }}
+          transition={{ duration: DURATION.sheet, ease: EASE_OUT }}
+          style={{ originX: 0 }}
+        />
+      )}
       <m.div
         className={styles.orbTrack}
         initial={false}
@@ -70,8 +92,12 @@ export function ProgressLine({ value, label }: { value: number; label: string })
 export type HeaderViewProps = {
   title: string;
   meta: ReactNode;
+  /** A small line above the title, like "Hi, Rahul". */
+  eyebrow?: string;
   progress: number;
   progressLabel: string;
+  /** Today's task count: the progress bar draws one segment per task. */
+  segments?: number;
   initials: string;
   /** Overdue tasks, shown on the bell. Leave out to hide the bell. */
   alerts?: number;
@@ -94,14 +120,17 @@ function linkHandler(run?: () => void) {
 }
 
 /**
- * The top of every tab: the Dayline mark, the check-in bell, and your
- * initials, then the screen's big title, a meta line, and today's progress.
+ * The top of every tab: the living Dayline mark, the check-in bell, and
+ * your initials; then a greeting, the screen's big title, a meta line,
+ * and today's progress.
  */
 export function HeaderView({
   title,
   meta,
+  eyebrow,
   progress,
   progressLabel,
+  segments = 0,
   initials,
   alerts,
   onOpenReview,
@@ -114,7 +143,7 @@ export function HeaderView({
     <header className={styles.header}>
       <div className={styles.top}>
         <span className={styles.brand}>
-          <LiveMark size={32} mood={mood} celebrate={celebrate} follow={follow} />
+          <LiveMark size={34} mood={mood} celebrate={celebrate} follow={follow} />
           <span>Dayline</span>
         </span>
         <div className={styles.actions}>
@@ -125,7 +154,14 @@ export function HeaderView({
               aria-label={alerts > 0 ? `Check-in, ${alerts} overdue` : "Check-in"}
               onClick={linkHandler(onOpenReview)}
             >
-              <BellIcon size={22} />
+              <m.span
+                className={styles.bell}
+                key={alerts > 0 ? "ring" : "still"}
+                animate={alerts > 0 ? { rotate: [0, 16, -12, 8, -4, 0] } : { rotate: 0 }}
+                transition={{ duration: 0.8, ease: "easeInOut", delay: 0.4 }}
+              >
+                <BellIcon size={22} />
+              </m.span>
               <AnimatePresence>
                 {alerts > 0 ? (
                   <m.span
@@ -153,10 +189,11 @@ export function HeaderView({
         </div>
       </div>
       <div className={styles.heading}>
+        <p className={styles.eyebrow}>{eyebrow ?? "\u00a0"}</p>
         <h1 className={styles.title}>{title}</h1>
         <p className={styles.meta}>{meta}</p>
       </div>
-      <ProgressLine value={progress} label={progressLabel} />
+      <ProgressLine value={progress} label={progressLabel} segments={segments} />
     </header>
   );
 }

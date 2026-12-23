@@ -10,6 +10,9 @@
 .spark {
   position: absolute;
   border-radius: 50%;
-  background: var(--signal);
-  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--signal) 70%, transparent);
+}
+
+.confetti {
+  position: absolute;
+  border-radius: 2px;
 }

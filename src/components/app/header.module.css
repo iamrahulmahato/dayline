@@ -2,7 +2,7 @@
 .header {
   max-width: var(--column);
   margin: 0 auto;
-  padding: calc(var(--safe-top) + 12px) calc(var(--gutter) + var(--safe-right)) 4px
+  padding: calc(var(--safe-top) + 10px) calc(var(--gutter) + var(--safe-right)) 4px
     calc(var(--gutter) + var(--safe-left));
 }
 
@@ -11,16 +11,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 48px;
+  height: 52px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 .actions {
@@ -35,8 +37,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: var(--tap);
-  height: var(--tap);
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   text-decoration: none;
   transition: transform 120ms var(--ease-out);
@@ -44,63 +46,86 @@
 
 .iconButton {
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink);
 }
 
 .iconButton:active,
 .avatar:active {
-  transform: scale(0.92);
+  transform: scale(0.9);
+}
+
+.bell {
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 12%;
 }
 
 .badge {
   position: absolute;
-  top: -2px;
-  right: -2px;
+  top: -3px;
+  right: -3px;
   display: grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
+  min-width: 21px;
+  height: 21px;
   padding: 0 5px;
   border-radius: var(--radius-pill);
   background: var(--signal);
-  box-shadow: 0 0 0 2px var(--paper);
+  box-shadow: 0 0 0 3px var(--paper);
   color: var(--on-signal);
   font-size: 11px;
-  font-weight: 700;
-  line-height: 20px;
+  font-weight: 800;
+  line-height: 21px;
   font-variant-numeric: tabular-nums;
 }
 
 .avatar span {
   display: grid;
   place-items: center;
-  width: var(--tap);
-  height: var(--tap);
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: var(--tile-peach);
-  box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 1px var(--line);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  background: var(--c-lilac);
+  color: var(--on-card);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .heading {
-  margin-top: 14px;
+  margin-top: 18px;
   min-width: 0;
 }
 
+.eyebrow {
+  height: 16px;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .title {
+  margin-top: 6px;
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.035em;
   font-size: var(--fs-title);
-  line-height: 40px;
+  font-weight: 800;
+  line-height: 44px;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .meta {
-  margin-top: 2px;
+  margin-top: 8px;
   color: var(--ink-2);
   font-size: 15px;
   line-height: 20px;
@@ -108,13 +133,35 @@
   white-space: nowrap;
 }
 
-/* Today's progress: a 6px pill that fills, with a glowing head. */
+/* Today's progress: a segment per task, or one bar for a long day, with a glowing head. */
 .track {
   position: relative;
-  height: 6px;
-  margin-top: 14px;
+  height: 8px;
+  margin-top: 16px;
   border-radius: var(--radius-pill);
-  background: var(--line);
+  background: var(--surface-2);
+}
+
+.track[data-segmented="true"] {
+  display: flex;
+  gap: 5px;
+  background: none;
+}
+
+.segment {
+  position: relative;
+  flex: 1 1 0;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+
+.segmentFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--signal);
+  transform-origin: 0 50%;
 }
 
 .fill {
@@ -133,15 +180,15 @@
 
 .orb {
   position: absolute;
-  left: -7px;
+  left: -8px;
   top: -4px;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--signal);
   box-shadow:
     0 0 0 3px var(--paper),
-    0 0 16px 4px color-mix(in srgb, var(--signal) 55%, transparent);
+    0 0 18px 4px color-mix(in srgb, var(--signal) 55%, transparent);
 }
 
 /* When the day is complete, a soft ring keeps leaving the orb. */
@@ -184,4 +231,12 @@
 
 .roll > span {
   display: inline-block;
+}
+
+/* Small phones: a shorter title keeps long weekdays on one line. */
+@media (max-width: 359px) {
+  .title {
+    font-size: 36px;
+    line-height: 40px;
+  }
 }

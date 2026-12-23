@@ -50,6 +50,8 @@ export type AppState = {
   telegramEnabled: boolean;
   /** When the last task of the day was finished; plays the all-clear moment. */
   celebrateAt: number;
+  /** A day picked in a calendar: Done shows it, Upcoming scrolls to it. */
+  pickedDay: string | null;
 };
 
 export type AppStore = StoreApi<AppState>;
@@ -69,6 +71,7 @@ export function createAppStore(initial: InitialData): AppStore {
     vapidKey: initial.vapidKey,
     telegramEnabled: initial.telegramEnabled,
     celebrateAt: 0,
+    pickedDay: null,
   }));
 }
 

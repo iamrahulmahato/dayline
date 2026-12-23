@@ -34,11 +34,45 @@
 
 .stageTile {
   position: relative;
+  isolation: isolate;
   display: grid;
-  place-items: center;
-  height: clamp(168px, 30dvh, 240px);
+  place-items: end center;
+  height: clamp(190px, 32dvh, 260px);
+  overflow: hidden;
   border-radius: var(--radius-sheet);
-  background: var(--tile-peach);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(19, 19, 19, 0.16) 1.2px, transparent 1.6px) 0 0 / 18px 18px,
+    var(--signal);
+}
+
+/* Big flat circles behind the mascot. */
+.stageShape {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--c-yellow);
+}
+
+.stageShape:first-child {
+  top: -40px;
+  right: -40px;
+  width: 150px;
+  height: 150px;
+}
+
+.stageShape:nth-child(2) {
+  bottom: -70px;
+  left: -30px;
+  width: 170px;
+  height: 170px;
+  background: var(--c-lilac);
+}
+
+.stageMark {
+  position: relative;
+  display: block;
+  margin-bottom: 14px;
+  line-height: 0;
 }
 
 /* Two four-point glints that twinkle by the mark. */
@@ -106,10 +140,10 @@
 
 .title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-title);
-  line-height: 40px;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 44px;
+  letter-spacing: -0.05em;
 }
 
 .lede {

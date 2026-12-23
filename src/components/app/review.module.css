@@ -3,6 +3,82 @@
   color: var(--ink-2);
 }
 
+/* The evening scene at the top of the check-in. Decorative. */
+.scene {
+  position: relative;
+  height: 128px;
+  margin: 4px 0 18px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--tone-vivid);
+}
+
+.sceneMoon {
+  position: absolute;
+  top: 12px;
+  right: 22px;
+}
+
+.sceneMark {
+  position: absolute;
+  bottom: 2px;
+  left: 26px;
+  line-height: 0;
+}
+
+.sceneStar {
+  position: absolute;
+  top: 22px;
+  left: 46%;
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.sceneStar + .sceneStar {
+  top: 74px;
+  left: 62%;
+  width: 9px;
+  height: 9px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sceneMoon {
+    animation: moon-float 5s ease-in-out infinite;
+  }
+
+  .sceneStar {
+    animation: star-twinkle 2.6s ease-in-out infinite;
+  }
+
+  .sceneStar + .sceneStar {
+    animation-delay: -1.3s;
+  }
+}
+
+@keyframes moon-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
 .list {
   margin: 0 calc(-1 * var(--gutter));
   border-top: 1px solid var(--line);
@@ -96,45 +172,50 @@
   padding: 16px var(--gutter) 0;
 }
 
-/* A pastel tile: picture on the left, the sentence, then a pill button under it. */
+/* A bright card: picture on a white plate, the sentence, then an ink pill button under it. */
 .banner {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 52px minmax(0, 1fr);
   align-items: center;
-  column-gap: 12px;
-  row-gap: 8px;
-  padding: 12px 12px 12px 14px;
-  border-radius: 20px;
-  background: var(--tone, var(--tile-rose));
+  column-gap: 14px;
+  row-gap: 10px;
+  padding: 14px 14px 14px 14px;
+  border-radius: 24px;
+  background: var(--tone-vivid, var(--c-pink));
 }
 
 .bannerArt {
   grid-row: span 2;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .bannerText {
   min-width: 0;
   font-size: 15px;
+  font-weight: 500;
   line-height: 20px;
 }
 
 .bannerText strong {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .bannerButton {
   justify-self: start;
   min-height: var(--tap);
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--ink);
+  background: #131313;
+  color: #f4f2ee;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   transition:
     transform 120ms var(--ease-out),

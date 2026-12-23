@@ -169,9 +169,20 @@ export function LoginForm({ children }: { children?: ReactNode }) {
     <>
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.stageTile}>
+          <span className={styles.stageShape} />
+          <span className={styles.stageShape} />
           <span className={styles.glint} />
           <span className={styles.glint} />
-          <LiveMark size={104} mood={mood} look={look} glance={focus === null} float />
+          <span className={styles.stageMark}>
+            <LiveMark
+              size={92}
+              pose={signedIn ? "cheer" : focus === null && !busy && !oops ? "wave" : "stand"}
+              mood={mood}
+              look={look}
+              glance={focus === null}
+              celebrate={signedIn ? 1 : 0}
+            />
+          </span>
         </div>
       </div>
       <div className={styles.content}>

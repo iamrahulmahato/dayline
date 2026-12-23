@@ -4,7 +4,8 @@ import { AnimatePresence, animate, m, useInView, useMotionValueEvent, useReduced
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Art, type ArtKind } from "@/components/art";
-import { CheckIcon, MicIcon, PlusIcon } from "@/components/icons";
+import { MicIcon, PlusIcon } from "@/components/icons";
+import { LiveMark } from "@/components/live-mark";
 import { OwnPresence } from "@/components/own-presence";
 import controlStyles from "@/components/ui/controls.module.css";
 import { CATEGORY_TONE, categoryFor, type Tone } from "@/lib/category";
@@ -12,38 +13,6 @@ import { EASE_IN, EASE_OUT, SPRING } from "@/lib/motion";
 import { describeParsed, parseTask } from "@/lib/parse";
 import { FeatureArt } from "./scroll-effects";
 import styles from "./showcase.module.css";
-
-/**
- * Behind the hero: the day's line and the branches that peel off it, drawn
- * in as the page opens, with light flowing along them.
- */
-export function HeroStrands() {
-  const reduce = useReducedMotion();
-  const paths = [
-    "M-40 520 C 200 470, 320 300, 560 260 S 980 120, 1500 90",
-    "M560 260 C 700 240, 760 360, 900 380 S 1180 420, 1500 520",
-    "M300 380 C 380 330, 420 200, 520 150 S 760 40, 900 -40",
-  ];
-  return (
-    <svg className={styles.strands} viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      {paths.map((d, i) => (
-        <g key={d}>
-          <m.path
-            className={styles.strand}
-            d={d}
-            initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 1.6, ease: EASE_OUT, delay: 0.2 + i * 0.25 }}
-          />
-          <path className={styles.strandFlow} d={d} style={{ animationDelay: `${-i * 0.9}s` }} />
-        </g>
-      ))}
-      <circle className={styles.strandNode} cx="560" cy="260" r="7" />
-      <circle className={styles.strandNode} cx="900" cy="380" r="5" />
-      <circle className={styles.strandNode} cx="520" cy="150" r="5" />
-    </svg>
-  );
-}
 
 /** A number that counts up once, when it scrolls into view. */
 function CountUp({ to }: { to: number }) {
@@ -76,12 +45,12 @@ const STATS: { to: number; unit: string; label: string; art: ArtKind; tone: Tone
   { to: 0, unit: "", label: "emails needed to sign up: just an ID and a password", art: "mail", tone: "lilac" },
 ];
 
-/** The numbers as pastel tiles: a big count, its picture, and what it means. */
+/** The numbers as bright tiles: a big count, its picture, and what it means. */
 export function StatsStrip() {
   return (
     <ul className={styles.stats}>
       {STATS.map((s) => (
-        <li key={s.label} className={styles.stat} data-tone={s.tone}>
+        <li key={s.label} className={`${styles.stat} scope-vivid`} data-tone={s.tone}>
           <span className={styles.statTop}>
             <span className={styles.statValue}>
               <CountUp to={s.to} />
@@ -174,14 +143,15 @@ export function TypeDemo() {
           {stage === "added" ? (
             <m.div
               key={index}
-              className={styles.typeRow}
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0, transition: SPRING }}
+              className={`${styles.typeRow} scope-vivid`}
+              data-tone={CATEGORY_TONE[kind]}
+              initial={{ opacity: 0, y: -16, rotate: -4, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, rotate: -1.5, scale: 1, transition: { type: "spring", visualDuration: 0.45, bounce: 0.4 } }}
               exit={{ opacity: 0, y: 8, transition: { duration: 0.15, ease: EASE_IN } }}
             >
               <OwnPresence>
-                <span className={styles.typeTile} data-tone={CATEGORY_TONE[kind]}>
-                  <Art kind={kind} size={28} />
+                <span className={styles.typeTile}>
+                  <Art kind={kind} size={32} />
                 </span>
                 <span className={styles.typeRowText}>
                   <span className={styles.typeRowTitle}>{parsed.title}</span>
@@ -224,7 +194,7 @@ function Mark({ value, delay }: { value: Cell; delay: number }) {
             strokeLinejoin="round"
             initial={reduce ? false : { pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
-            viewport={{ once: true, amount: 1 }}
+            viewport={{ once: true, amount: 0.8 }}
             transition={{ duration: 0.35, ease: EASE_OUT, delay }}
           />
         </svg>
@@ -295,7 +265,7 @@ export function MobileCta() {
         >
           <OwnPresence>
             <span className={styles.mobileCtaText}>
-              <CheckIcon size={18} />
+              <LiveMark size={30} mood="happy" />
               Free · no email
             </span>
             <Link href="/today" className={[controlStyles.button, controlStyles.signal].join(" ")}>

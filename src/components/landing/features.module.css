@@ -1,0 +1,837 @@
+/* Feature cards: a swipeable row on phones, a grid on wide screens. */
+.cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 310px);
+  gap: 14px;
+  margin: 28px calc(-1 * var(--gutter)) 0;
+  padding: 8px var(--gutter) 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--gutter);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cards::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 450px;
+  padding: 0 22px 26px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--tone-vivid);
+  scroll-snap-align: center;
+}
+
+.card[data-ink="true"] {
+  background: var(--card-ink);
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 240px;
+  margin: 0 -22px 14px;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 32px;
+  letter-spacing: -0.045em;
+}
+
+.cardBody {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 23px;
+}
+
+.card[data-ink="true"] .cardBody {
+  color: var(--ink-2);
+}
+
+/* Phones: as a card swipes to the middle, its scene grows into place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (max-width: 959px) {
+    .scene > * {
+      animation: scene-in linear both;
+      animation-timeline: view(inline);
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes scene-in {
+  from {
+    transform: scale(0.7) rotate(-8deg);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 960px) {
+  .cards {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 36px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .card {
+    min-height: 430px;
+    transition: transform 260ms var(--ease-back);
+  }
+
+  .card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+/* 1. It plans your day: a little timeline. */
+.plan {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  width: 236px;
+  padding-left: 28px;
+}
+
+.planLine {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 10px;
+  width: 4px;
+  border-radius: 2px;
+  background: #131313;
+}
+
+.planRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.planNode {
+  position: absolute;
+  left: -26px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #131313;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.planRow[data-kind="done"] .planNode {
+  background: #131313;
+}
+
+.planRow[data-kind="now"] .planNode {
+  background: #fff4ee;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.planRow[data-kind="planned"] .planNode {
+  border-style: dashed;
+}
+
+.planCard {
+  display: grid;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 16px -10px rgba(19, 19, 19, 0.45);
+}
+
+.planRow[data-kind="done"] .planTitle {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.planRow[data-kind="now"] .planCard {
+  background: #131313;
+  color: #f4f2ee;
+  transform: translateX(8px) rotate(-2deg);
+}
+
+.planRow[data-kind="planned"] .planCard {
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+  outline: 2px dashed rgba(19, 19, 19, 0.4);
+  outline-offset: -2px;
+}
+
+.planTime {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+.planTitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+/* 2. It asks again: the alarm clock shakes and sends out rings. */
+.ask {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 210px;
+  height: 210px;
+}
+
+.ping {
+  position: absolute;
+  inset: 34px;
+  border: 3px solid #131313;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.askArt {
+  position: relative;
+  display: block;
+}
+
+.askBadge {
+  position: absolute;
+  top: 16px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #131313;
+  color: var(--c-lilac);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  rotate: 10deg;
+}
+
+/* 3. It rings offline: the calendar hops, the bell text buzzes. */
+.offline {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 230px;
+  height: 210px;
+}
+
+.offlineArt {
+  display: block;
+}
+
+.noWifi {
+  position: absolute;
+  top: 22px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 18px -10px rgba(19, 19, 19, 0.5);
+  rotate: -8deg;
+}
+
+.noWifi svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: #131313;
+  stroke-width: 2.2px;
+  stroke-linecap: round;
+}
+
+.ringing {
+  position: absolute;
+  right: 0;
+  bottom: 26px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: #131313;
+  color: var(--c-yellow);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 20px;
+  rotate: -8deg;
+}
+
+/* 4. Type it, or say it: a chat bubble, the caret, and what it read. */
+.words {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: 240px;
+}
+
+.bubble {
+  padding: 14px 16px;
+  border-radius: 22px 22px 22px 6px;
+  background: #fff;
+  box-shadow: 0 10px 20px -12px rgba(19, 19, 19, 0.45);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 21px;
+}
+
+.bubbleCaret {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  margin-left: 3px;
+  vertical-align: -3px;
+  background: var(--signal);
+}
+
+.wordChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 12px;
+}
+
+.wordChips span {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: #131313;
+  color: #f4f2ee;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.micBadge {
+  position: absolute;
+  top: -30px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--signal);
+  color: #131313;
+  box-shadow: 0 10px 18px -8px rgba(255, 90, 31, 0.8);
+}
+
+/* 5. Focus: the ring, its glow, and the mascot walking the wheel. */
+.focus {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 188px;
+  height: 188px;
+}
+
+.focusRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.focusTrack {
+  fill: none;
+  stroke: #2e2e31;
+  stroke-width: 9px;
+}
+
+.focusArc {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 9px;
+  stroke-linecap: round;
+  stroke-dasharray: 70 100;
+  filter: drop-shadow(0 0 6px rgba(255, 106, 51, 0.75));
+}
+
+.focusWheel {
+  fill: none;
+  stroke: #45443f;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 1 11;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.focusTime {
+  position: relative;
+  margin-top: -30px;
+  color: #f3f1ec;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.focusWalker {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  translate: -50% 0;
+  line-height: 0;
+}
+
+/* 6. A check-in at night: the mascot sleeps under the moon. */
+.night {
+  position: relative;
+  width: 250px;
+  height: 220px;
+}
+
+.nightMoon {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+}
+
+.nightMark {
+  position: absolute;
+  bottom: 8px;
+  left: 30px;
+  line-height: 0;
+}
+
+.star {
+  position: absolute;
+  top: 28px;
+  left: 40px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.star + .star {
+  top: 80px;
+  left: 120px;
+  width: 9px;
+  height: 9px;
+}
+
+.star + .star + .star {
+  top: 140px;
+  left: 210px;
+  width: 11px;
+  height: 11px;
+}
+
+/* 7. Add from Telegram: a paper plane flies out of the letter. */
+.telegram {
+  position: relative;
+  width: 260px;
+  height: 170px;
+}
+
+.flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 150px;
+  overflow: visible;
+}
+
+.flight path {
+  fill: none;
+  stroke: #131313;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+}
+
+.plane {
+  position: absolute;
+  top: 34px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff;
+  color: #131313;
+  box-shadow: 0 10px 18px -8px rgba(19, 19, 19, 0.5);
+}
+
+.mailArt {
+  position: absolute;
+  bottom: -6px;
+  left: -6px;
+}
+
+/* 8. See your week: the ring and the bars. */
+.week {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.weekRing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.weekRing svg {
+  position: absolute;
+  inset: 8px;
+}
+
+.weekTrack {
+  fill: none;
+  stroke: rgba(19, 19, 19, 0.14);
+  stroke-width: 9px;
+}
+
+.weekArc {
+  fill: none;
+  stroke: #131313;
+  stroke-width: 9px;
+  stroke-linecap: round;
+  stroke-dasharray: 72 100;
+}
+
+.weekPct {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.weekBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 90px;
+}
+
+.weekBars span {
+  width: 12px;
+  border-radius: 6px;
+  background: rgba(19, 19, 19, 0.28);
+  transform-origin: 50% 100%;
+}
+
+.weekBars span[data-on="true"] {
+  background: #131313;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planRow[data-kind="now"] .planNode {
+    animation: node-glow 1.8s ease-in-out infinite;
+  }
+
+  .ping {
+    animation: ping 2.4s var(--ease-out) infinite;
+  }
+
+  .ping:nth-child(2) {
+    animation-delay: 0.8s;
+  }
+
+  .ping:nth-child(3) {
+    animation-delay: 1.6s;
+  }
+
+  .askArt {
+    animation: alarm 2.4s ease-in-out infinite;
+  }
+
+  .offlineArt {
+    animation: hop 2.4s ease-in-out infinite;
+  }
+
+  .ringing {
+    animation: buzz 2.4s ease-in-out infinite;
+  }
+
+  .bubbleCaret {
+    animation: caret 1s steps(1) infinite;
+  }
+
+  .wordChips span {
+    animation: chip-pop 3s var(--ease-back) infinite;
+  }
+
+  .wordChips span + span {
+    animation-delay: 0.15s;
+  }
+
+  .micBadge {
+    animation: mic 2s ease-in-out infinite;
+  }
+
+  .focusArc {
+    animation: focus-fill 9s linear infinite;
+  }
+
+  .focusWheel {
+    animation: spin 6s linear infinite;
+  }
+
+  .nightMoon {
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .star {
+    animation: twinkle 2.6s ease-in-out infinite;
+  }
+
+  .star + .star {
+    animation-delay: -0.9s;
+  }
+
+  .star + .star + .star {
+    animation-delay: -1.7s;
+  }
+
+  .flight path {
+    animation: dash 1.2s linear infinite;
+  }
+
+  .mailArt {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .weekArc {
+    animation: week-ring 3.6s var(--ease-out) infinite;
+  }
+
+  .weekBars span {
+    animation: bar-grow 3.6s var(--ease-back) infinite;
+  }
+}
+
+/* The plane follows its dashed path where the browser can move along a path. */
+@supports (offset-path: path("M0 0")) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plane {
+      top: 0;
+      right: auto;
+      left: 0;
+      offset-path: path("M20 128C70 128 80 60 130 64S200 110 238 34");
+      offset-rotate: 0deg;
+      animation: fly 3.6s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes node-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes alarm {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  60% {
+    transform: rotate(11deg);
+  }
+  66% {
+    transform: rotate(-10deg);
+  }
+  72% {
+    transform: rotate(8deg);
+  }
+  78% {
+    transform: rotate(-6deg);
+  }
+  84% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  45% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes buzz {
+  0%,
+  60%,
+  100% {
+    transform: translateX(0);
+  }
+  65% {
+    transform: translateX(-4px);
+  }
+  70% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes chip-pop {
+  0%,
+  12% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  24%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mic {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes focus-fill {
+  from {
+    stroke-dasharray: 8 100;
+  }
+  to {
+    stroke-dasharray: 100 100;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@keyframes fly {
+  0% {
+    offset-distance: 0%;
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes week-ring {
+  0% {
+    stroke-dasharray: 0 100;
+  }
+  45%,
+  100% {
+    stroke-dasharray: 72 100;
+  }
+}
+
+@keyframes bar-grow {
+  0% {
+    transform: scaleY(0);
+  }
+  35%,
+  100% {
+    transform: scaleY(1);
+  }
+}

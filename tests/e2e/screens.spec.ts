@@ -34,6 +34,12 @@ for (const scheme of SCHEMES) {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await shot(page, project, `today-${scheme}`);
 
+    // The Top 3 tickets and the rows under them.
+    await page.getByRole("heading", { name: "Top 3" }).evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await page.waitForTimeout(600);
+    await shot(page, project, `today-top-${scheme}`);
+    await page.evaluate(() => window.scrollTo({ top: 0 }));
+
     await page.getByRole("link", { name: "Upcoming" }).click();
     await expect(page.getByRole("heading", { name: "Upcoming", level: 1 })).toBeVisible();
     await shot(page, project, `upcoming-${scheme}`);

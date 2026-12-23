@@ -3,6 +3,7 @@
 import { m, useMotionValue, useTransform } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CloseIcon, PauseIcon, PlayIcon } from "@/components/icons";
+import { LiveMark } from "@/components/live-mark";
 import { Sparks } from "@/components/sparks";
 import { Checkbox } from "@/components/tasks/checkbox";
 import { Button, IconButton } from "@/components/ui/controls";
@@ -279,6 +280,14 @@ export default function FocusScreen({ taskId, onClose }: { taskId: string; onClo
                   </defs>
                   <circle className={styles.spot} cx={C} cy={C} r={148} fill="url(#focus-spot)" />
                   <circle className={styles.track} cx={C} cy={C} r={R} />
+                  {/* The wheel the mascot walks on: its marks turn while the timer runs. */}
+                  <circle
+                    className={styles.wheel}
+                    data-on={!paused && !finished ? "true" : undefined}
+                    cx={C}
+                    cy={C}
+                    r={R - 17}
+                  />
                   <g transform={`rotate(-90 ${C} ${C})`}>
                     <m.circle className={styles.ringHalo} cx={C} cy={C} r={R} style={{ pathLength: progress }} />
                     <m.circle className={styles.ringGlow} cx={C} cy={C} r={R} style={{ pathLength: progress }} />
@@ -295,7 +304,15 @@ export default function FocusScreen({ taskId, onClose }: { taskId: string; onClo
                     {state}
                   </span>
                 </div>
-                {burst > 0 ? <Sparks key={burst} count={18} distance={150} size={6} duration={0.9} /> : null}
+                <div className={styles.walker} aria-hidden="true">
+                  <LiveMark
+                    size={62}
+                    pose={finished ? "cheer" : paused ? "stand" : "walk"}
+                    mood={finished ? "happy" : paused ? "sleep" : "idle"}
+                    celebrate={finished ? burst : 0}
+                  />
+                </div>
+                {burst > 0 ? <Sparks key={burst} count={22} distance={160} size={7} duration={1} /> : null}
               </div>
               <h2 id={titleId} className={styles.title}>
                 {task.title}

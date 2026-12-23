@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ArtKind } from "@/components/art";
-import { ChevronDownIcon } from "@/components/icons";
-import { HeroVisual } from "@/components/landing/hero-visual";
+import { ArrowUpRightIcon, ChevronDownIcon, ChevronRightIcon } from "@/components/icons";
+import { FeatureCards } from "@/components/landing/feature-cards";
+import { HeroCollage } from "@/components/landing/hero-collage";
+import { InstallTabs } from "@/components/landing/install-tabs";
 import { StoryMoment } from "@/components/landing/phone-demo";
-import { FeatureArt, TimelineReveal } from "@/components/landing/scroll-effects";
-import { CompareTable, HeroStrands, MobileCta, StatsStrip, TypeDemo } from "@/components/landing/showcase";
+import { TimelineReveal } from "@/components/landing/scroll-effects";
+import { CompareTable, MobileCta, StatsStrip, TypeDemo } from "@/components/landing/showcase";
 import styles from "@/components/landing/landing.module.css";
 import { LiveMark } from "@/components/live-mark";
 import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-rows";
 import { Timeline } from "@/components/timeline/timeline";
 import controlStyles from "@/components/ui/controls.module.css";
-import type { Tone } from "@/lib/category";
 import { nextUp, planDay } from "@/lib/plan";
 
 export const metadata: Metadata = {
@@ -54,49 +54,15 @@ const SAMPLE_DAY = planDay(
   { startMinutes: 8 * 60, endMinutes: 13 * 60 },
 );
 
-const FEATURES: { art: ArtKind; tone: Tone; title: string; body: string }[] = [
-  {
-    art: "task",
-    tone: "peach",
-    title: "Rings with the internet off",
-    body: "Tap Add to calendar on any task. Your phone's own calendar keeps the alarm, so it rings on time even on a plane.",
-  },
-  {
-    art: "call",
-    tone: "sky",
-    title: "Type it the way you'd say it",
-    body: "\u201cCall mom tomorrow 6pm 15 min\u201d becomes a task for tomorrow at 18:00 that takes 15 minutes. Or tap the mic and say it.",
-  },
-  {
-    art: "clock",
-    tone: "butter",
-    title: "It asks again",
-    body: "A reminder you don't answer comes back every 15 minutes, up to 3 times. You can change the gap or turn it off.",
-  },
-  {
-    art: "target",
-    tone: "rose",
-    title: "Focus on one task",
-    body: "Press play on a task. The screen goes dark, a ring counts down its time, and the phone stays awake until you're done.",
-  },
-  {
-    art: "moon",
-    tone: "lilac",
-    title: "An evening check-in",
-    body: "At 21:00 it shows what's left. Move each task to tomorrow, finish it, or drop it, so the next day starts clean.",
-  },
-  {
-    art: "flame",
-    tone: "mint",
-    title: "See your week",
-    body: "The Done tab shows the last 7 days as bars you can tap, how many days in a row you finished something, and what the week was about.",
-  },
-  {
-    art: "mail",
-    tone: "sky",
-    title: "Add from Telegram",
-    body: "Send the bot a message like \u201cpay rent friday 9am\u201d and it's on your list, with an Undo button.",
-  },
+const MARQUEE = [
+  "Plans your free time",
+  "Asks again until it's done",
+  "Rings with the internet off",
+  "Reads plain words",
+  "Focus timer",
+  "Evening check-in",
+  "Add from Telegram",
+  "No email needed",
 ];
 
 const FAQ = [
@@ -130,12 +96,29 @@ const FAQ = [
   },
 ];
 
+/** A band of what Dayline does, sliding sideways like a ticker. Decorative: the cards below say it all. */
+function Marquee() {
+  const items = [...MARQUEE, ...MARQUEE];
+  return (
+    <div className={styles.marquee} aria-hidden="true">
+      <div className={styles.marqueeTrack}>
+        {items.map((text, i) => (
+          <span key={i} className={styles.marqueeItem}>
+            {text}
+            <span className={styles.marqueeDot} />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   return (
     <div className={styles.page}>
       <header className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Dayline home">
-          <LiveMark size={32} follow />
+          <LiveMark size={34} follow />
           <span>Dayline</span>
         </Link>
         <Link href="/today" className={styles.barLink}>
@@ -145,7 +128,6 @@ export default function LandingPage() {
 
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
-          <HeroStrands />
           <div className={styles.heroText}>
             <p className={styles.heroBadge}>
               <span className={styles.heroBadgeDot} />
@@ -155,64 +137,59 @@ export default function LandingPage() {
               Your whole day on <span className={styles.heroAccent}>one line.</span>
             </h1>
             <p className={styles.heroBody}>
-              Dayline is the to-do list that plans your day for you. It fits your tasks into a glowing timeline, keeps
-              reminding you until each one is done, and stays quiet the rest of the time.
+              The to-do list that plans your day, reminds you until each task is done, and stays quiet the rest of the
+              time.
             </p>
             <div className={styles.actions}>
-              <Link href="/today" className={[controlStyles.button, controlStyles.signal].join(" ")}>
+              <Link href="/today" className={[controlStyles.button, controlStyles.signal, styles.ctaBig].join(" ")}>
                 Open the app
+                <ArrowUpRightIcon size={20} />
               </Link>
-              <a href="#install" className={[controlStyles.button, controlStyles.secondary].join(" ")}>
-                How to install
+              <a href="#features" className={[controlStyles.button, controlStyles.secondary, styles.ctaBig].join(" ")}>
+                See what it does
               </a>
             </div>
+            <p className={styles.heroNote}>Free · No email · Android and iPhone</p>
           </div>
-          <HeroVisual plan={SAMPLE_DAY} />
+          <HeroCollage />
         </section>
 
-        <section className={styles.section} aria-labelledby="numbers-title">
-          <p className={styles.eyebrow}>In numbers</p>
-          <h2 id="numbers-title" className={styles.sectionTitle}>
-            Built to get things done, not to collect them.
-          </h2>
-          <StatsStrip />
-        </section>
+        <Marquee />
 
-        <section className={styles.section} aria-labelledby="only-title">
-          <p className={styles.eyebrow}>Only in Dayline</p>
-          <h2 id="only-title" className={styles.sectionTitle}>
-            What other lists leave to you.
+        <section id="features" className={styles.section} aria-labelledby="features-title">
+          <p className={styles.eyebrow}>What it does</p>
+          <h2 id="features-title" className={styles.sectionTitle}>
+            Small things that keep the list moving.
           </h2>
-          <p className={styles.sectionLede}>
-            Most lists store your tasks and wait. Dayline plans when to do them, follows up until they&apos;re done, and
-            tidies up what&apos;s left at night.
+          <p className={styles.swipeHint} aria-hidden="true">
+            Swipe for more
+            <ChevronRightIcon size={18} />
           </p>
-          <CompareTable />
+          <FeatureCards />
         </section>
 
         <section className={styles.section} aria-labelledby="type-title">
           <div className={styles.split}>
             <div>
-              <p className={styles.eyebrow}>Capture</p>
+              <p className={styles.eyebrow}>Try it</p>
               <h2 id="type-title" className={styles.sectionTitle}>
                 Type it the way you&apos;d say it.
               </h2>
               <p className={styles.sectionLede}>
-                The day, the time, how long it takes, and how important it is, read straight from your words. This
-                demo runs on the same parser as the app. Or tap the mic and just say it.
+                The day, the time, how long it takes, and how important it is, read straight from your words. This demo
+                runs on the same parser as the app.
               </p>
             </div>
             <TypeDemo />
           </div>
         </section>
 
-
         <section className={styles.section} aria-labelledby="how-title">
           <p className={styles.eyebrow}>How it reminds you</p>
           <h2 id="how-title" className={styles.sectionTitle}>
             Quiet by default. Clear when it&apos;s time.
           </h2>
-          <div style={{ marginTop: 40 }}>
+          <div className={styles.storyWrap}>
             <StoryMoment captions={STORY} />
           </div>
         </section>
@@ -226,7 +203,7 @@ export default function LandingPage() {
               </h2>
               <p className={styles.sectionLede}>
                 Tasks with a time sit at their time. Tasks without one get the next free slot, Top 3 first. A missed task
-                branches off the line so you can move it, and Use this plan keeps the times it picked.
+                branches off the line so you can move it.
               </p>
             </div>
             <div className={styles.timelineDemo} inert>
@@ -242,20 +219,20 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="features-title">
-          <p className={styles.eyebrow}>Also in the app</p>
-          <h2 id="features-title" className={styles.sectionTitle}>
-            Small things that keep the list moving.
+        <section className={styles.section} aria-labelledby="numbers-title">
+          <p className={styles.eyebrow}>In numbers</p>
+          <h2 id="numbers-title" className={styles.sectionTitle}>
+            Built to get things done, not to collect them.
           </h2>
-          <ul className={styles.features}>
-            {FEATURES.map((f) => (
-              <li key={f.title} className={styles.feature} data-tone={f.tone}>
-                <h3 className={styles.featureTitle}>{f.title}</h3>
-                <FeatureArt kind={f.art} className={styles.featureArt} />
-                <p className={styles.featureBody}>{f.body}</p>
-              </li>
-            ))}
-          </ul>
+          <StatsStrip />
+        </section>
+
+        <section className={styles.section} aria-labelledby="only-title">
+          <p className={styles.eyebrow}>Only in Dayline</p>
+          <h2 id="only-title" className={styles.sectionTitle}>
+            What other lists leave to you.
+          </h2>
+          <CompareTable />
         </section>
 
         <section id="install" className={styles.section} aria-labelledby="install-title">
@@ -263,33 +240,8 @@ export default function LandingPage() {
           <h2 id="install-title" className={styles.sectionTitle}>
             Put it on your Home Screen.
           </h2>
-          <p className={styles.sectionLede}>
-            It installs from the browser in under a minute, with no app store. Then it opens like any other app.
-          </p>
-          <div className={styles.install}>
-            <div className={styles.installCard} data-tone="mint">
-              <FeatureArt kind="call" size={56} className={styles.installArt} />
-              <h3>Android</h3>
-              <p className={styles.installNote}>In Chrome</p>
-              <ol className={styles.steps}>
-                <li>Open this page in Chrome.</li>
-                <li>Tap the menu (three dots), then Add to Home screen, or Install app.</li>
-                <li>Open Dayline from your Home screen and sign in with your ID and password.</li>
-                <li>Open Settings (your initials, top right) and turn on Phone notifications.</li>
-              </ol>
-            </div>
-            <div className={styles.installCard} data-tone="sky">
-              <FeatureArt kind="home" size={56} className={styles.installArt} />
-              <h3>iPhone</h3>
-              <p className={styles.installNote}>In Safari, iOS 16.4 or later</p>
-              <ol className={styles.steps}>
-                <li>Open this page in Safari.</li>
-                <li>Tap Share, then Add to Home Screen, then Add.</li>
-                <li>Open Dayline from your Home Screen and sign in with your ID and password.</li>
-                <li>Open Settings, tap Turn on next to Phone notifications, then Allow.</li>
-              </ol>
-            </div>
-          </div>
+          <p className={styles.sectionLede}>It installs from the browser in under a minute, with no app store.</p>
+          <InstallTabs />
         </section>
 
         <section className={styles.section} aria-labelledby="faq-title">
@@ -311,24 +263,33 @@ export default function LandingPage() {
         </section>
 
         <section className={styles.final} aria-labelledby="final-title">
-          <div className={styles.finalTile} data-tone="peach">
+          <div className={`${styles.finalTile} scope-vivid`} data-tone="orange">
+            <span className={styles.finalShape} aria-hidden="true" />
+            <span className={styles.finalShape} aria-hidden="true" />
             <span className={styles.finalArt} aria-hidden="true">
-              <LiveMark size={92} mood="happy" celebrate="view" float />
+              <LiveMark size={96} pose="cheer" mood="happy" celebrate="view" />
             </span>
-            <h2 id="final-title" className={styles.sectionTitle}>
+            <h2 id="final-title" className={styles.finalTitle}>
               Put your day on one line.
             </h2>
             <p className={styles.finalLede}>Pick an ID and a password. Your first list is one line away.</p>
             <div className={styles.actions}>
-              <Link href="/today" className={[controlStyles.button, controlStyles.primary].join(" ")}>
+              <Link href="/today" className={[controlStyles.button, controlStyles.primary, styles.ctaBig].join(" ")}>
                 Open the app
+                <ArrowUpRightIcon size={20} />
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className={styles.footer}>Dayline. Made to be opened many times a day, and closed quickly.</footer>
+      <footer className={styles.footer}>
+        <span className={styles.footerBrand}>
+          <LiveMark size={22} />
+          Dayline
+        </span>
+        <span>Made to be opened many times a day, and closed quickly.</span>
+      </footer>
       <MobileCta />
     </div>
   );

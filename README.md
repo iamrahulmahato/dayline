@@ -10,9 +10,9 @@
 
 <p align="center">
   <img src="docs/screenshots/home-phone.png" width="200" alt="Home page on a phone">
-  <img src="docs/screenshots/today.png" width="200" alt="Today with its Next up, Done today, and streak tiles">
-  <img src="docs/screenshots/timeline.png" width="200" alt="The glowing day timeline">
-  <img src="docs/screenshots/focus.png" width="200" alt="Focus mode">
+  <img src="docs/screenshots/today.png" width="200" alt="Today: the week strip and the Next up card">
+  <img src="docs/screenshots/top-three.png" width="200" alt="Top 3 as a pile of tilted tickets">
+  <img src="docs/screenshots/focus.png" width="200" alt="Focus mode, with the mascot walking inside the ring">
 </p>
 
 ## What it is
@@ -38,29 +38,32 @@ Dayline is a mobile-first to-do app that installs from the browser on Android an
 
 ## Screens
 
-| Home | Next up | Timeline | Plain words |
+| Home | Today | Top 3 tickets | Today, dark |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/home-phone.png" width="190"> | <img src="docs/screenshots/today.png" width="190"> | <img src="docs/screenshots/timeline.png" width="190"> | <img src="docs/screenshots/quick-add.png" width="190"> |
-| **Add to calendar** | **Focus** | **Week stats** | **Evening check-in** |
-| <img src="docs/screenshots/task-calendar.png" width="190"> | <img src="docs/screenshots/focus.png" width="190"> | <img src="docs/screenshots/week-stats.png" width="190"> | <img src="docs/screenshots/check-in.png" width="190"> |
-| **Only in Dayline** | **Typing demo** | **Sign in** | |
-| <img src="docs/screenshots/compare.png" width="190"> | <img src="docs/screenshots/type-demo.png" width="190"> | <img src="docs/screenshots/sign-in.png" width="190"> | |
+| <img src="docs/screenshots/home-phone.png" width="190"> | <img src="docs/screenshots/today.png" width="190"> | <img src="docs/screenshots/top-three.png" width="190"> | <img src="docs/screenshots/today-dark.png" width="190"> |
+| **Upcoming calendar** | **Week report** | **Timeline** | **Plain words** |
+| <img src="docs/screenshots/upcoming.png" width="190"> | <img src="docs/screenshots/week-stats.png" width="190"> | <img src="docs/screenshots/timeline.png" width="190"> | <img src="docs/screenshots/quick-add.png" width="190"> |
+| **Add to calendar** | **Focus** | **All done** | **Evening check-in** |
+| <img src="docs/screenshots/task-calendar.png" width="190"> | <img src="docs/screenshots/focus.png" width="190"> | <img src="docs/screenshots/all-done.png" width="190"> | <img src="docs/screenshots/check-in.png" width="190"> |
+| **Feature cards** | **Only in Dayline** | **Typing demo** | **Sign in** |
+| <img src="docs/screenshots/features.png" width="190"> | <img src="docs/screenshots/compare.png" width="190"> | <img src="docs/screenshots/type-demo.png" width="190"> | <img src="docs/screenshots/sign-in.png" width="190"> |
 
 <p align="center"><img src="docs/screenshots/home-desktop.png" width="100%" alt="Home page on a computer"></p>
 
 ## Features
 
-- **Today**: pastel tiles first: **Next up** (the next task with its picture, how soon, the whole day as a strip, and a Start button), **Done today** with the week's bars, and your streak. Then Top 3 (long-press and drag to reorder) and the rest of today. Overdue tasks sort first.
-- **A picture for every task**: Dayline reads the title ("Call the dentist", "Pay rent", "Buy a birthday card") and gives the row a small drawn picture on a colored tile.
-- **A logo that's alive**: the D has eyes. It blinks, follows your finger, winks when you finish a task, looks wide-eyed while something is overdue, smiles when the day is done, and sleeps at night. On the sign-in page it watches you type your ID and shuts its eyes for your password.
-- **A floating menu**: Today, Timeline, Upcoming, and Done around a big **+** that opens quick add.
+- **Today**: this week as a row of circles (tap a day to jump to it), then **Next up**: a dark card with the next task, its picture, how soon, the whole day as a strip, and a Start button. Then **Top 3** as a pile of tilted tickets: throw one right to finish it, left to snooze it, or long-press to reorder. Then the rest of today as cards. Overdue tasks sort first.
+- **A picture for every task**: Dayline reads the title ("Call the dentist", "Pay rent", "Buy a birthday card") and gives the task a drawn picture and a color.
+- **A mascot that's alive**: the D logo has eyes, arms, and legs. It blinks, follows your finger, winks when you finish a task, looks wide-eyed while something is overdue, jumps for joy when the day is done, naps at night, and walks a little wheel inside the Focus ring while you work. On the sign-in page it watches you type your ID and shuts its eyes for your password.
+- **A floating menu**: Today, Timeline, Upcoming, and Done around a big orange **+** that opens quick add.
+- **Upcoming** opens with the next five weeks as a calendar: busy days are yellow, with how many tasks they hold.
 - **Timeline** (`/timeline`): the day as one glowing line. Missed tasks branch off it with a Move button, the next task glows, suggestions have a dashed outline, and anything that doesn't fit is listed as "Over by". When the day is clear, a light runs down the line.
 - **Plain-words quick add**: "Call mom tomorrow 6pm 15 min !high" becomes a high-priority task tomorrow at 18:00 that takes 15 minutes. The mic button fills it in by voice.
 - **Repeat reminders**: push notifications with Done and Snooze 1h buttons, every 10, 15, or 30 minutes until it's done (up to 3 repeats), and Telegram messages with the same buttons.
 - **Add to calendar**: a calendar file with its own alarm (Apple, Samsung, Outlook calendars) or a Google Calendar link, so the reminder rings offline.
 - **Focus** (`/focus/<id>`): a dark screen with a ring that counts down the task's estimate. It keeps the screen awake, chimes at the end, and counts the minutes.
 - **Evening check-in** (`/review`): everything left from today and earlier, with Tomorrow, Later, and delete, or Move all to tomorrow, with Undo.
-- **Done**: this week as bars you can tap to see that day, days in a row, focus minutes, and what the week was about.
+- **Done**: a weekly report: a ring for how much got done, days in a row, focus minutes, how much was on time, and the week as a glowing line you can tap to see that day.
 - **Telegram**: send the bot "pay rent friday 9am" and it's on your list, with an Undo button.
 - **Sign in with an ID and a password**, no email. A test account, `demo` / `demo1234`, comes with a sample day.
 - **Every change shows at once** and saves in the background; a failed save is undone on screen with a Retry button.
@@ -70,13 +73,13 @@ Dayline is a mobile-first to-do app that installs from the browser on Android an
 
 | | |
 | --- | --- |
-| 14,200+ | lines of TypeScript, plus 4,500 lines of CSS, all written for this project |
+| 15,200+ | lines of TypeScript, plus 7,000 lines of CSS, all written for this project |
 | 116 | unit and database tests, plus 20 browser tests run on 5 screen sizes |
 | 5 | screen sizes checked in light and dark: 360, 390, 430, 768, and 1280 px |
-| 95 to 100 | Lighthouse mobile performance (median of 3 runs); accessibility, best practices, and SEO 100 on every page |
-| 0.9 to 1.2 s | largest contentful paint on a simulated mid-range phone on slow 4G |
+| 99 to 100 | Lighthouse mobile performance (median of 3 runs); accessibility, best practices, and SEO 100 on every page |
+| 1.1 to 1.2 s | largest contentful paint on a simulated mid-range phone on slow 4G |
 | 36 | icons drawn for the app, on a 24 px grid |
-| 17 | pictures drawn in code for tasks and tiles, plus 8 moods for the logo |
+| 17 | pictures drawn in code for tasks and cards, plus a mascot with 8 moods and 4 poses |
 | 17 | API routes, every one checking the signed-in user |
 | 3 | repeat reminders before Dayline lets a task go |
 | 0 | emails, ads, trackers, or paid plans |
@@ -128,7 +131,7 @@ To put your own copy online, follow [SETUP.md](SETUP.md).
 
 <img src="docs/brand/logo.svg" width="72" align="left" alt="Dayline logo">
 
-The mark is a **D** drawn as the timeline: the orange stem is your day, the light curve is a branch off it, and the glowing dot on the curve is "now". Two eyes inside the D keep watch. It's an SVG; every icon size is exported from it by a script, and in the app it's alive (`LiveMark`): it blinks, glances, follows the pointer, and has 8 moods, from happy to asleep, with a ring of color around it when your day is done.
+The mark is a **D** drawn as the timeline: the orange stem is your day, the light curve is a branch off it, and the glowing dot on the curve is "now". Two eyes inside the D keep watch. It's an SVG; every icon size is exported from it by a script, and in the app it's alive (`LiveMark`): it blinks, glances, follows the pointer, and has 8 moods, from happy to asleep. Given arms and legs (`pose`), it becomes the mascot: it stands, walks, waves, and jumps, with a ring of color around it when your day is done.
 
 <br clear="left">
 
@@ -137,10 +140,10 @@ The mark is a **D** drawn as the timeline: the orange stem is your day, the ligh
 ```
 src/app/(app)/           the app: the layout streams the user's data into the client shell
 src/app/api/             route handlers: tasks, profile, push, Telegram, reminders, sign-in
-src/components/app/      shell, header, bottom menu, Today's tiles, lists, sheets, quick add, store and actions
-src/components/art.tsx   the pictures for tasks and tiles; live-mark.tsx is the living logo
+src/components/app/      shell, header, bottom menu, week strip, Next up, tickets, calendar, report, lists, sheets, quick add, store and actions
+src/components/art.tsx   the pictures for tasks and cards; live-mark.tsx is the living logo and mascot
 src/components/timeline/ the timeline, shared by the app and the home page
-src/components/landing/  home page: hero, typing demo, comparison, story, timeline reveal
+src/components/landing/  home page: hero collage, feature cards, typing demo, comparison, story, install switch, timeline reveal
 src/lib/                 time zones, planner, plain-words parser, calendar files, stats
 src/lib/server/          MongoDB, task rules, accounts and sessions, rate limits, push, Telegram
 src/instrumentation.ts   the one-minute reminder timer on this computer
@@ -155,7 +158,8 @@ The design rules live in `.kiro/steering/design-rules.md`. Where they conflicted
 
 - **Text on orange fills is #141414 in both themes**: light text on that orange measures 2.4:1; #141414 measures 6.5:1.
 - **Glow and longer animations only in a few places, by request**: the timeline line, the "now" dot, the next task, the progress head, the Focus ring, and the home page. Everyday feedback stays at 120 to 320 ms, and everything turns off with Reduce Motion.
-- **The home page moves with scroll on phones too**: the hero's cards drift, the steps fill a line, a light uncovers the timeline, pictures play once, and numbers count up. Text never fades in.
+- **The home page is built for phones and moves on them**: the hero's collage flies in and drifts apart on scroll, a ticker band slides, the feature cards swipe and grow into place, the steps fill a line, a light uncovers the timeline, and numbers count up.
 - **Focus mode is always dark.**
 - **MongoDB and ID sign-in instead of Supabase and email codes**, by request. The earlier version is kept in `archive/supabase/`.
-- **Pastel tiles, bold type, pictures, and a floating menu instead of the paper-notebook look**, by request (December 2026). Dayline's orange stays the brand color, and every tile color keeps text at 4.5:1 or better.
+- **Bold and playful instead of the paper-notebook look**, by request (December 2026): vivid cards, Bricolage Grotesque titles, tilted tickets, calendars of circles, a weekly report, and a mascot with arms and legs. Dayline's orange stays the brand color. Cards keep the same vivid colors in dark mode with #131313 text on them, so every card keeps text at 4.5:1 or better.
+- **Animation is part of the app now, by request**: cards deal in, numbers count up, rings and lines draw, confetti flies on every check, and the mascot reacts. Everyday feedback still answers within 120 to 320 ms, and all of it stops with Reduce Motion.

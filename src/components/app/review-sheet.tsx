@@ -1,7 +1,9 @@
 "use client";
 
 import { AnimatePresence, m } from "motion/react";
+import { Art } from "@/components/art";
 import { ClockIcon, TrashIcon } from "@/components/icons";
+import { LiveMark } from "@/components/live-mark";
 import { OwnPresence } from "@/components/own-presence";
 import { Checkbox } from "@/components/tasks/checkbox";
 import { Button, IconButton } from "@/components/ui/controls";
@@ -39,6 +41,22 @@ function when(task: Task, now: number, timeZone: string): string {
     return due < now ? `Was due ${formatTime(due, timeZone)}` : `Due ${formatTime(due, timeZone)}`;
   }
   return "Today";
+}
+
+/** The evening scene: the mascot dozing under the moon, or cheering when nothing is left. */
+function Scene({ clear }: { clear: boolean }) {
+  return (
+    <div className={`${styles.scene} scope-vivid`} data-tone={clear ? "mint" : "lilac"} aria-hidden="true">
+      <span className={styles.sceneMoon}>
+        <Art kind={clear ? "trophy" : "moon"} size={84} />
+      </span>
+      <span className={styles.sceneMark}>
+        <LiveMark size={54} pose={clear ? "cheer" : "stand"} mood={clear ? "happy" : "sleep"} />
+      </span>
+      <span className={styles.sceneStar} />
+      <span className={styles.sceneStar} />
+    </div>
+  );
 }
 
 export function ReviewSheet({
@@ -82,6 +100,7 @@ export function ReviewSheet({
 
   return (
     <Sheet open={open} onClose={onClose} title="Sort out what's left" footer={footer}>
+      <Scene clear={left.length === 0} />
       {left.length === 0 ? (
         <div className={styles.clear}>
           <p className={styles.clearTitle}>All clear.</p>

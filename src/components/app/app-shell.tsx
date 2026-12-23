@@ -52,6 +52,11 @@ export function AppShell({ initial, children }: { initial: InitialData; children
 }
 
 const TITLES: Record<Tab, string> = { today: "Today", timeline: "Timeline", upcoming: "Upcoming", done: "Done" };
+const EYEBROWS: Record<Exclude<Tab, "today">, string> = {
+  timeline: "Your day, planned",
+  upcoming: "Coming up",
+  done: "Your week",
+};
 
 function AppHeader({
   tab,
@@ -92,6 +97,8 @@ function AppHeader({
           : "idle";
 
   const title = tab === "today" ? weekdayName(view.today) : TITLES[tab];
+  const firstName = profile.display_name.trim().split(/\s+/)[0] ?? "";
+  const eyebrow = tab === "today" ? (firstName ? `Hi, ${firstName}` : "Today") : EYEBROWS[tab];
   let meta: ReactNode;
   if (tab === "today") {
     meta =
@@ -120,8 +127,10 @@ function AppHeader({
     <HeaderView
       title={title}
       meta={meta}
+      eyebrow={eyebrow}
       progress={view.total === 0 ? 0 : view.doneToday / view.total}
       progressLabel={`${view.doneToday} of ${view.total} done today`}
+      segments={view.total}
       initials={initialsFor(profile)}
       alerts={alerts}
       onOpenReview={onOpenReview}
@@ -239,11 +248,13 @@ function AppFrame({ children }: { children: ReactNode }) {
 
   const selectTab = useCallback(
     (next: Tab) => {
+      // A day picked in a calendar only lasts until the next tab change.
+      store.setState({ pickedDay: null });
       if (next !== tab || route.taskId || route.settings || route.review) goTo(`/${next}`);
       // Start the new tab at its top.
       if (window.scrollY > 0) window.scrollTo({ top: 0 });
     },
-    [tab, route.taskId, route.settings, route.review],
+    [store, tab, route.taskId, route.settings, route.review],
   );
 
   const overlay = route.focusId !== null;

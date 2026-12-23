@@ -19,3 +19,225 @@
     transform: translateY(-6px) rotate(2deg);
   }
 }
+
+/*
+ * Arms and legs. Each limb turns around its own joint, given in the
+ * picture's own units (the tile is 512 wide), so they stay attached at any size.
+ */
+.limb {
+  transform-box: view-box;
+}
+
+.legL {
+  transform-origin: 180px 440px;
+}
+
+.legR {
+  transform-origin: 332px 440px;
+}
+
+.armL {
+  transform-origin: 60px 300px;
+}
+
+.armR {
+  transform-origin: 452px 300px;
+}
+
+.body {
+  transform-box: view-box;
+  transform-origin: 256px 600px;
+}
+
+.ground {
+  fill: #000;
+  opacity: 0.13;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Walking: legs step, arms swing the other way, the body bobs twice per stride. */
+  .walk .legL {
+    animation: step 0.56s ease-in-out infinite alternate;
+  }
+
+  .walk .legR {
+    animation: step 0.56s ease-in-out infinite alternate-reverse;
+  }
+
+  .walk .armL {
+    animation: swing 0.56s ease-in-out infinite alternate-reverse;
+  }
+
+  .walk .armR {
+    animation: swing 0.56s ease-in-out infinite alternate;
+  }
+
+  .walk .body {
+    animation: bob 0.28s ease-in-out infinite alternate;
+  }
+
+  .walk .ground {
+    animation: ground-step 0.28s ease-in-out infinite alternate;
+  }
+
+  /* Waving hello with the right hand, swaying a little. */
+  .wave .armR {
+    animation: wave 0.42s ease-in-out infinite alternate;
+  }
+
+  .wave .body {
+    animation: sway 2.4s ease-in-out infinite alternate;
+  }
+
+  /* Jumping for joy: hops, arms pump, legs tuck, the shadow shrinks under it. */
+  .cheer .body {
+    animation: hop 0.52s cubic-bezier(0.33, 0, 0.4, 1) infinite alternate;
+  }
+
+  .cheer .armL {
+    animation: pump-l 0.26s ease-in-out infinite alternate;
+  }
+
+  .cheer .armR {
+    animation: pump-r 0.26s ease-in-out infinite alternate;
+  }
+
+  .cheer .legL {
+    animation: tuck-l 0.52s ease-in-out infinite alternate;
+  }
+
+  .cheer .legR {
+    animation: tuck-r 0.52s ease-in-out infinite alternate;
+  }
+
+  .cheer .ground {
+    animation: ground-hop 0.52s cubic-bezier(0.33, 0, 0.4, 1) infinite alternate;
+  }
+
+  /* Standing: a slow breath. */
+  .stand .body {
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+}
+
+@keyframes step {
+  from {
+    transform: rotate(17deg);
+  }
+  to {
+    transform: rotate(-17deg);
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes ground-step {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes hop {
+  from {
+    transform: translateY(0) scaleY(0.96);
+  }
+  to {
+    transform: translateY(-58px) scaleY(1.02);
+  }
+}
+
+@keyframes pump-l {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes pump-r {
+  from {
+    transform: rotate(10deg);
+  }
+  to {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes tuck-l {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes tuck-r {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes ground-hop {
+  from {
+    transform: scale(1);
+    opacity: 0.14;
+  }
+  to {
+    transform: scale(0.62);
+    opacity: 0.07;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.025);
+  }
+}

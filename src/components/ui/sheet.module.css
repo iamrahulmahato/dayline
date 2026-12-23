@@ -46,9 +46,10 @@
 }
 
 .grabber span {
-  width: 36px;
-  height: 3px;
-  background: var(--ink-3);
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--surface-2);
 }
 
 .header {
@@ -71,10 +72,11 @@
 }
 
 .title {
-  font-size: var(--fs-section);
-  line-height: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
 
 .body {

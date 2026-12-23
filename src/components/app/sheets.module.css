@@ -330,42 +330,76 @@
   line-height: 18px;
 }
 
-/* The top of a task: its picture on a colored ticket with a scalloped edge. */
+/* The top of a task: its picture on a bright ticket with a scalloped edge. */
 .hero {
+  position: relative;
+  isolation: isolate;
   margin: 4px 0 0;
-  padding: 14px 16px 26px;
-  border-radius: 24px;
-  background: var(--tone, var(--tile-peach));
+  padding: 16px 16px 28px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--tone-vivid, var(--c-peach));
   text-align: center;
   -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 96%, #000 100%) 50% 100% / 22px 100% repeat-x;
   mask: radial-gradient(circle 7px at 50% 100%, transparent 96%, #000 100%) 50% 100% / 22px 100% repeat-x;
 }
 
+/* Two big flat circles behind the picture. */
+.heroShapes span {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.heroShapes span:first-child {
+  top: -60px;
+  left: 50%;
+  width: 190px;
+  height: 190px;
+  margin-left: -95px;
+}
+
+.heroShapes span:last-child {
+  top: 18px;
+  right: -26px;
+  width: 70px;
+  height: 70px;
+  background: rgba(19, 19, 19, 0.08);
+}
+
 .hero .titleInput {
   padding: 4px 8px;
-  font-size: 24px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
   line-height: 30px;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   text-align: center;
 }
 
 .hero .status {
   display: inline-block;
-  margin-top: 8px;
-  padding: 4px 12px;
+  margin-top: 10px;
+  padding: 5px 14px;
   border-radius: var(--radius-pill);
-  background: var(--tile-veil);
-  color: var(--ink);
+  background: #131313;
+  color: #f4f2ee;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 20px;
+}
+
+.hero .statusOverdue {
+  background: #131313;
+  color: var(--c-yellow);
 }
 
 .heroArt {
   display: grid;
   place-items: center;
-  height: 100px;
+  height: 108px;
+  filter: drop-shadow(0 10px 12px rgba(19, 19, 19, 0.22));
 }
 
 .heroBob {

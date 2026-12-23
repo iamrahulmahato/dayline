@@ -1,0 +1,160 @@
+/* This week as circles: today orange, busy days yellow, done days green, empty past days striped. */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: 16px calc(var(--gutter) - 4px) 2px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 78px;
+  padding: 2px 0 0;
+  border-radius: 20px;
+  color: var(--ink);
+  transition: transform 120ms var(--ease-out);
+}
+
+.day:active {
+  transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .day {
+    animation: day-in 0.5s var(--ease-back) backwards;
+    animation-delay: calc(var(--i, 0) * 35ms);
+  }
+}
+
+@keyframes day-in {
+  from {
+    transform: translateY(10px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+.weekday {
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+}
+
+.circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  position: relative;
+}
+
+/* An empty day that's gone: striped, like a closed day in a diary. */
+.day[data-when="past"] .circle {
+  background: repeating-linear-gradient(135deg, var(--surface-2) 0 3px, transparent 3px 7px);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+}
+
+.day[data-done="true"] .circle {
+  background: var(--c-mint);
+  box-shadow: none;
+  color: var(--on-card);
+}
+
+.day[data-busy="true"] .circle {
+  background: var(--c-yellow);
+  color: var(--on-card);
+}
+
+.day[data-when="today"] .circle {
+  background: var(--signal);
+  color: var(--on-signal);
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--signal) 85%, transparent);
+}
+
+/* Today keeps sending out a soft ring. */
+.day[data-when="today"] .circle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--signal);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .day[data-when="today"] .circle::before {
+    animation: today-ring 2.6s var(--ease-out) 0.8s infinite;
+  }
+}
+
+@keyframes today-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.check {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 17px;
+  height: 17px;
+  overflow: visible;
+}
+
+.check circle {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2px;
+}
+
+.check path {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dots {
+  display: flex;
+  gap: 3px;
+  height: 5px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+@media (max-width: 359px) {
+  .circle {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+}

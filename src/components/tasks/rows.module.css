@@ -1,7 +1,10 @@
-/* Task rows: a picture tile, the title and its meta, and a round check on the right. */
+/* Task rows as soft cards: a picture tile, the title and its meta, and a round check on the right. */
 
 .list {
   position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 0 var(--gutter);
 }
 
 .item {
@@ -9,43 +12,25 @@
   -webkit-touch-callout: none;
 }
 
-.item::after,
-.item:first-child::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--gutter) + 58px);
-  right: var(--gutter);
-  height: 1px;
-  background: var(--line);
-  pointer-events: none;
-}
-
-.item::after {
-  bottom: 0;
-}
-
-.item:first-child::before {
-  top: 0;
-  z-index: 1;
-}
-
 .row {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 68px;
-  padding: 8px var(--gutter);
-  background: var(--paper);
+  gap: 12px;
+  min-height: 74px;
+  padding: 12px 8px 12px 12px;
+  border-radius: 24px;
+  background: var(--surface);
+  transition: transform 140ms var(--ease-out);
 }
 
 .tile {
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 15px;
+  width: 50px;
+  height: 50px;
+  border-radius: 17px;
   background: var(--tone, var(--tile-peach));
 }
 
@@ -55,23 +40,13 @@
 }
 
 .done .tile {
-  opacity: 0.55;
-  filter: saturate(0.4);
+  opacity: 0.6;
+  filter: saturate(0.35);
 }
 
-/* Pressed feedback: an overlay that fades in, no grey tap highlight. */
-.row::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--pressed);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 120ms var(--ease-out);
-}
-
-.row:has(.body:active)::before {
-  opacity: 1;
+/* Pressed: the card sinks a little. */
+.row:has(.body:active) {
+  transform: scale(0.985);
 }
 
 .body {
@@ -80,10 +55,10 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
   min-height: 44px;
-  padding: 4px 0;
+  padding: 2px 0;
   color: inherit;
   text-decoration: none;
   user-select: none;
@@ -92,7 +67,8 @@
 }
 
 .body:focus-visible {
-  outline-offset: 0;
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 
 .titleLine {
@@ -111,8 +87,8 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: var(--fs-task);
-  font-weight: 600;
-  line-height: 23px;
+  font-weight: 650;
+  line-height: 22px;
   letter-spacing: -0.015em;
 }
 
@@ -120,13 +96,14 @@
   font-weight: 500;
   color: var(--ink-2);
   text-decoration: line-through;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
 }
 
 .strike {
   position: absolute;
-  height: 1.5px;
-  margin-top: -0.75px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
   background: currentColor;
   transform-origin: 0 50%;
   pointer-events: none;
@@ -153,26 +130,27 @@
 .tone-due,
 .tone-overdue {
   color: var(--signal-ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .mark {
   flex: none;
-  width: 8px;
-  height: 8px;
-  margin-top: 8px;
+  width: 9px;
+  height: 9px;
+  margin-top: 7px;
   border-radius: 50%;
 }
 
 .mark-high {
   background: var(--signal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 22%, transparent);
 }
 
 .mark-medium {
-  box-shadow: inset 0 0 0 1.5px var(--ink-2);
+  box-shadow: inset 0 0 0 2px var(--ink-2);
 }
 
-/* Checkbox: a 22px circle in a 44px target, aligned to the text column. */
+/* Checkbox: a 28px circle in a 44px target. */
 .check {
   position: relative;
   flex: none;
@@ -180,32 +158,31 @@
   place-items: center;
   width: var(--tap);
   height: var(--tap);
-  margin-right: -8px;
   border-radius: 50%;
   color: var(--ink);
 }
 
 .check:active .ring {
-  transform: scale(0.9);
+  transform: scale(0.88);
 }
 
 .ring,
 .fill,
 .checkSvg {
   grid-area: 1 / 1;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
 }
 
 .ring {
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink-2) 70%, transparent);
+  box-shadow: inset 0 0 0 2.25px color-mix(in srgb, var(--ink-2) 70%, transparent);
   transition: transform 120ms var(--ease-out);
 }
 
 .check[data-tone="due"] .ring,
 .check[data-tone="overdue"] .ring {
-  box-shadow: inset 0 0 0 2px var(--signal-ink);
+  box-shadow: inset 0 0 0 2.25px var(--signal-ink);
 }
 
 .fill {
@@ -217,10 +194,23 @@
   overflow: visible;
 }
 
-/* Swipe actions revealed behind the row. */
+/* The big check on tickets: 36px, a thick ring, like a punched hole. */
+.check[data-size="lg"] .ring,
+.check[data-size="lg"] .fill,
+.check[data-size="lg"] .checkSvg {
+  width: 36px;
+  height: 36px;
+}
+
+.check[data-size="lg"] .ring {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+/* Swipe actions revealed behind the card. */
 .swipe {
   position: relative;
   overflow: hidden;
+  border-radius: 24px;
 }
 
 .reveal {
@@ -229,33 +219,35 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 var(--gutter);
+  padding: 0 22px;
+  border-radius: 24px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   pointer-events: none;
 }
 
 .revealDone {
   justify-content: flex-start;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--c-mint);
+  color: var(--on-card);
 }
 
 .revealSnooze {
   justify-content: flex-end;
-  background: var(--line);
-  color: var(--ink);
+  background: var(--c-lilac);
+  color: var(--on-card);
 }
 
 .swipeContent {
   position: relative;
-  background: var(--paper);
+  border-radius: 24px;
 }
 
-/* Top 3 rows lift with a soft shadow while dragged. */
+/* A row lifts with a soft shadow while dragged. */
 .lift {
   position: absolute;
   inset: 0;
+  border-radius: 24px;
   background: var(--surface);
   box-shadow: var(--shadow-lift);
   pointer-events: none;
@@ -264,9 +256,4 @@
 .lifted .row,
 .lifted .swipeContent {
   background: transparent;
-}
-
-.lifted::after,
-.lifted::before {
-  opacity: 0;
 }

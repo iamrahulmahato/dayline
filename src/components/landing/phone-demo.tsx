@@ -65,6 +65,8 @@ function Screen({
     <div className={styles.screen}>
       <HeaderView
         title="Saturday"
+        eyebrow="Hi, Ana"
+        segments={3}
         meta={
           <>
             12 December · <span className="tnum">{done}</span> of 3 done

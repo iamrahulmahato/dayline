@@ -16,12 +16,15 @@ export function Checkbox({
   label,
   tone = "plain",
   animate = true,
+  size = "md",
 }: {
   checked: boolean;
   onToggle?: () => void;
   label: string;
   tone?: "plain" | "due" | "overdue";
   animate?: boolean;
+  /** "lg" is the 36px check on Top 3 tickets. */
+  size?: "md" | "lg";
 }) {
   // Burst only when it changes to checked while on screen, not when it first renders checked.
   const [wasChecked, setWasChecked] = useState(checked);
@@ -40,6 +43,7 @@ export function Checkbox({
       aria-label={label}
       className={styles.check}
       data-tone={tone}
+      data-size={size === "lg" ? "lg" : undefined}
       onClick={(e) => {
         e.stopPropagation();
         onToggle?.();
@@ -65,7 +69,9 @@ export function Checkbox({
           transition={animate ? { duration: 0.2, ease: EASE_OUT, delay: checked ? 0.06 : 0 } : { duration: 0 }}
         />
       </svg>
-      {burst > 0 ? <Sparks key={burst} count={8} distance={20} size={4} /> : null}
+      {burst > 0 ? (
+        <Sparks key={burst} count={size === "lg" ? 12 : 8} distance={size === "lg" ? 34 : 22} size={size === "lg" ? 5 : 4} />
+      ) : null}
     </button>
   );
 }

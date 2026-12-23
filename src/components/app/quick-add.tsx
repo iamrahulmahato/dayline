@@ -3,6 +3,8 @@
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type FormEvent, type PointerEvent, type Ref } from "react";
 import { ClockIcon, CloseIcon, MicIcon, PlusIcon, SunIcon } from "@/components/icons";
+import { LiveMark } from "@/components/live-mark";
+import { OwnPresence } from "@/components/own-presence";
 import { Button, Chip, Chips } from "@/components/ui/controls";
 import { FADE_IN, FADE_OUT, SPRING } from "@/lib/motion";
 import { describeParsed, parsedDueAt, parseTask, type ParseKind } from "@/lib/parse";
@@ -221,6 +223,13 @@ export function QuickAdd({
               animate={{ y: 0, opacity: 1, transition: SPRING }}
               exit={{ y: 32, opacity: 0, transition: FADE_OUT }}
             >
+              <OwnPresence>
+              <div className={styles.sheetHead} aria-hidden="true">
+                <span className={styles.grabber} />
+                <span className={styles.sheetTitle}>New task</span>
+                {/* The mascot reads along, and smiles when it understands a day or a time. */}
+                <LiveMark size={34} mood={found.length > 0 ? "happy" : listening ? "wide" : "idle"} look={{ x: 0.2, y: 1 }} />
+              </div>
               {found.length > 0 ? (
                 <div className={styles.found} role="group" aria-label="Read from what you typed">
                   {found.map((f) => (
@@ -284,6 +293,7 @@ export function QuickAdd({
               ) : !parsedDay && when === "none" ? (
                 <p className={styles.hint}>No date. Find it in Upcoming, under No date.</p>
               ) : null}
+              </OwnPresence>
             </m.div>
           ) : null}
         </AnimatePresence>

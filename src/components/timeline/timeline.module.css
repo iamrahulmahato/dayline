@@ -211,7 +211,8 @@
   width: 40px;
   margin-top: -9px;
   color: var(--ink-2);
-  font-size: var(--fs-meta);
+  font-family: var(--font-mono);
+  font-size: 12px;
   line-height: 18px;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -226,8 +227,9 @@
   border-radius: 4px;
   background: var(--paper);
   color: var(--signal-ink);
-  font-size: var(--fs-meta);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
   line-height: 18px;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -306,7 +308,7 @@
   gap: 2px;
   height: 64px;
   padding: 0 6px 0 2px;
-  border-radius: var(--radius-control);
+  border-radius: 20px;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -343,12 +345,21 @@
 }
 
 .card[data-next="true"] {
-  /* Solid, so the "now" rule doesn't run through the task to do next. */
-  background: var(--surface);
-  box-shadow:
-    inset 0 0 0 1.5px color-mix(in srgb, var(--signal) 80%, transparent),
-    0 0 26px -8px color-mix(in srgb, var(--signal) 70%, transparent);
+  /* Solid orange, so the task to do next is the loudest thing on the line. */
+  --ink: #131313;
+  --ink-2: #2a2926;
+  --paper: #fbfaf7;
+  --signal-ink: #131313;
+  background: var(--signal);
+  color: #131313;
+  box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--signal) 80%, transparent);
   outline: none;
+}
+
+.card[data-next="true"] .cardAction[data-tone="start"] {
+  background: #131313;
+  color: var(--signal);
+  box-shadow: none;
 }
 
 .cardBody {
@@ -433,7 +444,7 @@
 
 .emptyTitle {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 28px;
   line-height: 34px;
   letter-spacing: -0.035em;
@@ -449,7 +460,7 @@
   left: 100px;
   right: var(--gutter);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 28px;
   line-height: 34px;
   letter-spacing: -0.035em;

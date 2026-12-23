@@ -204,17 +204,21 @@ function TaskEditor({ task, onDeleted }: { task: Task; onDeleted: () => void }) 
   const kind = categoryFor(title);
   return (
     <>
-      <div className={[styles.group, styles.hero].join(" ")} data-tone={CATEGORY_TONE[kind]}>
+      <div className={[styles.group, styles.hero, "scope-vivid"].join(" ")} data-tone={CATEGORY_TONE[kind]}>
+        <span className={styles.heroShapes} aria-hidden="true">
+          <span />
+          <span />
+        </span>
         <m.div
           key={kind}
           className={styles.heroArt}
           aria-hidden="true"
-          initial={{ scale: 0.45, rotate: -14, opacity: 0 }}
-          animate={{ scale: 1, rotate: 0, opacity: 1 }}
-          transition={{ type: "spring", visualDuration: 0.5, bounce: 0.4, delay: 0.06 }}
+          initial={{ scale: 0.4, rotate: -18, y: 16, opacity: 0 }}
+          animate={{ scale: 1, rotate: 0, y: 0, opacity: 1 }}
+          transition={{ type: "spring", visualDuration: 0.55, bounce: 0.45, delay: 0.06 }}
         >
           <span className={styles.heroBob}>
-            <Art kind={kind} size={88} />
+            <Art kind={kind} size={96} />
           </span>
         </m.div>
         <textarea

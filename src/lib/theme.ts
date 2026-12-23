@@ -3,8 +3,8 @@
 export type ThemePreference = "system" | "light" | "dark";
 
 const KEY = "st-theme";
-const LIGHT = "#fbfaf7";
-const DARK = "#0e0e0d";
+const LIGHT = "#f4f2ee";
+const DARK = "#0e0e0f";
 
 /** Runs in <head> before first paint so a forced theme never flashes. */
 export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("${KEY}");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;

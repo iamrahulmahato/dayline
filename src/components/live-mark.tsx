@@ -21,9 +21,10 @@ export type Mood = "idle" | "happy" | "wink" | "wide" | "sleep" | "think" | "shy
 const { left: L, right: R, y: Y } = EYES;
 /** How far the eyes travel when they look somewhere, in grid units. */
 const REACH = 22;
-const PAPER = "var(--paper, #f6f5f1)";
+// The tile and the face follow the theme; --mark-tile and --mark-face override them.
+const PAPER = "var(--mark-face, var(--paper, #f6f5f1))";
 const SIGNAL = "var(--signal, #ff5a1f)";
-const INK = "var(--ink, #141414)";
+const INK = "var(--mark-tile, var(--ink, #141414))";
 // The art set's strong colors, so the rings match the pictures.
 const RINGS = [SIGNAL, "#3d6fe0", "#2fb45a", "#ffc83d"];
 const BLINKS: ReadonlySet<Mood> = new Set(["idle", "wide", "wink", "oops"]);
@@ -165,9 +166,57 @@ function Orbit() {
   );
 }
 
+/**
+ * Arms and legs, for the big pictures: standing, walking (the Focus wheel),
+ * waving hello, or jumping with both arms up. "none" is the plain logo tile.
+ */
+export type Pose = "none" | "stand" | "walk" | "wave" | "cheer";
+
+// With limbs, the picture is wider and taller than the tile; `size` stays the tile's size.
+const BODY_BOX = { x: -96, y: -64, width: 704, height: 680 } as const;
+
+function Limbs({ pose }: { pose: Exclude<Pose, "none"> }) {
+  const up = pose === "cheer";
+  const waving = pose === "wave" || pose === "cheer";
+  return (
+    <>
+      <g className={[styles.limb, styles.legL].join(" ")}>
+        <rect x={152} y={410} width={56} height={160} rx={28} fill={INK} />
+        <ellipse cx={168} cy={570} rx={46} ry={26} fill={INK} />
+      </g>
+      <g className={[styles.limb, styles.legR].join(" ")}>
+        <rect x={304} y={410} width={56} height={160} rx={28} fill={INK} />
+        <ellipse cx={344} cy={570} rx={46} ry={26} fill={INK} />
+      </g>
+      <g className={[styles.limb, styles.armL].join(" ")}>
+        <path
+          d={up ? "M60 292C4 262-34 214-46 150" : "M60 300C16 330-20 372-30 432"}
+          fill="none"
+          stroke={INK}
+          strokeWidth={46}
+          strokeLinecap="round"
+        />
+        <circle cx={up ? -46 : -30} cy={up ? 150 : 432} r={30} fill={INK} />
+      </g>
+      <g className={[styles.limb, styles.armR].join(" ")}>
+        <path
+          d={waving ? "M452 292C508 262 546 214 558 150" : "M452 300C496 330 532 372 542 432"}
+          fill="none"
+          stroke={INK}
+          strokeWidth={46}
+          strokeLinecap="round"
+        />
+        <circle cx={waving ? 558 : 542} cy={waving ? 150 : 432} r={30} fill={INK} />
+      </g>
+    </>
+  );
+}
+
 export type LiveMarkProps = {
   size?: number;
   mood?: Mood;
+  /** Arms and legs for big pictures. Leave out for the plain logo. */
+  pose?: Pose;
   /** The eyes follow the pointer, or the last tap on a touch screen. */
   follow?: boolean;
   /** Where to look, from -1 to 1 on each axis. Wins over follow. */
@@ -185,6 +234,7 @@ export type LiveMarkProps = {
 export function LiveMark({
   size = 32,
   mood = "idle",
+  pose = "none",
   follow = false,
   look = null,
   glance = false,
@@ -310,19 +360,24 @@ export function LiveMark({
   // The front half of the rings passes over the tile, the back half behind it.
   const frontId = `mark-front-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
+  const body = pose !== "none";
+  const scale = size / 512;
   const svg = (
     <svg
       ref={ref}
-      className={className}
-      width={size}
-      height={size}
-      viewBox="0 0 512 512"
+      className={[className, body ? styles[pose] : ""].filter(Boolean).join(" ") || undefined}
+      width={body ? Math.round(BODY_BOX.width * scale) : size}
+      height={body ? Math.round(BODY_BOX.height * scale) : size}
+      viewBox={body ? `${BODY_BOX.x} ${BODY_BOX.y} ${BODY_BOX.width} ${BODY_BOX.height}` : "0 0 512 512"}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
       style={{ overflow: "visible" }}
     >
+      {body ? <ellipse className={styles.ground} cx={256} cy={600} rx={200} ry={20} /> : null}
       {orbiting ? <Orbit key={`back-${play}`} /> : null}
+      <g className={body ? styles.body : undefined}>
+      {body ? <Limbs pose={pose} /> : null}
       <m.g style={{ scaleX: squashX, scaleY: squashY, x: shake, originY: 1 }}>
         <rect width="512" height="512" rx="116" fill={INK} />
         <path
@@ -367,6 +422,7 @@ export function LiveMark({
           </m.g>
         </m.g>
       </m.g>
+      </g>
       {orbiting ? (
         <>
           <defs>

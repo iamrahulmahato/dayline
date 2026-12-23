@@ -3,55 +3,175 @@
 }
 
 .section {
-  padding: 26px var(--gutter) 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 26px var(--gutter) 12px;
+  font-family: var(--font-display);
   font-size: var(--fs-section);
+  font-weight: 800;
   line-height: 28px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 
-.panel > section:first-child .section {
-  padding-top: 20px;
+/* How many tasks a section holds, as a small pill. */
+.sectionCount {
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .subtle {
-  padding: 24px var(--gutter) 0;
+  padding: 18px var(--gutter) 0;
   color: var(--ink-2);
   font-size: var(--fs-meta);
   line-height: 18px;
 }
 
+/* Empty lists: a bright card with a little scene. */
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 40px var(--gutter) 24px;
+  position: relative;
+  margin: 16px var(--gutter) 8px;
+  padding: 0 22px 24px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--tone-vivid);
 }
 
-.emptyArt {
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 112px;
-  margin-bottom: 4px;
-  border-radius: 32px;
-  background: var(--tone);
+.scene {
+  position: relative;
+  height: 200px;
+  margin: 0 -22px 4px;
+}
+
+.sceneSun {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  margin-left: -75px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.sceneProp {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  display: block;
+}
+
+.sceneProp[data-kind="upcoming"] {
+  top: 14px;
+  right: 22px;
+}
+
+.sceneFloat {
+  display: block;
+}
+
+.sceneMark {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  display: block;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sceneFloat {
+    animation: prop-float 4s ease-in-out infinite;
+  }
+
+  .glint {
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+
+  .glint + .glint {
+    animation-delay: -1.4s;
+  }
+}
+
+@keyframes prop-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.glint {
+  position: absolute;
+  top: 34px;
+  left: 34px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.glint + .glint {
+  top: 120px;
+  left: 70px;
+  width: 10px;
+  height: 10px;
 }
 
 .emptyTitle {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-title);
-  line-height: 40px;
-  letter-spacing: -0.035em;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 32px;
+  letter-spacing: -0.045em;
 }
 
 .emptyBody {
   max-width: 34ch;
-  color: var(--ink-2);
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
 }
 
 .allClear {
-  padding: 36px var(--gutter) 8px;
+  padding: 30px var(--gutter) 8px;
+}
+
+.allClearTitle {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: -0.045em;
+}
+
+.allClearBody {
+  max-width: 34ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 21px;
 }

@@ -186,6 +186,11 @@ export function parseMinutesLabel(value: string): number | null {
   return h * 60 + min;
 }
 
+/** "December", or "Dec" when short. */
+export function monthName(month: number, short = false): string {
+  return (short ? MONTHS_SHORT : MONTHS)[month - 1] ?? "";
+}
+
 /** "12 December" */
 export function formatLongDate(key: DateKey): string {
   const { month, day } = parseKey(key);

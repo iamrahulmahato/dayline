@@ -2,6 +2,8 @@
 .focus {
   --paper: #0e0e0d;
   --surface: #161615;
+  --surface-2: #26262a;
+  --card-ink: #222225;
   --ink: #edece8;
   --ink-2: #a3a29d;
   --ink-3: #6e6d69;
@@ -49,9 +51,10 @@
 
 .label {
   color: var(--ink-2);
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .center {
@@ -85,6 +88,39 @@
   fill: none;
   stroke: var(--line);
   stroke-width: 6px;
+}
+
+/* The wheel under the mascot's feet: short marks that turn while it walks. */
+.wheel {
+  fill: none;
+  stroke: #3a3936;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dasharray: 1 13;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wheel[data-on="true"] {
+    animation: wheel-turn 7s linear infinite;
+  }
+}
+
+@keyframes wheel-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The mascot walks along the bottom of the ring while you focus. */
+.walker {
+  position: absolute;
+  left: 50%;
+  bottom: 12.5%;
+  translate: -50% 0;
+  line-height: 0;
+  pointer-events: none;
 }
 
 .ringHalo,
@@ -126,13 +162,14 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+  padding-bottom: 22%;
 }
 
 .time {
-  font-size: 64px;
-  font-weight: 500;
+  font-size: 62px;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -147,12 +184,12 @@
 }
 
 .title {
-  max-width: 22ch;
+  max-width: 20ch;
   font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
+  font-size: 32px;
+  font-weight: 800;
   line-height: 36px;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
   text-align: center;
 }
 

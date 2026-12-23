@@ -20,7 +20,7 @@ export function TodayBanners({ onReview }: { onReview: () => void }) {
   return (
     <div className={styles.banners}>
       {earlier > 0 ? (
-        <div className={styles.banner} data-tone="rose" role="status">
+        <div className={`${styles.banner} scope-vivid`} data-tone="rose" role="status">
           <span className={styles.bannerArt}>
             <Art kind="task" size={40} />
           </span>
@@ -34,7 +34,7 @@ export function TodayBanners({ onReview }: { onReview: () => void }) {
         </div>
       ) : null}
       {over ? (
-        <div className={styles.banner} data-tone="butter" role="status">
+        <div className={`${styles.banner} scope-vivid`} data-tone="butter" role="status">
           <span className={styles.bannerArt}>
             <Art kind="clock" size={40} />
           </span>

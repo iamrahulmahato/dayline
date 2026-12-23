@@ -1,25 +1,63 @@
-/* The week as a tall blue card of bars, like a rhythm. */
-.card {
-  margin: 16px var(--gutter) 0;
-  padding: 18px 14px 12px;
-  border-radius: var(--radius-tile);
-  background: var(--tone, var(--tile-sky));
+/* The Done tab's report: four bright tiles, then the week as a glowing line. */
+.report {
+  display: grid;
+  gap: 12px;
+  padding: 14px var(--gutter) 4px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 156px;
+  padding: 14px 14px 14px 16px;
   overflow: hidden;
+  border-radius: 26px;
+  background: var(--tone-vivid);
 }
 
-.top {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 4px;
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    animation: tile-in 0.55s var(--ease-back) backwards;
+  }
+
+  .tile:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .tile:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .tile:nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .chart {
+    animation: tile-in 0.6s var(--ease-back) 0.2s backwards;
+  }
 }
 
-.text {
-  min-width: 0;
+@keyframes tile-in {
+  from {
+    transform: translateY(16px) scale(0.94);
+    opacity: 0;
+  }
 }
 
-.eyebrow {
-  color: color-mix(in srgb, var(--ink) 70%, transparent);
+.tilePlain {
+  background: var(--surface);
+}
+
+.tileLabel {
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
@@ -27,235 +65,484 @@
   text-transform: uppercase;
 }
 
-.day {
-  margin-top: 8px;
-  color: color-mix(in srgb, var(--ink) 78%, transparent);
-  font-size: 15px;
-  line-height: 20px;
-}
-
-.count {
-  font-size: 38px;
-  font-weight: 700;
-  line-height: 44px;
-  letter-spacing: -0.04em;
+.tileValue {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 38px;
+  letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
 }
 
-.unit {
-  margin-left: 6px;
-  font-size: 20px;
+.tileSub {
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 17px;
 }
 
-.sub {
-  color: color-mix(in srgb, var(--ink) 72%, transparent);
-  font-size: var(--fs-meta);
-  line-height: 18px;
-  font-variant-numeric: tabular-nums;
+.tilePlain .tileSub {
+  color: var(--ink-2);
+  font-weight: 500;
 }
 
-.art {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
+.tileArt {
+  position: absolute;
+  top: 10px;
+  right: 8px;
 }
 
-.bob {
-  display: block;
+.tileArtSmall {
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bob {
-    animation: bob 4s ease-in-out infinite;
+  .tileArt {
+    animation: flicker 2.4s ease-in-out infinite;
+    transform-origin: 50% 90%;
+  }
+
+  .tileArtSmall {
+    animation: wobble 3s ease-in-out infinite;
   }
 }
 
-@keyframes bob {
+@keyframes flicker {
   0%,
   100% {
-    transform: translateY(0) rotate(-3deg);
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(0.95, 1.07);
+  }
+  60% {
+    transform: scale(1.04, 0.97);
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-6deg);
   }
   50% {
-    transform: translateY(-6px) rotate(3deg);
+    transform: rotate(6deg);
   }
 }
 
-/* Seven tappable columns. */
-.chart {
+.ringRow {
   display: flex;
-  gap: 4px;
-  margin-top: 10px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
 }
 
-.col {
-  position: relative;
-  flex: 1 1 0;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  min-width: 0;
-  padding: 8px 0 6px;
-  border-radius: 22px;
+.ring {
+  flex: none;
+  width: 70px;
+  height: 70px;
 }
 
-.colPill {
-  position: absolute;
-  inset: 0;
-  border-radius: 22px;
-  background: var(--tile-veil);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--surface) 60%, transparent);
+.ringTrack {
+  fill: none;
+  stroke: rgba(19, 19, 19, 0.16);
+  stroke-width: 9px;
 }
 
-.barSlot {
-  position: relative;
+.ringFill {
+  fill: none;
+  stroke: #131313;
+  stroke-width: 9px;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ringFill {
+    animation: ring-in 1.1s var(--ease-out) 0.15s backwards;
+  }
+}
+
+@keyframes ring-in {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.ringValue {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 32px;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+/* Small phones: a smaller ring keeps the number beside it. */
+@media (max-width: 380px) {
+  .ring {
+    width: 58px;
+    height: 58px;
+  }
+
+  .ringValue {
+    font-size: 26px;
+  }
+}
+
+.ringUnit {
+  font-size: 18px;
+}
+
+.tileRing .tileSub {
+  margin-top: auto;
+}
+
+.bars {
   display: flex;
   align-items: flex-end;
-  justify-content: center;
-  width: 100%;
-  height: 112px;
+  gap: 4px;
+  height: 36px;
+  margin-top: 8px;
 }
 
 .bar {
-  width: 70%;
-  max-width: 34px;
-  border-radius: var(--radius-pill);
-  background: var(--sky-soft);
+  flex: 1 1 0;
+  border-radius: 4px;
+  background: rgba(19, 19, 19, 0.2);
   transform-origin: 50% 100%;
 }
 
-.bar[data-level="high"] {
-  background: var(--sky-strong);
+.bar[data-on="true"] {
+  background: #131313;
 }
 
-.bar[data-level="none"] {
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: bar-in 0.5s var(--ease-back) backwards;
+    animation-delay: calc(0.2s + var(--i, 0) * 45ms);
+  }
+}
+
+@keyframes bar-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* The week chart: an ink card with the line, its glow, and the picked day. */
+.chart {
+  padding: 18px 16px 10px;
+  border-radius: 28px;
+  background: var(--card-ink);
+}
+
+.chartHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.chartTitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.chartDay {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 28px;
+  letter-spacing: -0.035em;
+}
+
+.chartCount {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 44px;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chartUnit {
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.chartBox {
+  margin-top: 6px;
+}
+
+.chartSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1px;
+  stroke-dasharray: 2 5;
+}
+
+.area {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.lineGlow {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 10px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.25;
+  stroke-dasharray: 1;
+}
+
+.line {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line,
+  .lineGlow {
+    animation: draw 1.2s var(--ease-out) 0.25s backwards;
+  }
+
+  .area {
+    animation: area-in 0.9s var(--ease-out) 0.45s backwards;
+  }
+
+  .dot {
+    animation: dot-in 0.45s var(--ease-back) backwards;
+    animation-delay: calc(0.5s + var(--i, 0) * 70ms);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes area-in {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes dot-in {
+  from {
+    transform: scale(0);
+  }
+}
+
+.dot {
+  fill: var(--card-ink);
+  stroke: var(--signal);
+  stroke-width: 2.5px;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.marker {
+  stroke: color-mix(in srgb, var(--signal) 60%, transparent);
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 4;
+}
+
+.markerHalo {
+  fill: var(--signal);
+  opacity: 0.25;
+}
+
+.markerDot {
+  fill: #fff4ee;
+  stroke: var(--signal);
+  stroke-width: 3px;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 2px -4px 0;
+}
+
+.col {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 4px 0 6px;
+  border-radius: 16px;
+  color: var(--ink-2);
+  transition: transform 120ms var(--ease-out);
+}
+
+.col:active {
+  transform: scale(0.92);
 }
 
 .weekday {
-  position: relative;
-  color: color-mix(in srgb, var(--ink) 70%, transparent);
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 600;
-  line-height: 16px;
+  line-height: 14px;
+  letter-spacing: 0.06em;
 }
 
 .date {
   position: relative;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  font-size: 13px;
+  color: var(--ink);
+  font-size: 15px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  transition:
-    background-color 200ms var(--ease-out),
-    color 200ms var(--ease-out);
 }
 
-.date[data-on="true"] {
-  background: var(--ink);
-  color: var(--paper);
+.datePill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--signal);
 }
 
-/* Two facts under the card. */
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px var(--gutter) 0;
+.dateNumber {
+  position: relative;
 }
 
-.fact {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink-2);
-  font-size: 14px;
+.col[aria-pressed="true"] .dateNumber {
+  color: var(--on-signal);
 }
 
-.fact svg {
-  flex: none;
-  color: var(--signal-ink);
-}
-
-.fact strong {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-/* The bigger picture: what the week was about. */
+/* What the week was about. */
 .picture {
-  padding: 8px var(--gutter) 0;
+  padding: 28px var(--gutter) 4px;
 }
 
 .pictureHead {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  padding: 20px 0 12px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .sectionTitle {
+  font-family: var(--font-display);
   font-size: var(--fs-section);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 28px;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 
 .pictureMeta {
   color: var(--ink-2);
-  font-size: var(--fs-meta);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.chips {
+.kinds {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-.chip {
+.kind {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 14px 0 8px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--tone) 70%, var(--surface));
-}
-
-.chipArt {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 12px;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 20px;
   background: var(--surface);
 }
 
-.chipLabel {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.kindArt {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--tone);
 }
 
-.chipCount {
+.kindText {
+  flex: 1 1 auto;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kindLabel {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 650;
+  line-height: 18px;
+}
+
+.kindTrack {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+.kindFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tone-vivid);
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kindFill {
+    animation: kind-in 0.7s var(--ease-out) backwards;
+    animation-delay: calc(0.2s + var(--i, 0) * 80ms);
+  }
+}
+
+@keyframes kind-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.kindCount {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }

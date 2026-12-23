@@ -13,7 +13,15 @@ import styles from "./rows.module.css";
 type Line = { top: number; left: number; width: number };
 
 /** The title, with a strike line drawn across each wrapped line when `striking`. */
-function StrikeTitle({ text, striking }: { text: string; striking: boolean }) {
+export function StrikeTitle({
+  text,
+  striking,
+  className = styles.title,
+}: {
+  text: string;
+  striking: boolean;
+  className?: string;
+}) {
   const outer = useRef<HTMLSpanElement>(null);
   const inner = useRef<HTMLSpanElement>(null);
   const [lines, setLines] = useState<Line[]>([]);
@@ -33,7 +41,7 @@ function StrikeTitle({ text, striking }: { text: string; striking: boolean }) {
   }, [striking]);
 
   return (
-    <span ref={outer} className={styles.title}>
+    <span ref={outer} className={className}>
       <span ref={inner}>{text}</span>
       {striking
         ? lines.map((l, i) => (
@@ -99,7 +107,7 @@ export function TaskRow({
           animate={checked && animateCheck ? { scale: [1, 1.22, 1], rotate: [0, -10, 0] } : { scale: 1, rotate: 0 }}
           transition={{ duration: 0.42, ease: EASE_OUT }}
         >
-          <Art kind={kind} size={30} />
+          <Art kind={kind} size={36} />
         </m.span>
       </span>
       <a className={styles.body} href={`/tasks/${task.id}`} onClick={open} draggable={false}>
