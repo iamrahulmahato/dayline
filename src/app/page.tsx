@@ -13,10 +13,32 @@ import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-tasks";
 import { Timeline } from "@/components/timeline/timeline";
 import controlStyles from "@/components/ui/controls.module.css";
 import { nextUp, planDay } from "@/lib/plan";
+import { appUrl } from "@/lib/server/env";
+import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Dayline: your whole day on one line" },
+  title: { absolute: SITE_TITLE },
   alternates: { canonical: "/" },
+};
+
+// Tells search engines the site's name and what the app is (schema.org).
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "Dayline", url: appUrl() },
+    {
+      "@type": "WebApplication",
+      name: "Dayline",
+      url: appUrl(),
+      description: SITE_DESCRIPTION,
+      image: `${appUrl()}/opengraph-image.png`,
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "Android, iOS, Windows, macOS, Linux",
+      browserRequirements: "A current web browser",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
+    },
+  ],
 };
 
 const STORY = [
@@ -115,6 +137,10 @@ function Marquee() {
 export default function LandingPage() {
   return (
     <div className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
+      />
       <header className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Dayline home">
           <LiveMark size={34} follow />
@@ -128,10 +154,6 @@ export default function LandingPage() {
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroText}>
-            <p className={styles.heroBadge}>
-              <span className={styles.heroBadgeDot} />
-              New: reminders that ring with the internet off
-            </p>
             <h1 id="hero-title" className={styles.heroTitle}>
               Your whole day on <span className={styles.heroAccent}>one line.</span>
             </h1>
@@ -288,6 +310,13 @@ export default function LandingPage() {
           Dayline
         </span>
         <span>Made to be opened many times a day, and closed quickly.</span>
+        <span className={styles.footerCredit}>
+          Made by{" "}
+          <a href={AUTHOR.url} className={styles.footerLink} rel="author">
+            {AUTHOR.name}
+            <ArrowUpRightIcon size={16} />
+          </a>
+        </span>
       </footer>
       <MobileCta />
     </div>

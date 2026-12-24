@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
@@ -6,6 +7,9 @@ import { AppSkeleton } from "@/components/app/app-skeleton";
 import { loadUserData } from "@/lib/server/data";
 import { telegram, vapid } from "@/lib/server/env";
 import { readSession } from "@/lib/server/session";
+
+// Personal lists behind sign-in: keep them out of search results.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 /** The skeleton prerenders as a static shell. AppShell streams in once the session and data are loaded. */
 export default function AppLayout({ children }: { children: ReactNode }) {

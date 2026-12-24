@@ -114,6 +114,19 @@ Vercel's free plan can't run a job every minute, so a free service calls the app
 2. Telegram opens the bot. Tap **Start**. The bot replies "Connected."
 3. Back in the app, Settings shows "Connected as @yourname".
 
+## 7. Show up in Google search (optional)
+
+The app already serves `robots.txt`, `sitemap.xml`, page titles, descriptions, and structured data. Google still has to find the site, and Search Console speeds that up.
+
+1. Open https://search.google.com/search-console and sign in with your Google account.
+2. Click **Add property**, choose **URL prefix**, type your app's address (for example `https://dayline-tasks.vercel.app`), and click **Continue**.
+3. Under **HTML file**, download the file (it looks like `google1234abcd.html`). Put it in the project's `public` folder and deploy again.
+4. Back in Search Console, click **Verify**.
+5. In the left menu, click **Sitemaps**, type `sitemap.xml`, and click **Submit**.
+6. Click **URL inspection**, paste your app's address, and click **Request indexing**.
+
+It can take a few days before the site appears in results. For Bing, open https://www.bing.com/webmasters and choose **Import from Google Search Console**.
+
 ## Good to know
 
 - **Seeing your data.** In Atlas, click **Browse Collections** on Cluster0. The app's data is in the `super_todo` database: `users`, `tasks`, `sessions`, and a few smaller collections. Passwords are stored only as scrypt hashes.

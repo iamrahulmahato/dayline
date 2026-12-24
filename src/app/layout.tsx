@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { ServiceWorkerRegistration } from "@/components/service-worker";
 import { appUrl } from "@/lib/server/env";
+import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { TIMELINE_SCROLL_SCRIPT } from "@/lib/timeline-scroll";
 import "./globals.css";
@@ -16,23 +17,26 @@ const display = Bricolage_Grotesque({
   display: "swap",
 });
 
-const description =
-  "Dayline puts your whole day on one glowing line. It plans your free time, reminds you until each task is done, and works with your phone's calendar offline.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl()),
   title: { default: "Dayline", template: "%s · Dayline" },
-  description,
+  description: SITE_DESCRIPTION,
   applicationName: "Dayline",
+  authors: [AUTHOR],
+  creator: AUTHOR.name,
+  keywords: ["to-do list", "todo app", "day planner", "daily planner", "task reminders", "reminder app", "productivity"],
+  category: "productivity",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   appleWebApp: { capable: true, title: "Dayline", statusBarStyle: "default" },
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
     siteName: "Dayline",
-    title: "Dayline",
-    description,
+    locale: "en_GB",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: "Dayline", description },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 
 export const viewport: Viewport = {
