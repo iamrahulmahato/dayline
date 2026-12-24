@@ -18,8 +18,7 @@ export type RowHandlers = {
 
 const LAYOUT = { duration: 0.32, ease: EASE_OUT } as const;
 
-/** A row wired to the store: tap to open, check to complete, swipe for shortcuts. */
-export function ConnectedRow({ task, context, onOpen, onSnooze }: { task: Task; context: ListContext } & RowHandlers) {
+function ConnectedRow({ task, context, onOpen, onSnooze }: { task: Task; context: ListContext } & RowHandlers) {
   const completing = useApp((s) => s.completing[task.id] === true);
   const now = useApp((s) => s.now);
   const timeZone = useApp((s) => s.timeZone);
@@ -46,10 +45,7 @@ export function ConnectedRow({ task, context, onOpen, onSnooze }: { task: Task; 
   );
 }
 
-/**
- * AnimatePresence in popLayout mode measures its direct children through a
- * ref, so this component passes the ref on to the list item.
- */
+// AnimatePresence's popLayout mode measures its direct children through a ref, so pass it on to the li.
 function ListItem({
   task,
   context,

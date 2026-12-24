@@ -1,4 +1,3 @@
-/* An ink pill floating over the list, in thumb reach. The + rises out of it. */
 .nav {
   position: fixed;
   left: 0;
@@ -90,7 +89,6 @@
   text-overflow: ellipsis;
 }
 
-/* The main action: an orange circle that sits a little above the bar. */
 .add {
   position: relative;
   flex: none;

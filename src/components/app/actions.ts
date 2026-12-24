@@ -9,9 +9,9 @@ import { api, ApiError } from "./api";
 import { useStoreApi, type AppStore, type Toast, type ToastAction } from "./store";
 
 /** How long a checked row stays in place before it moves to Done. */
-export const COMPLETE_DELAY_MS = 600;
+const COMPLETE_DELAY_MS = 600;
 /** How long a snoozed row takes to slide out. */
-export const LEAVE_DELAY_MS = 260;
+const LEAVE_DELAY_MS = 260;
 
 type NewTask = {
   title: string;
@@ -33,11 +33,7 @@ type Move = { id: string; due_on: string | null; due_at: string | null; top_rank
 export type Actions = ReturnType<typeof createActions>;
 
 function haptic(ms = 10) {
-  try {
-    navigator.vibrate?.(ms);
-  } catch {
-    // Not supported (iOS) or blocked.
-  }
+  navigator.vibrate?.(ms);
 }
 
 function createActions(store: AppStore) {
@@ -103,10 +99,8 @@ function createActions(store: AppStore) {
     });
   }
 
-  /**
-   * Applies `patch` now, then saves it. If the save fails, fields that
-   * nothing else has changed since go back to how they were.
-   */
+  // Applies `patch` now, then saves it. If the save fails, fields that
+  // nothing else has changed since go back to how they were.
   async function save(id: string, patch: Partial<Task>, request: () => Promise<{ task: Task }>, retry: () => void) {
     const before = get().tasks[id];
     if (!before) return false;
@@ -184,7 +178,7 @@ function createActions(store: AppStore) {
       .finally(() => bump(id, -1));
   }
 
-  /** Unchecks a row that is still in its 600ms window. */
+  // Unchecks a row that hasn't moved to Done yet.
   function cancelComplete(id: string) {
     const timer = completeTimers.get(id);
     if (!timer) return;
@@ -364,10 +358,7 @@ function createActions(store: AppStore) {
     return true;
   }
 
-  /**
-   * Moves several tasks at once, on screen first. If the save fails they go
-   * back where they were. Returns a way to undo the move.
-   */
+  // Moves several tasks at once, on screen first. If the save fails, they go back where they were.
   async function moveMany(moves: Move[], message: string | null): Promise<boolean> {
     const before = new Map<string, Task>();
     for (const m of moves) {

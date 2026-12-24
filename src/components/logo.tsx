@@ -1,14 +1,10 @@
-/**
- * The Dayline mark: a "D" drawn as the timeline, with a face. The orange stem
- * is the day, the curve is a branch off it, the dot is "now", and the two
- * eyes inside the D keep watch, looking a little toward "now". Same geometry
- * as assets/logo.svg; colors follow the theme, so the tile is light in dark
- * mode. `LiveMark` (live-mark.tsx) is the animated version.
- */
-
-/** Eye centers and size on the 512 grid. Shared with LiveMark and the icon script. */
+/** Eye centers and size on the 512 grid, used by LiveMark. scripts/icons.mjs has a copy to keep in step. */
 export const EYES = { left: 248, right: 302, y: 230, width: 34, height: 72 } as const;
 
+/**
+ * Same shapes as assets/logo.svg, LiveMark, and scripts/icons.mjs; keep them in step.
+ * The colors follow the theme, so the tile turns light in dark mode.
+ */
 export function LogoMark({ size = 32, title }: { size?: number; title?: string }) {
   return (
     <svg

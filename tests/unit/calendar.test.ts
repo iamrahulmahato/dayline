@@ -35,7 +35,7 @@ describe("add to calendar", () => {
     expect(ics.endsWith("END:VCALENDAR\r\n")).toBe(true);
   });
 
-  it("makes an all-day event that rings at 9:00 for tasks without a time", () => {
+  it("rings at 9:00 for tasks without a time", () => {
     const ics = icsFor(task({ due_at: null }), { leadMinutes: 0, appUrl: APP, now: NOW });
     expect(ics).toContain("DTSTART;VALUE=DATE:20261214\r\nDTEND;VALUE=DATE:20261215\r\n");
     expect(ics).toContain("TRIGGER:PT9H");

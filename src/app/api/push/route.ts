@@ -2,7 +2,6 @@ import { fail, json, readJson, requireUser } from "@/lib/server/http";
 import { removeSubscription, saveSubscription } from "@/lib/server/push";
 import { pushSubscriptionSchema, unsubscribeSchema } from "@/lib/server/schemas";
 
-/** Saves this device's push subscription for the signed-in user. */
 export async function POST(request: Request) {
   const auth = await requireUser(request);
   if (!auth.ok) return auth.response;

@@ -22,7 +22,6 @@
   transform: translateY(calc(-1 * var(--kb)));
 }
 
-/* Open: a big sheet with a title, what the words say, and when. */
 .panel {
   padding: 8px calc(var(--gutter) + var(--safe-right)) 4px calc(var(--gutter) + var(--safe-left));
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
@@ -95,8 +94,8 @@
   background: var(--surface);
 }
 
-/* Closed: the + in the bottom menu opens it. The field stays in the page,
-   invisible, so focusing it in the same tap brings up the keyboard. */
+/* Closed, the field stays in the page but invisible, so the menu's + can
+   focus it in the same tap and the iPhone keyboard opens. */
 .dock[data-open="false"] .bar {
   position: fixed;
   left: 0;
@@ -217,7 +216,6 @@
   }
 }
 
-/* What the parser read from the text: tap one to undo it. */
 .found {
   display: flex;
   flex-wrap: wrap;

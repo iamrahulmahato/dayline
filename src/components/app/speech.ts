@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-/** The parts of the Web Speech API this app uses. */
+// The parts of the Web Speech API this app uses.
 type Result = { transcript: string };
 type ResultEvent = { resultIndex: number; results: ArrayLike<ArrayLike<Result> & { isFinal: boolean }> };
 type ErrorEvent = { error: string };
@@ -34,10 +34,7 @@ export function useSpeechSupported(): boolean {
   return useSyncExternalStore(noop, () => recognitionClass() !== null, () => false);
 }
 
-/**
- * Listens once and reports the words heard so far. Returns a stop function,
- * or null when the browser can't listen.
- */
+/** Listens for one phrase, reporting the words so far. Returns a stop function, or null if it can't listen. */
 export function listen(handlers: {
   onText: (text: string) => void;
   onEnd: () => void;

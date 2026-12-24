@@ -34,7 +34,7 @@ export function AnimatedClockIcon({ turn = 0, ...p }: IconProps & { turn?: numbe
         transition={{ duration: 0.4, ease: EASE_OUT }}
         style={{ originX: 0.5, originY: 0.5 }}
       >
-        {/* Invisible face so the group rotates around the clock's centre. */}
+        {/* Invisible face so the group rotates around the clock's center. */}
         <circle cx="12" cy="12" r="8.25" stroke="none" />
         <path d="M12 7.5V12l3 2" />
       </m.g>

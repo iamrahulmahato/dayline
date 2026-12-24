@@ -2,13 +2,6 @@ import { durationOf } from "./plan";
 import type { Task } from "./tasks";
 import { addDays } from "./time";
 
-/**
- * "Add to calendar": the phone's own calendar rings the alarm, so the
- * reminder works with the internet off. Two forms: an .ics file (Apple
- * Calendar, Outlook, Samsung Calendar, and most Android calendars) and a
- * Google Calendar link.
- */
-
 function utcStamp(ms: number): string {
   return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }
@@ -17,12 +10,12 @@ function dateStamp(key: string): string {
   return key.replace(/-/g, "");
 }
 
-/** RFC 5545 text: escape \ ; , and new lines. */
+// RFC 5545 text values escape \ ; , and new lines.
 function escapeText(value: string): string {
   return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 }
 
-/** Lines longer than 75 octets continue on the next line after a space. */
+// RFC 5545 folding: lines over 75 octets continue after a line break and a space, which counts toward the 75.
 function fold(line: string): string {
   const bytes = new TextEncoder().encode(line);
   if (bytes.length <= 75) return line;
@@ -49,7 +42,10 @@ export function canAddToCalendar(task: Task): boolean {
 
 export type CalendarOptions = { leadMinutes: number; appUrl: string; now: number };
 
-/** One event with an alarm: at the time minus the lead time, or 9:00 for tasks without a time. */
+/**
+ * One event with an alarm that the phone's calendar rings even offline: the lead
+ * time before the task, or 9:00 for tasks without a time.
+ */
 export function icsFor(task: Task, { leadMinutes, appUrl, now }: CalendarOptions): string {
   const url = `${appUrl.replace(/\/+$/, "")}/tasks/${task.id}`;
   const description = [task.notes.trim(), `Open in Dayline: ${url}`].filter(Boolean).join("\n\n");

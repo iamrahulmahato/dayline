@@ -2,11 +2,8 @@ import { randomUUID } from "node:crypto";
 import { MongoClient } from "mongodb";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 
-/*
- * The data layer against a real MongoDB: the server on this computer, in a
- * separate database that is dropped afterwards. Skipped when no MongoDB is
- * running (start the MongoDB service, or set TEST_MONGODB_URI).
- */
+// Uses MongoDB on this computer (or TEST_MONGODB_URI) in a test database that is dropped afterwards.
+// Skipped when no MongoDB is running.
 const URI = process.env.TEST_MONGODB_URI ?? "mongodb://127.0.0.1:27017";
 const DB = "super_todo_test";
 
@@ -95,7 +92,7 @@ describe.skipIf(!available)("MongoDB data layer", () => {
     expect(again.task.title).toBe("Once");
   });
 
-  it("allows each Top 3 place once, and reorders without tripping", async () => {
+  it("keeps Top 3 places unique while reordering", async () => {
     const u = await newUser();
     const [x, y, z] = [task({ title: "x", top_rank: 1 }), task({ title: "y", top_rank: 2 }), task({ title: "z" })];
     for (const t of [x, y, z]) await store.insertTask(u._id, t);
@@ -105,7 +102,7 @@ describe.skipIf(!available)("MongoDB data layer", () => {
     expect(ranks).toEqual({ x: 2, y: 3, z: 1 });
   });
 
-  it("claims a due reminder once, even when two runs overlap, and books the repeat", async () => {
+  it("claims a due reminder once when runs overlap", async () => {
     const u = await newUser();
     const t = task({ due_at: new Date(Date.now() + 60 * MIN).toISOString() });
     await store.insertTask(u._id, t);
@@ -137,7 +134,7 @@ describe.skipIf(!available)("MongoDB data layer", () => {
     expect((await c.tasks.findOne({ _id: t.id }))?.remind_at).toBeNull();
   });
 
-  it("snoozing reminds exactly at the new time and starts the count again", async () => {
+  it("snooze reminds at the new time and resets the count", async () => {
     const u = await newUser();
     const t = task({ due_at: new Date(Date.now() + 5 * MIN).toISOString() });
     await store.insertTask(u._id, t);
@@ -149,7 +146,7 @@ describe.skipIf(!available)("MongoDB data layer", () => {
     expect(doc?.nag_count).toBe(0);
   });
 
-  it("moves to tomorrow free Top 3 places, and an undo can hand them back", async () => {
+  it("moving to tomorrow frees Top 3 places until undone", async () => {
     const u = await newUser();
     const t = task({ title: "Report", top_rank: 1 });
     await store.insertTask(u._id, t);

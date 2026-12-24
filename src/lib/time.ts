@@ -1,11 +1,4 @@
-/**
- * Time-zone aware date helpers. Every "today", overdue, and snooze decision
- * goes through here with an explicit IANA zone, so the server render and the
- * phone agree on what day it is.
- *
- * A DateKey is a calendar day written as YYYY-MM-DD.
- */
-
+/** A calendar day, "YYYY-MM-DD". */
 export type DateKey = string;
 
 const MINUTE = 60_000;
@@ -60,11 +53,7 @@ export function isValidTimeZone(timeZone: string): boolean {
 }
 
 export function deviceTimeZone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  } catch {
-    return "UTC";
-  }
+  return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 }
 
 export type ZonedParts = {
@@ -157,11 +146,6 @@ export function formatTime(ms: number, timeZone: string): string {
   return `${pad(p.hour)}:${pad(p.minute)}`;
 }
 
-/** "18:30" for an input[type=time]. */
-export function timeInputValue(ms: number, timeZone: string): string {
-  return formatTime(ms, timeZone);
-}
-
 export function weekdayName(key: DateKey): string {
   return WEEKDAYS[weekdayOf(key)];
 }
@@ -188,7 +172,7 @@ export function parseMinutesLabel(value: string): number | null {
 
 /** "December", or "Dec" when short. */
 export function monthName(month: number, short = false): string {
-  return (short ? MONTHS_SHORT : MONTHS)[month - 1] ?? "";
+  return (short ? MONTHS_SHORT : MONTHS)[month - 1];
 }
 
 /** "12 December" */
@@ -256,7 +240,7 @@ export function formatDuration(minutes: number): string {
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
 }
 
-export function roundUpToMinutes(ms: number, step: number): number {
+function roundUpToMinutes(ms: number, step: number): number {
   const size = step * MINUTE;
   return Math.ceil(ms / size) * size;
 }
@@ -294,7 +278,7 @@ export function snoozeChoices(now: number, timeZone: string): SnoozeChoice[] {
   return choices.sort((a, b) => a.until - b.until);
 }
 
-/** One hour from now, on a five-minute mark. Used by "Snooze 1h" in reminders. */
+/** One hour from now, rounded up to a five-minute mark. */
 export function snoozeOneHour(now: number): number {
   return roundUpToMinutes(now + HOUR, 5);
 }

@@ -1,4 +1,3 @@
-/* The Done tab's report: four bright tiles, then the week as a glowing line. */
 .report {
   display: grid;
   gap: 12px;
@@ -231,7 +230,6 @@
   }
 }
 
-/* The week chart: an ink card with the line, its glow, and the picked day. */
 .chart {
   padding: 18px 16px 10px;
   border-radius: 28px;
@@ -443,7 +441,6 @@
   color: var(--on-signal);
 }
 
-/* What the week was about. */
 .picture {
   padding: 28px var(--gutter) 4px;
 }

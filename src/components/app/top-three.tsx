@@ -22,6 +22,7 @@ import { Checkbox } from "@/components/tasks/checkbox";
 import { StrikeTitle } from "@/components/tasks/task-row";
 import { CATEGORY_TONE, categoryFor, type Tone } from "@/lib/category";
 import { EASE_IN, SPRING } from "@/lib/motion";
+import { isPlainClick } from "@/lib/navigation";
 import { isDueSoon, isOverdue, taskMeta, type Task } from "@/lib/tasks";
 import { dateKey } from "@/lib/time";
 import { useActions } from "./actions";
@@ -31,13 +32,13 @@ import styles from "./ticket.module.css";
 
 const LONG_PRESS_MS = 350;
 const MOVE_TOLERANCE = 8;
-/** How far a ticket travels (after the rubber band) before letting go throws it. */
+// Drag distance in px, after the rubber band, past which letting go throws the ticket.
 const COMMIT = 72;
-/** Each ticket in the pile sits a little crooked. Its color comes from what the task is about. */
+// Tilt of each ticket in the pile, in degrees.
 const TILTS = [-2.4, 1.8, -1.4];
 const SPARE_TONES: Tone[] = ["lilac", "butter", "peach", "mint", "rose", "sky"];
 
-/** A color per ticket: the task's own, unless a ticket above already has it. */
+// The task's own color, or a spare one when a ticket above already has it.
 function pileTones(tasks: Task[]): Tone[] {
   const used = new Set<Tone>();
   return tasks.map((t) => {
@@ -49,11 +50,7 @@ function pileTones(tasks: Task[]): Tone[] {
 }
 const PRIORITY_LABEL = { high: "High priority", medium: "Medium priority", low: "" } as const;
 
-/**
- * One of the day's Top 3 as a bold ticket: its picture, title, time, and
- * steps as a dashed bar. Throw it right to finish it, left to snooze it.
- * Checking it stamps it Done and throws it off the pile.
- */
+// Throw a ticket right to finish it, left to snooze it.
 function Ticket({
   task,
   index,
@@ -104,7 +101,7 @@ function Ticket({
   const stepsDone = task.steps.filter((s) => s.done).length;
 
   function open(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     onOpen(task.id);
   }

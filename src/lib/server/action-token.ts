@@ -1,11 +1,8 @@
 import "server-only";
 import { actionSecret } from "./env";
 
-/**
- * Signed tokens for the Done and Snooze 1h buttons on a phone notification.
- * The service worker posts the token back without a session cookie, so the
- * token itself names the task and the user, and expires after a week.
- */
+// Notification buttons (Done, Snooze 1h) post this token from the service worker without a
+// session cookie, so the token itself names the task and the user, and expires after a week.
 
 const encoder = new TextEncoder();
 const WEEK_SECONDS = 7 * 24 * 60 * 60;

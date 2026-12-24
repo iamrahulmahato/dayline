@@ -67,7 +67,7 @@ function byPriorityThenCreated(a: Task, b: Task): number {
   );
 }
 
-/** When a task is due, as an instant. Untimed tasks count from the start of their day. */
+// Untimed tasks count from the start of their day.
 function dueInstant(task: Task, timeZone: string): number {
   if (task.due_at) return Date.parse(task.due_at);
   if (task.due_on) return zonedTimeToUtc(task.due_on, 0, 0, timeZone);
@@ -87,7 +87,7 @@ export function isDueSoon(task: Task, now: number): boolean {
   return due >= now && due - now <= TIME.HOUR;
 }
 
-export function compareToday(now: number, today: DateKey, timeZone: string) {
+function compareToday(now: number, today: DateKey, timeZone: string) {
   return (a: Task, b: Task): number => {
     const aOver = isOverdue(a, now, today);
     const bOver = isOverdue(b, now, today);
@@ -184,10 +184,6 @@ export function doneGroups(tasks: Task[], now: number, timeZone: string): TaskGr
   return groups;
 }
 
-export function countUpcoming(groups: TaskGroup[]): number {
-  return groups.reduce((n, g) => n + g.tasks.length, 0);
-}
-
 export function countDoneSince(tasks: Task[], since: number): number {
   let n = 0;
   for (const t of tasks) {
@@ -240,7 +236,7 @@ export function taskMeta(
   return parts;
 }
 
-/** Initials for the settings button: from the name, else the sign-in ID. */
+/** Avatar initials: from the name, else the sign-in ID. */
 export function initialsFor(profile: Pick<Profile, "display_name" | "login_id">): string {
   const name = profile.display_name.trim();
   if (name) {

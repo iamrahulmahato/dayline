@@ -1,17 +1,5 @@
 import type { TaskStatus } from "@/lib/tasks";
 
-/**
- * The rules every task write follows, in one pure function so they're easy
- * to test:
- *
- * - A done task has a completion time, no Top 3 place, and no reminder.
- * - A reminder is armed when a task is created or its time changes, and
- *   re-armed when a done task is reopened: the due time minus the lead time,
- *   or none if that time has passed. A reminder time written on purpose
- *   (snooze, or the reminder job booking a repeat) is kept as written.
- * - A new time, or reopening, starts the repeat count again.
- */
-
 export type TaskState = {
   status: TaskStatus;
   due_on: string | null;
@@ -28,6 +16,10 @@ function sameTime(a: Date | null, b: Date | null): boolean {
   return (a?.getTime() ?? null) === (b?.getTime() ?? null);
 }
 
+/**
+ * Every task write goes through this. Done tasks lose their Top 3 place and reminder. A new time or
+ * a reopen resets nag_count and re-arms the reminder; a remind_at set on purpose (snooze) is kept.
+ */
 export function applyTaskRules(
   before: TaskState | null,
   after: TaskState,

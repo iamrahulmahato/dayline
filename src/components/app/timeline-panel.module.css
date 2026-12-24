@@ -5,15 +5,6 @@
   padding-bottom: 72px;
 }
 
-.summary {
-  padding: 8px var(--gutter) 4px;
-  color: var(--ink-2);
-  font-size: var(--fs-meta);
-  line-height: 18px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Floats above the add bar, in thumb reach. */
 .planBar {
   position: fixed;
   left: 0;

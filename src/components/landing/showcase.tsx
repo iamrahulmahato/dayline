@@ -14,7 +14,6 @@ import { describeParsed, parseTask } from "@/lib/parse";
 import { FeatureArt } from "./scroll-effects";
 import styles from "./showcase.module.css";
 
-/** A number that counts up once, when it scrolls into view. */
 function CountUp({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
@@ -23,7 +22,6 @@ function CountUp({ to }: { to: number }) {
   useEffect(() => {
     if (!inView) return;
     if (reduce) {
-      // Reduced motion: show the number straight away.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setValue(to);
       return;
@@ -39,13 +37,12 @@ function CountUp({ to }: { to: number }) {
 }
 
 const STATS: { to: number; unit: string; label: string; art: ArtKind; tone: Tone }[] = [
-  { to: 3, unit: "×", label: "it asks again until a task is done", art: "clock", tone: "peach" },
-  { to: 4, unit: "", label: "ways to add a task: type, talk, Telegram, plain words", art: "call", tone: "sky" },
+  { to: 3, unit: "×", label: "it asks again if you don't answer", art: "clock", tone: "peach" },
+  { to: 3, unit: "", label: "ways to add a task: type, talk, or Telegram", art: "call", tone: "sky" },
   { to: 5, unit: "min", label: "steps the planner uses to fit your free time", art: "task", tone: "butter" },
   { to: 0, unit: "", label: "emails needed to sign up: just an ID and a password", art: "mail", tone: "lilac" },
 ];
 
-/** The numbers as bright tiles: a big count, its picture, and what it means. */
 export function StatsStrip() {
   return (
     <ul className={styles.stats}>
@@ -72,10 +69,7 @@ const DEMO_ZONE = "Europe/London";
 
 type Stage = "typing" | "parsed" | "added";
 
-/**
- * The quick-add bar, typing by itself. The chips come from the app's real
- * parser, so what you see is what the app understands.
- */
+/** The quick-add bar typing by itself. Its chips come from the app's real parser. */
 export function TypeDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();

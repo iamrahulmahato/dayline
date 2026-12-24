@@ -3,11 +3,8 @@ import { MongoClient, MongoServerError, type Collection, type Db } from "mongodb
 import type { Priority, Step, TaskStatus } from "@/lib/tasks";
 import { demoAccount, mongoDbName, mongoUri } from "./env";
 
-/*
- * MongoDB holds everything: accounts, sessions, tasks, and the rest.
- * There is no row level security, so every query on user data filters by
- * user_id. Ids are UUID strings (tasks get theirs from the client).
- */
+// There is no row level security, so every query on user data filters by user_id.
+// Ids are UUID strings (tasks get theirs from the client).
 
 export type UserDoc = {
   _id: string;
@@ -83,8 +80,8 @@ export type AttemptDoc = { _id: string; count: number; expires_at: Date };
 type Cache = { client: MongoClient | null; db: Promise<Db> | null; ready: Promise<void> | null };
 
 // One client per server process, kept across hot reloads in development.
-const holder = globalThis as unknown as { __superTodoMongo?: Cache };
-const cache: Cache = (holder.__superTodoMongo ??= { client: null, db: null, ready: null });
+const holder = globalThis as unknown as { __daylineMongo?: Cache };
+const cache: Cache = (holder.__daylineMongo ??= { client: null, db: null, ready: null });
 
 function connect(): Promise<Db> {
   if (!cache.db) {
@@ -192,7 +189,7 @@ export async function collections(): Promise<Collections> {
   return collectionsOf(await database());
 }
 
-/** Closes the connection. Tests only; the app keeps one open for its lifetime. */
+/** Tests only. The app keeps one connection open for its lifetime. */
 export async function closeDatabase(): Promise<void> {
   const client = cache.client;
   cache.client = null;
@@ -201,7 +198,7 @@ export async function closeDatabase(): Promise<void> {
   await client?.close();
 }
 
-/** Which unique index a duplicate-key error hit, if any. */
+/** The fields of the unique index a duplicate-key error hit, or null for any other error. */
 export function duplicateKey(err: unknown): string | null {
   if (!(err instanceof MongoServerError) || err.code !== 11000) return null;
   const pattern = (err as MongoServerError & { keyPattern?: Record<string, unknown> }).keyPattern;

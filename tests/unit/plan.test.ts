@@ -46,7 +46,7 @@ describe("planDay", () => {
       TZ,
       WINDOW,
     );
-    // From 10:05: Top fits before the meeting? 10:05-10:35 overlaps 10:30, so it goes after.
+    // Slots start at 10:05. Top would run into the 10:30 meeting there, so it goes after it.
     expect(times(plan)).toEqual([
       "Meeting@10:30:timed",
       "Top@11:30:planned",

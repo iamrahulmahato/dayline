@@ -12,13 +12,11 @@ import { RollingNumber } from "./header";
 import { useApp, useTodayView } from "./store";
 import styles from "./week-stats.module.css";
 
-/** A number that counts up from zero when it first shows. */
 function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(reduce ? value : 0);
   useEffect(() => {
     if (reduce) {
-      // Reduced motion: the number is simply there.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setShown(value);
       return;
@@ -34,7 +32,7 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
   );
 }
 
-/** A smooth line through the points (Catmull-Rom), kept inside the chart. */
+// A Catmull-Rom curve through the points, with control points clamped so it stays inside the chart.
 function smoothPath(points: { x: number; y: number }[], top: number, base: number): string {
   const clamp = (y: number) => Math.min(base, Math.max(top, y));
   let d = `M ${points[0].x} ${points[0].y}`;
@@ -58,7 +56,6 @@ const PAD = 22;
 const TOP = 18;
 const BASE = 104;
 
-/** The week as a glowing line. Tap a day under it to see that day. */
 function WeekChart({
   days,
   selected,
@@ -123,7 +120,7 @@ function WeekChart({
               aria-pressed={on}
               onClick={() => onSelect(d.key)}
             >
-              {/* Read as "Thursday 17 December, 2 done", with the visible number in it. */}
+              {/* The name is read from the content, "Thursday 17 December, 2 done", so it includes the visible number. */}
               <span className={styles.weekday}>
                 <span aria-hidden="true">{d.label.slice(0, 1)}</span>
                 <span className="visually-hidden">{weekdayName(d.key)} </span>
@@ -144,7 +141,6 @@ function WeekChart({
   );
 }
 
-/** A ring that fills to `pct` percent. */
 function Ring({ pct }: { pct: number }) {
   return (
     <svg className={styles.ring} viewBox="0 0 80 80" aria-hidden="true" focusable="false">
@@ -164,10 +160,6 @@ function Ring({ pct }: { pct: number }) {
 
 export type OnTime = { onTime: number; withDue: number };
 
-/**
- * The Done tab's report: how much of the week got done (a ring), days in a
- * row, focus time, how much was on time, and the week as a line you can tap.
- */
 export function WeekStats({
   days,
   selected,

@@ -15,8 +15,7 @@ import { useActions } from "./actions";
 import styles from "./review.module.css";
 import { useApp, useTaskList } from "./store";
 
-/** Open tasks from today and earlier, oldest first. */
-export function useLeftOver(): Task[] {
+function useLeftOver(): Task[] {
   const tasks = useTaskList();
   const now = useApp((s) => s.now);
   const timeZone = useApp((s) => s.timeZone);
@@ -43,7 +42,6 @@ function when(task: Task, now: number, timeZone: string): string {
   return "Today";
 }
 
-/** The evening scene: the mascot dozing under the moon, or cheering when nothing is left. */
 function Scene({ clear }: { clear: boolean }) {
   return (
     <div className={`${styles.scene} scope-vivid`} data-tone={clear ? "mint" : "lilac"} aria-hidden="true">

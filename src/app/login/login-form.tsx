@@ -6,6 +6,7 @@ import { LiveMark, type Mood } from "@/components/live-mark";
 import { Button, controlStyles } from "@/components/ui/controls";
 import { loginIdProblem, LOGIN_ID_MAX, PASSWORD_MAX, passwordProblem } from "@/lib/login-id";
 import { hardNavigate } from "@/lib/navigation";
+import { deviceTimeZone } from "@/lib/time";
 import styles from "./login.module.css";
 
 type Mode = "signin" | "signup";
@@ -24,27 +25,14 @@ async function post(path: string, body: unknown): Promise<{ ok: boolean; error?:
   }
 }
 
-/** Where to go after signing in: only paths inside the app. */
+// Where to go after signing in: only paths inside the app, never another site.
 function nextPath(): string {
   const next = new URLSearchParams(window.location.search).get("next");
   return next && /^\/(today|timeline|upcoming|done|settings|review|(tasks|focus)\/[0-9a-f-]{36})$/i.test(next) ? next : "/today";
 }
 
-function deviceTimeZone(): string | undefined {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone;
-  } catch {
-    return undefined;
-  }
-}
-
 type Focus = "id" | "password" | null;
 
-/**
- * The mark above the form watches you sign in: it follows the ID as you
- * type, shuts its eyes while you type a password, peeks while the password
- * is shown, thinks while it checks, shakes at a mistake, and smiles when you're in.
- */
 function moodFor({
   focus,
   showPassword,
@@ -68,7 +56,6 @@ function moodFor({
   return "idle";
 }
 
-/** True for a moment each time the failure count goes up. */
 function useOops(failures: number): boolean {
   const [lastFailures, setLastFailures] = useState(failures);
   const [oopsFor, setOopsFor] = useState<number | null>(null);
@@ -99,7 +86,7 @@ export function LoginForm({ children }: { children?: ReactNode }) {
   const signup = mode === "signup";
   const oops = useOops(failures);
   const mood = moodFor({ focus, showPassword, hasPassword: password !== "", busy, oops, signedIn });
-  // Typing an ID, the eyes follow the end of the text across the field below.
+  // While an ID is typed, the eyes follow the end of the text in the field below.
   const look =
     focus === "id"
       ? { x: Math.min(0.9, -0.8 + id.length * 0.08), y: 1 }
@@ -111,7 +98,6 @@ export function LoginForm({ children }: { children?: ReactNode }) {
     if (new URLSearchParams(window.location.search).has("expired")) {
       // The cookie this browser had no longer works. Clear it quietly.
       void post("/api/auth/signout", {});
-      // A message for people whose session ended.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setError("You were signed out. Sign in again to continue.");
     }
@@ -128,7 +114,7 @@ export function LoginForm({ children }: { children?: ReactNode }) {
     requestAnimationFrame(() => idRef.current?.focus());
   }
 
-  /** Which field has focus, counting the show-password button as part of its field. */
+  // The show-password button counts as part of the password field.
   function trackFocus(event: FocusEvent<HTMLFormElement>) {
     const target = event.target as HTMLElement;
     setFocus(target === idRef.current ? "id" : target.closest("[data-field='password']") ? "password" : null);

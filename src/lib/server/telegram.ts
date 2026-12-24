@@ -43,7 +43,7 @@ export async function getBotUsername(): Promise<string | null> {
   return botUsername;
 }
 
-/** Telegram only accepts public https links on buttons. */
+// Telegram only accepts public https links on buttons.
 function openButton(taskId: string): { text: string; url: string } | null {
   const base = appUrl();
   if (!base.startsWith("https://")) return null;
@@ -67,7 +67,7 @@ export function openOnlyKeyboard(taskId: string): InlineKeyboard | undefined {
   return open ? { inline_keyboard: [[open]] } : undefined;
 }
 
-/** Under a task the bot just added from a message. */
+/** Buttons under a task the bot just added from a message. */
 export function addedKeyboard(taskId: string): InlineKeyboard {
   const rows: InlineKeyboard["inline_keyboard"] = [[{ text: "Undo", callback_data: `undo:${taskId}` }]];
   const open = openButton(taskId);
@@ -75,7 +75,7 @@ export function addedKeyboard(taskId: string): InlineKeyboard {
   return { inline_keyboard: rows };
 }
 
-/** Under the evening check-in. */
+/** Buttons under the evening check-in. */
 export function reviewKeyboard(): InlineKeyboard {
   const rows: InlineKeyboard["inline_keyboard"] = [[{ text: "Move all to tomorrow", callback_data: "review:tomorrow" }]];
   const base = appUrl();

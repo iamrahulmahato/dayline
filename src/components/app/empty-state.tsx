@@ -9,11 +9,6 @@ import styles from "./lists.module.css";
 
 type Kind = "today" | "upcoming" | "done";
 
-/**
- * Empty lists get a little scene on a bright card: the mascot waves on an
- * empty Today, naps under the moon when nothing is coming up, and waits by
- * the trophy when nothing is done yet.
- */
 const COPY: Record<
   Kind,
   { title: string; body: string; tone: Tone; pose: Pose; mood: Mood; look?: { x: number; y: number }; prop: ArtKind }

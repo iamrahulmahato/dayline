@@ -1,14 +1,9 @@
 import type { ReactNode } from "react";
 import type { Category } from "@/lib/category";
 
-/**
- * Dayline's picture set: soft, toy-like objects drawn in SVG on a 64px grid.
- * Each one is a flat base color with a darker side, a white highlight, and a
- * ground shadow, so it reads as 3D without gradients or ids (safe to repeat
- * on a page, and fine in Server Components). Decorative: always aria-hidden.
- */
+export type ArtKind = Category | "trophy" | "flame" | "clock" | "moon";
 
-export type ArtKind = Category | "trophy" | "flame" | "clock" | "moon" | "target";
+// Shading uses flat shapes instead of gradients, so no ids clash when a picture repeats on a page.
 
 const SHADE = { fill: "#000", opacity: 0.14 } as const;
 const SHINE = { fill: "#fff", opacity: 0.5 } as const;
@@ -285,19 +280,6 @@ const PAINT: Record<ArtKind, () => ReactNode> = {
       <circle cx="35" cy="45" r="1.8" fill="#e8a51e" opacity="0.55" />
       <path d="M47 10l1.3 3.2 3.2 1.3-3.2 1.3L47 19l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#fff" />
       <path d="M55 24l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#fff" />
-    </>
-  ),
-  target: () => (
-    <>
-      <Ground rx={18} />
-      <circle cx="30" cy="34" r="20" fill="#ff5a5a" />
-      <path d="M42 18a20 20 0 0 1-12 36 20 20 0 0 0 12-36z" {...SHADE} />
-      <circle cx="30" cy="34" r="14" fill="#fff8f6" />
-      <circle cx="30" cy="34" r="8" fill="#ff5a5a" />
-      <circle cx="30" cy="34" r="3" fill="#fff8f6" />
-      <path d="M31 33L52 12" stroke="#3b2a22" strokeWidth="3" strokeLinecap="round" />
-      <path d="M48.5 9.5l7-1.2-1.2 7z" fill="#3d6fe0" />
-      <ellipse cx="18.6" cy="25" rx="2" ry="4.2" transform="rotate(35 18.6 25)" {...SHINE} />
     </>
   ),
 };

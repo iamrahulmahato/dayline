@@ -5,7 +5,6 @@ import { LiveMark } from "@/components/live-mark";
 import type { Tone } from "@/lib/category";
 import styles from "./features.module.css";
 
-/** A small drawn timeline: done, now, and a suggested slot. */
 function PlanScene() {
   return (
     <div className={styles.plan}>
@@ -193,10 +192,7 @@ const CARDS: { tone: Tone | "orange" | "ink"; title: string; body: string; scene
   },
 ];
 
-/**
- * What Dayline does, as bright cards with little moving scenes. Phones swipe
- * through them; wide screens see them all at once.
- */
+/** A row you swipe through on phones, and a grid on wide screens. */
 export function FeatureCards() {
   return (
     <ul className={styles.cards}>

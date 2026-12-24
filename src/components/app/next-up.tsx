@@ -8,6 +8,7 @@ import { LiveMark } from "@/components/live-mark";
 import { OwnPresence } from "@/components/own-presence";
 import { categoryFor } from "@/lib/category";
 import { EASE_OUT } from "@/lib/motion";
+import { isPlainClick } from "@/lib/navigation";
 import { nextUp, type DayPlan } from "@/lib/plan";
 import { formatTime, zonedParts } from "@/lib/time";
 import type { Tab } from "./nav";
@@ -16,7 +17,6 @@ import { useApp, useDayPlan, useTodayView } from "./store";
 
 const HOUR = 3_600_000;
 
-/** "in 25 min", "in 1 h 5 min", "now". */
 function until(ms: number): string {
   const minutes = Math.max(0, Math.round(ms / 60_000));
   if (minutes === 0) return "now";
@@ -26,7 +26,7 @@ function until(ms: number): string {
   return rest === 0 ? `in ${h} h` : `in ${h} h ${rest} min`;
 }
 
-/** Today as a strip, from the hour before the first task to the hour after the last. */
+// Covers now and every task in the plan, from the start of the first hour to the end of the last.
 function DayStrip({ plan, timeZone }: { plan: DayPlan; timeZone: string }) {
   const floorHour = (t: number) => {
     const p = zonedParts(t, timeZone);
@@ -70,13 +70,12 @@ function DayStrip({ plan, timeZone }: { plan: DayPlan; timeZone: string }) {
 
 function goHandler(run: () => void) {
   return (event: MouseEvent<HTMLAnchorElement>) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     run();
   };
 }
 
-/** Big flat circles behind the picture, turning slowly. */
 function Shapes() {
   return (
     <span className={styles.shapes} aria-hidden="true">
@@ -87,7 +86,6 @@ function Shapes() {
   );
 }
 
-/** The big card: the one task to do next, how soon, and a Start button for Focus. */
 function NextTile({
   plan,
   timeZone,
@@ -149,10 +147,6 @@ function NextTile({
   );
 }
 
-/**
- * When nothing is scheduled next: either the day is done (the mascot jumps
- * for joy and rings go round it), or the rest of the day needs a plan.
- */
 function RestTile({ allDone, onShowTab }: { allDone: boolean; onShowTab: (tab: Tab) => void }) {
   return (
     <section className={`${styles.rest} scope-vivid`} data-tone={allDone ? "mint" : "lilac"} aria-label="Next up">
@@ -185,8 +179,7 @@ function RestTile({ allDone, onShowTab }: { allDone: boolean; onShowTab: (tab: T
   );
 }
 
-/** The top of Today: what's next, or the end of the day. Tap through to the task, Focus, or the timeline. */
-export function TodayTiles({
+export function NextUp({
   onOpen,
   onFocus,
   onShowTab,

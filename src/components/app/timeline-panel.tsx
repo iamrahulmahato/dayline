@@ -11,7 +11,7 @@ import { useActions } from "./actions";
 import { useApp, useDayPlan } from "./store";
 import styles from "./timeline-panel.module.css";
 
-/** Lifts toasts above the floating plan button while it's shown. */
+// Sets --float so toasts sit above the floating plan button while it's shown.
 function FloatSpace() {
   useEffect(() => {
     const root = document.documentElement;

@@ -35,9 +35,8 @@ export function InstallTabs() {
   const [platform, setPlatform] = useState<Platform>("android");
 
   useEffect(() => {
-    // Pick iPhone first on Apple phones and tablets.
     if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-      // Matching the device is the point of this effect.
+      // The user agent is only known in the browser, so the platform is picked after hydration.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPlatform("iphone");
     }

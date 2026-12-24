@@ -2,10 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-/**
- * The running focus session, kept in localStorage so a reload or a trip to
- * another app picks up where it left off.
- */
+/** Kept in localStorage, so a reload or a trip to another app picks up where it left off. */
 export type FocusSession = {
   taskId: string;
   startedAt: number;

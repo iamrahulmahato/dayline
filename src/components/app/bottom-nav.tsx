@@ -4,6 +4,7 @@ import { m } from "motion/react";
 import type { MouseEvent } from "react";
 import { CalendarIcon, ChartIcon, LineIcon, PlusIcon, SunIcon } from "@/components/icons";
 import { SPRING } from "@/lib/motion";
+import { isPlainClick } from "@/lib/navigation";
 import styles from "./bottom-nav.module.css";
 import type { Tab } from "./nav";
 
@@ -14,11 +15,7 @@ const ITEMS: { id: Tab; label: string; Icon: typeof SunIcon }[] = [
   { id: "done", label: "Done", Icon: ChartIcon },
 ];
 
-/**
- * The floating menu at the bottom: four tabs around a big + that opens quick
- * add. A soft pill slides to the tab you're on. `inline` draws it inside a
- * picture of the phone (the home page) instead of fixed to the screen.
- */
+/** `inline` draws it inside a picture of a phone. A second menu on one page needs its own LayoutGroup id. */
 export function BottomNavView({
   tab,
   onSelect,
@@ -35,7 +32,7 @@ export function BottomNavView({
   inert?: boolean;
 }) {
   function select(event: MouseEvent<HTMLAnchorElement>, id: Tab) {
-    if (!onSelect || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    if (!onSelect || !isPlainClick(event)) return;
     event.preventDefault();
     onSelect(id);
   }

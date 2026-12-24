@@ -5,22 +5,17 @@ import { cache } from "react";
 import { SESSION_COOKIE } from "@/lib/session-cookie";
 import { collections } from "./mongo";
 
-/**
- * Sessions: a random token in an HttpOnly cookie, stored in MongoDB only as
- * its SHA-256 hash. They last 30 days, and are extended when less than half
- * of that is left.
- */
-
 export type SessionUser = { id: string; login_id: string };
 
 const SESSION_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// MongoDB stores only this hash of the cookie token, so a database leak can't be replayed as a cookie.
 function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("base64url");
 }
 
-/** Cookies are Secure on https, so they still work on http://localhost and a phone on the same Wi-Fi. */
+// Cookies are Secure only on https, so they still work on http://localhost and a phone on the same Wi-Fi.
 function isHttps(request: Request): boolean {
   const forwarded = request.headers.get("x-forwarded-proto");
   if (forwarded) return forwarded.split(",")[0].trim() === "https";
@@ -69,7 +64,7 @@ export async function readSession(): Promise<{ user: SessionUser | null }> {
   return { user: found?.user ?? null };
 }
 
-/** Pushes the expiry out again for an active user. Route handlers only (pages can't set cookies). */
+/** Renews the session once less than half of it is left. Route handlers only (pages can't set cookies). */
 export async function extendSession(request: Request): Promise<void> {
   const found = await findSession();
   if (!found || found.expires.getTime() - Date.now() > (SESSION_DAYS / 2) * DAY_MS) return;

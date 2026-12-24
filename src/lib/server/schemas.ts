@@ -7,7 +7,7 @@ const dateKey = z.string().refine(isDateKey, "Expected YYYY-MM-DD");
 const instant = z.iso.datetime({ offset: true });
 const title = z.string().trim().min(1).max(300);
 
-export const stepSchema = z.strictObject({
+const stepSchema = z.strictObject({
   id,
   title: z.string().trim().min(1).max(200),
   done: z.boolean(),

@@ -5,6 +5,7 @@ import { useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } fr
 import { PlayIcon } from "@/components/icons";
 import { Checkbox } from "@/components/tasks/checkbox";
 import { EASE_OUT } from "@/lib/motion";
+import { isPlainClick } from "@/lib/navigation";
 import { durationOf, type DayPlan, type PlanItem } from "@/lib/plan";
 import { NOW_AT } from "@/lib/timeline-scroll";
 import type { Task } from "@/lib/tasks";
@@ -12,6 +13,7 @@ import { dateKey, formatDuration, formatShortDay, formatTime } from "@/lib/time"
 import styles from "./timeline.module.css";
 
 const PX_PER_MIN = 1.1;
+// Keep CARD_H, LINE_X, and CARD_LEFT in step with timeline.module.css and .revealHead in landing.module.css.
 const CARD_H = 64;
 const GAP = 8;
 const LINE_X = 76;
@@ -29,7 +31,7 @@ type CardLayout = {
   kind: CardKind;
   /** Where the task sits on the line. */
   nodeY: number;
-  /** Top of the card; cards are pushed down so they never overlap. */
+  /** Top of the card. */
   cardY: number;
   start?: number;
   end?: number;
@@ -125,7 +127,6 @@ function curve(fromX: number, fromY: number, toX: number, toY: number): string {
   return `M${fromX} ${fromY} C${fromX + 14} ${fromY}, ${toX - 14} ${toY}, ${toX} ${toY}`;
 }
 
-/** A strand that peels off the line and bends toward its card. */
 function branch(fromY: number, toY: number): string {
   const endX = CARD_LEFT - 12;
   // Level with the card: split off a little earlier so it still reads as a branch.
@@ -166,7 +167,7 @@ export type TimelineProps = {
   intro?: boolean;
   /** Changes when the last task of the day is done; sends a light down the line. */
   celebrateAt?: number;
-  /** Scroll so "now" sits in the top third. */
+  /** Scroll so "now" sits a little above the middle of the screen. */
   scrollToNow?: boolean;
   /** Sample timelines on the landing page are pictures, not controls. */
   interactive?: boolean;
@@ -223,7 +224,7 @@ export function Timeline({
   const cards = [...l.earlier, ...l.items, ...l.overflow];
 
   function open(event: MouseEvent<HTMLAnchorElement>, id: string) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     onOpen?.(id);
   }
@@ -242,8 +243,7 @@ export function Timeline({
           <line key={h.t} className={styles.tick} x1={LINE_X - 10} x2={LINE_X - 5} y1={h.y} y2={h.y} />
         ))}
 
-        {/* The lived part of the day glows; the rest waits. The group fades in so
-            each layer keeps its own faint opacity from the stylesheet. */}
+        {/* Fade the group, not the paths, so each layer keeps its opacity from the stylesheet. */}
         <m.g initial={intro ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.15 }}>
           <path className={styles.halo} d={`M${LINE_X} ${l.lineTop} V${pastEnd}`} />
           <path className={styles.glow} d={`M${LINE_X} ${l.lineTop} V${pastEnd}`} />
@@ -275,7 +275,6 @@ export function Timeline({
           ) : null,
         )}
 
-        {/* Connectors and branches from the line to each card. */}
         {l.earlier.map((c) => (
           <path key={`br-${c.key}`} className={styles.branch} d={branch(l.lineTop, c.cardY + CARD_H / 2)} />
         ))}
@@ -293,7 +292,6 @@ export function Timeline({
           <path key={`cn-${c.key}`} className={styles.connector} d={`M${LINE_X + 7} ${c.nodeY} H${CARD_LEFT - 2}`} />
         ))}
 
-        {/* Nodes */}
         {l.items.map((c, i) => {
           const pop = intro ? { scale: 0 } : false;
           const popIn = { duration: 0.25, ease: EASE_OUT, delay: intro ? Math.min(0.5, 0.2 + i * 0.03) : 0 };

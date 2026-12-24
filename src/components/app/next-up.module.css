@@ -1,11 +1,9 @@
-/* The top of Today: one big card for what's next, or for the end of the day. */
 .bento {
   display: grid;
   gap: 12px;
   padding: 14px var(--gutter) 4px;
 }
 
-/* Next up: an ink card with big flat circles, the picture, and the countdown. */
 .hero {
   position: relative;
   isolation: isolate;
@@ -255,7 +253,6 @@
   transform: scale(0.88);
 }
 
-/* Today as a strip: past in signal, a dot per task, a pulsing "now". */
 .strip {
   flex: 1 1 auto;
   min-width: 0;
@@ -364,7 +361,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The end of the day, or a day without a plan: a bright card with the mascot. */
 .rest {
   position: relative;
   display: grid;
@@ -442,7 +438,6 @@
   place-items: center;
 }
 
-/* Bits of confetti drifting in the all-done card. */
 .confetti {
   position: absolute;
   inset: 0;
@@ -466,15 +461,50 @@
   background: var(--c-lilac);
 }
 
-.confetti span:nth-child(1) { top: 14%; left: 56%; }
-.confetti span:nth-child(2) { top: 22%; left: 88%; }
-.confetti span:nth-child(3) { top: 70%; left: 62%; }
-.confetti span:nth-child(4) { top: 84%; left: 90%; }
-.confetti span:nth-child(5) { top: 10%; left: 72%; }
-.confetti span:nth-child(6) { top: 56%; left: 94%; }
-.confetti span:nth-child(7) { top: 88%; left: 48%; }
-.confetti span:nth-child(8) { top: 40%; left: 52%; }
-.confetti span:nth-child(9) { top: 6%; left: 40%; }
+.confetti span:nth-child(1) {
+  top: 14%;
+  left: 56%;
+}
+
+.confetti span:nth-child(2) {
+  top: 22%;
+  left: 88%;
+}
+
+.confetti span:nth-child(3) {
+  top: 70%;
+  left: 62%;
+}
+
+.confetti span:nth-child(4) {
+  top: 84%;
+  left: 90%;
+}
+
+.confetti span:nth-child(5) {
+  top: 10%;
+  left: 72%;
+}
+
+.confetti span:nth-child(6) {
+  top: 56%;
+  left: 94%;
+}
+
+.confetti span:nth-child(7) {
+  top: 88%;
+  left: 48%;
+}
+
+.confetti span:nth-child(8) {
+  top: 40%;
+  left: 52%;
+}
+
+.confetti span:nth-child(9) {
+  top: 6%;
+  left: 40%;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .confetti span {

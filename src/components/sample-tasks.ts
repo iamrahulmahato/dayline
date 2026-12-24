@@ -4,7 +4,6 @@ import type { Task } from "@/lib/tasks";
 export const SAMPLE_NOW = Date.UTC(2026, 11, 12, 10, 30);
 export const SAMPLE_ZONE = "Europe/London";
 
-/** A task with sample data, for pages that show what the app looks like. */
 export function sampleTask(id: number, fields: Partial<Task>): Task {
   return {
     id: `00000000-0000-4000-8000-${String(id).padStart(12, "0")}`,

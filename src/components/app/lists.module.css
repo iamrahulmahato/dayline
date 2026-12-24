@@ -14,7 +14,6 @@
   letter-spacing: -0.035em;
 }
 
-/* How many tasks a section holds, as a small pill. */
 .sectionCount {
   padding: 0 9px;
   border-radius: var(--radius-pill);
@@ -35,7 +34,6 @@
   line-height: 18px;
 }
 
-/* Empty lists: a bright card with a little scene. */
 .empty {
   position: relative;
   margin: 16px var(--gutter) 8px;

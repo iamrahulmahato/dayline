@@ -30,7 +30,6 @@ export type WeekDay = {
   isToday: boolean;
 };
 
-/** The last seven days ending today, with tasks done and minutes focused. */
 export function lastSevenDays(tasks: Task[], stats: Stats, now: number, timeZone: string): WeekDay[] {
   const today = dateKey(now, timeZone);
   const counts = new Map<DateKey, number>();

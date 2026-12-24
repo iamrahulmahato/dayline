@@ -2,11 +2,6 @@ import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { ensureUser, findTask, openQuickAdd, resetTasks, SAMPLE_DAY, signIn } from "./helpers";
 
-/**
- * Captures every screen at each project's viewport in light and dark mode,
- * for review against the design rules. Output: screenshots/<project>/.
- */
-
 const LOGIN = "screens";
 const SCHEMES = ["light", "dark"] as const;
 
@@ -34,7 +29,6 @@ for (const scheme of SCHEMES) {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await shot(page, project, `today-${scheme}`);
 
-    // The Top 3 tickets and the rows under them.
     await page.getByRole("heading", { name: "Top 3" }).evaluate((el) => el.scrollIntoView({ block: "start" }));
     await page.waitForTimeout(600);
     await shot(page, project, `today-top-${scheme}`);

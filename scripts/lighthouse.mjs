@@ -1,7 +1,5 @@
-// Lighthouse in mobile mode (simulated mid-range phone on slow 4G) against a
-// running build: `npm run build && npm start`, then `npm run lighthouse`.
-// Signs in a test account through the app's own API, so /today and
-// /timeline are measured with real data. Needs no database keys.
+// Lighthouse in mobile mode against a running build (`npm run build && npm start` first).
+// It signs in a test account through the app's API, so /today and /timeline have real data.
 import { randomUUID } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import * as chromeLauncher from "chrome-launcher";
@@ -10,13 +8,12 @@ import lighthouse from "lighthouse";
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const ACCOUNT = { id: "lighthouse", password: "lighthouse-test-1" };
 
-async function call(path, method, body, cookie) {
-  const res = await fetch(`${BASE}${path}`, {
+function call(path, method, body, cookie) {
+  return fetch(`${BASE}${path}`, {
     method,
     headers: { "Content-Type": "application/json", Origin: BASE, ...(cookie ? { Cookie: cookie } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  return res;
 }
 
 async function sessionCookie() {
@@ -62,14 +59,10 @@ const pages = [
   { name: "timeline", url: `${BASE}/timeline`, headers: { Cookie: cookie } },
 ];
 
-// A fresh `next start` loads each route's server code on its first request.
-// Request every page once first, so the report measures the page, not that.
+// A fresh `next start` loads each route's server code on its first request, so warm every page up first.
 for (const page of pages) await (await fetch(page.url, { headers: page.headers })).text();
 
-// Single runs are noisy: when the streamed list lands just after the first
-// paint, React holds its reveal for 300 ms, and Lighthouse's simulation then
-// counts all the JavaScript before it. Run each page several times and report
-// the median run, as Lighthouse's own docs advise.
+// Single runs are noisy, so each page runs several times and the median run is reported.
 const RUNS = Math.max(1, Number(process.env.LH_RUNS ?? 3));
 
 mkdirSync("lighthouse", { recursive: true });

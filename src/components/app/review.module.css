@@ -3,7 +3,6 @@
   color: var(--ink-2);
 }
 
-/* The evening scene at the top of the check-in. Decorative. */
 .scene {
   position: relative;
   height: 128px;
@@ -84,7 +83,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* Checkbox and title on the first line, the three choices under the title. */
 .item {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
@@ -165,14 +163,12 @@
   margin-top: 8px;
 }
 
-/* Banners on Today: loud only when something needs a decision. */
 .banners {
   display: grid;
   gap: 8px;
   padding: 16px var(--gutter) 0;
 }
 
-/* A bright card: picture on a white plate, the sentence, then an ink pill button under it. */
 .banner {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);

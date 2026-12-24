@@ -4,10 +4,7 @@ import { useLayoutEffect, useState } from "react";
 import { Sparks } from "@/components/sparks";
 import { useApp } from "./store";
 
-/**
- * When the last task of the day is done, a burst of light leaves the head of
- * the progress line. Plays once per finish.
- */
+/** When the day's last task is done, sparks burst from the head of the progress line, once per finish. */
 export function Celebration() {
   const celebrateAt = useApp((s) => s.celebrateAt);
   const [seen, setSeen] = useState(celebrateAt);
@@ -18,7 +15,6 @@ export function Celebration() {
     if (celebrateAt > 0) setPending(celebrateAt);
   }
 
-  // Find where the progress head is on screen, then play.
   useLayoutEffect(() => {
     if (!pending) return;
     const orb = document.querySelector("[data-progress-orb]");

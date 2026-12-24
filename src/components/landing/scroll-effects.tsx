@@ -5,11 +5,7 @@ import { useRef, type ReactNode } from "react";
 import { Art, type ArtKind } from "@/components/art";
 import styles from "./landing.module.css";
 
-/**
- * The timeline appears as you scroll to it: a light runs down the line and
- * uncovers the day behind it. Scrolling back up covers it again. With Reduce
- * Motion on, the timeline is simply there.
- */
+/** A light runs down the timeline as you scroll to it and uncovers the day behind it. */
 export function TimelineReveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -36,28 +32,20 @@ export function TimelineReveal({ children }: { children: ReactNode }) {
 
 type Move = { keyframes: Record<string, number[]>; origin: string; duration: number };
 
-// Each picture does its own small thing once, when it scrolls fully into
-// view, and ends where it started, so it reads fine without JavaScript too.
+// Every move ends where it started, so the picture looks right without JavaScript too.
 const HOP: Move = { keyframes: { y: [0, -12, 0, -5, 0], scaleY: [1, 1.06, 0.92, 1.02, 1] }, origin: "50% 100%", duration: 0.8 };
 const MOVES: Partial<Record<ArtKind, Move>> = {
-  task: HOP,
   call: { keyframes: { rotate: [0, -12, 10, -8, 5, 0] }, origin: "50% 60%", duration: 0.8 },
   clock: { keyframes: { rotate: [0, 14, -12, 8, -4, 0], y: [0, -4, 0, -2, 0, 0] }, origin: "50% 30%", duration: 0.9 },
-  target: { keyframes: { scale: [1, 1.16, 0.94, 1.05, 1] }, origin: "50% 50%", duration: 0.8 },
-  moon: { keyframes: { rotate: [0, -28, 8, 0] }, origin: "50% 50%", duration: 0.9 },
-  flame: { keyframes: { scaleY: [1, 1.22, 0.9, 1.1, 1], scaleX: [1, 0.92, 1.04, 0.97, 1] }, origin: "50% 90%", duration: 0.9 },
   mail: { keyframes: { x: [0, 16, -16, 0], y: [0, -12, 12, 0], opacity: [1, 0, 0, 1] }, origin: "50% 50%", duration: 0.8 },
-  trophy: { keyframes: { rotate: [0, -8, 8, -4, 0], y: [0, -10, 0, -4, 0] }, origin: "50% 100%", duration: 0.9 },
-  home: HOP,
 };
 
-/** One of Dayline's pictures, with its own one-time move as it scrolls into view. */
-export function FeatureArt({ kind, size = 64, className }: { kind: ArtKind; size?: number; className?: string }) {
+/** A picture that plays its move once, when it scrolls into view. */
+export function FeatureArt({ kind, size }: { kind: ArtKind; size: number }) {
   const reduce = useReducedMotion();
   const move = MOVES[kind] ?? HOP;
   return (
     <m.span
-      className={className}
       aria-hidden="true"
       style={{ display: "block", transformOrigin: move.origin }}
       whileInView={reduce ? undefined : move.keyframes}

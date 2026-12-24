@@ -1,5 +1,3 @@
-/* Task rows as soft cards: a picture tile, the title and its meta, and a round check on the right. */
-
 .list {
   position: relative;
   display: grid;
@@ -44,7 +42,6 @@
   filter: saturate(0.35);
 }
 
-/* Pressed: the card sinks a little. */
 .row:has(.body:active) {
   transform: scale(0.985);
 }
@@ -150,7 +147,6 @@
   box-shadow: inset 0 0 0 2px var(--ink-2);
 }
 
-/* Checkbox: a 28px circle in a 44px target. */
 .check {
   position: relative;
   flex: none;
@@ -206,7 +202,6 @@
   box-shadow: inset 0 0 0 3px var(--ink);
 }
 
-/* Swipe actions revealed behind the card. */
 .swipe {
   position: relative;
   overflow: hidden;
@@ -241,19 +236,4 @@
 .swipeContent {
   position: relative;
   border-radius: 24px;
-}
-
-/* A row lifts with a soft shadow while dragged. */
-.lift {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  background: var(--surface);
-  box-shadow: var(--shadow-lift);
-  pointer-events: none;
-}
-
-.lifted .row,
-.lifted .swipeContent {
-  background: transparent;
 }

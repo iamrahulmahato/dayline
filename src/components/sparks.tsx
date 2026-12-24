@@ -4,14 +4,9 @@ import { m, useReducedMotion } from "motion/react";
 import { EASE_OUT } from "@/lib/motion";
 import styles from "./sparks.module.css";
 
-// The card colors, so a burst looks like the rest of the app.
 const COLORS = ["var(--signal)", "var(--c-lilac)", "var(--c-yellow)", "var(--c-mint)", "var(--c-sky)", "var(--c-pink)"];
 
-/**
- * A small burst of confetti from the centre of the parent: dots and little
- * squares in the card colors that fly out, spin, and fade. Give it a new key
- * to play it again. Nothing plays with Reduce Motion on.
- */
+/** Confetti that bursts from the center of its positioned parent. Give it a new key to play it again. */
 export function Sparks({
   count = 8,
   distance = 22,

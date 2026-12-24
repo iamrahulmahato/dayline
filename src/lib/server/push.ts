@@ -18,7 +18,7 @@ export type PushPayload = {
 
 export type PushResult = { sent: number; removed: number; failed: number };
 
-/** Saves a browser's push subscription. An endpoint belongs to one browser, so it moves to whoever signed in last. */
+/** An endpoint belongs to one browser, so it moves to whoever signed in there last. */
 export async function saveSubscription(userId: string, endpoint: string, p256dh: string, auth: string) {
   const c = await collections();
   await c.push.updateOne(

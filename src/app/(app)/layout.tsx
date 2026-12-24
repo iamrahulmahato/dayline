@@ -7,10 +7,7 @@ import { loadUserData } from "@/lib/server/data";
 import { telegram, vapid } from "@/lib/server/env";
 import { readSession } from "@/lib/server/session";
 
-/**
- * The app shell. The header, tabs, and add bar prerender as a static
- * shell; the user's list streams in behind the Suspense boundary.
- */
+/** The skeleton prerenders as a static shell. AppShell streams in once the session and data are loaded. */
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <Suspense fallback={<AppSkeleton />}>

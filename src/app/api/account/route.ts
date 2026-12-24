@@ -2,7 +2,6 @@ import { fail, json, requireUser } from "@/lib/server/http";
 import { endSession } from "@/lib/server/session";
 import { deleteAccount } from "@/lib/server/users";
 
-/** Deletes the account. Tasks, settings, and subscriptions go with it. */
 export async function DELETE(request: Request) {
   const auth = await requireUser(request);
   if (!auth.ok) return auth.response;

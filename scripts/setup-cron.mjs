@@ -1,8 +1,5 @@
-// Prints what to paste into cron-job.org, the free service that calls the
-// reminder endpoint every minute once the app is online (SETUP.md, step 4).
-// On this computer the app calls it by itself (LOCAL_CRON=1), so this isn't needed.
-//
-//   node scripts/setup-cron.mjs        uses .env.deploy
+// Prints the settings for cron-job.org, which calls the reminder job every minute online.
+// Vercel's free plan can't run crons that often. Locally, LOCAL_CRON=1 runs the job instead.
 import { readEnvFile } from "./lib/env-file.mjs";
 
 const file = process.argv[2] ?? ".env.deploy";

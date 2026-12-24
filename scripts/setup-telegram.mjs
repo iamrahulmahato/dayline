@@ -1,7 +1,4 @@
-// Points the Telegram bot at the deployed app and sets its commands and
-// descriptions. Run after the app is deployed with TELEGRAM_BOT_TOKEN set.
-//
-//   node scripts/setup-telegram.mjs   uses .env.deploy
+// Points the Telegram bot at the deployed app and sets its commands and descriptions.
 import { readEnvFile } from "./lib/env-file.mjs";
 
 const file = process.argv[2] ?? ".env.deploy";

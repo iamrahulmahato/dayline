@@ -8,12 +8,9 @@ import { SPRING } from "@/lib/motion";
 import styles from "./rows.module.css";
 
 /** Distance at which a swipe commits. Past it the row resists like a rubber band. */
-export const SWIPE_THRESHOLD = 88;
+const SWIPE_THRESHOLD = 88;
 
-/**
- * Swipe right to complete, left to snooze. Gestures are a shortcut only:
- * the checkbox and the task sheet do the same things.
- */
+/** Swipe right to complete, left to snooze. Only a shortcut: the checkbox and task sheet do the same. */
 export function SwipeRow({
   children,
   onSwipeRight,

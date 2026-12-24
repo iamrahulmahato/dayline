@@ -35,7 +35,7 @@ function row(page: Page, title: string): Locator {
 async function swipe(page: Page, target: Locator, dx: number) {
   // Motion loads its drag code after first paint.
   await page.waitForLoadState("networkidle");
-  // Clear of the floating menu at the bottom, as a thumb would be.
+  // The floating menu covers the bottom of the screen, so swipe the row in the middle.
   await target.evaluate((el) => el.scrollIntoView({ block: "center" }));
   const box = await target.boundingBox();
   if (!box) throw new Error("row not visible");
@@ -62,7 +62,7 @@ test.beforeEach(async ({ page }) => {
   await signIn(page, LOGIN);
 });
 
-test("quick add puts the task on Today at once and saves it", async ({ page }) => {
+test("quick add saves a task for today", async ({ page }) => {
   const input = await openQuickAdd(page);
   await expect(page.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
   await input.fill("Buy oat milk");
@@ -86,7 +86,7 @@ test("adding for tomorrow offers a way to see it", async ({ page }) => {
   await expect(row(page, "Post the parcel")).toBeVisible();
 });
 
-test("completing checks the row, moves it to Done, and can be undone", async ({ page }) => {
+test("completing a task can be undone", async ({ page }) => {
   await expect(page.getByText("0 of 2 done")).toBeVisible();
   await row(page, "Water the plants").getByRole("checkbox").click();
   await expect(row(page, "Water the plants").getByRole("checkbox")).toHaveAttribute("aria-checked", "true");
@@ -99,7 +99,7 @@ test("completing checks the row, moves it to Done, and can be undone", async ({ 
   await expect.poll(async () => (await dbTask("Water the plants"))?.status).toBe("open");
 });
 
-test("swipe right completes, swipe left offers snooze times", async ({ page }) => {
+test("swipes complete and snooze", async ({ page }) => {
   await swipe(page, row(page, "Water the plants"), 150);
   await expect(row(page, "Water the plants")).toHaveCount(0, { timeout: 3000 });
   await expect.poll(async () => (await dbTask("Water the plants"))?.status).toBe("done");
@@ -116,7 +116,7 @@ test("swipe right completes, swipe left offers snooze times", async ({ page }) =
   expect(Date.parse(snoozed!.due_at!)).toBeGreaterThan(Date.now());
 });
 
-test("a failed save puts the row back and offers Retry", async ({ page }) => {
+test("a failed save rolls back and offers Retry", async ({ page }) => {
   await page.route("**/api/tasks/*", (route) =>
     route.request().method() === "PATCH" ? route.fulfill({ status: 500, body: "{}" }) : route.continue(),
   );
@@ -131,7 +131,7 @@ test("a failed save puts the row back and offers Retry", async ({ page }) => {
   await expect.poll(async () => (await dbTask("Water the plants"))?.status).toBe("done");
 });
 
-test("a task opens as a sheet with its own URL, and edits save", async ({ page }) => {
+test("a task opens as a sheet and saves edits", async ({ page }) => {
   await row(page, "Water the plants").getByRole("link").click();
   const sheet = page.getByRole("dialog");
   await expect(sheet).toBeVisible();
@@ -182,7 +182,7 @@ test("Top 3 reorders with a long press and drag", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   const first = row(page, "First thing");
   const third = row(page, "Third thing");
-  // The tiles push the list down; bring all three rows above the floating menu.
+  // Scroll the first ticket to the top so all three sit above the floating menu.
   await first.evaluate((el) => el.scrollIntoView({ block: "start" }));
   const from = (await first.boundingBox())!;
   const to = (await third.boundingBox())!;
@@ -198,7 +198,7 @@ test("Top 3 reorders with a long press and drag", async ({ page }) => {
   await expect.poll(() => topTitles(userId)).toBe("Second thing, Third thing, First thing");
 });
 
-test("the reminder cron claims due reminders, repeats them, and needs its secret", async ({ request }) => {
+test("sends and repeats due reminders", async ({ request }) => {
   await updateUser(userId, { nag_minutes: 15 });
   await resetTasks(userId, [{ title: "Due right now", dayOffset: 0, at: [23, 59] }]);
   const task = await dbTask("Due right now");
@@ -234,7 +234,7 @@ test("the reminder cron claims due reminders, repeats them, and needs its secret
   await updateUser(userId, { nag_minutes: 15 });
 });
 
-test("creating an account and signing in with an ID and password", async ({ browser }) => {
+test("signs up and signs in", async ({ browser }) => {
   const context = await browser.newContext();
   const page = await context.newPage();
   const loginId = `e2e-${Date.now()}`;
@@ -257,14 +257,13 @@ test("creating an account and signing in with an ID and password", async ({ brow
     await page.waitForURL("**/today");
     await expect(page.getByRole("main").getByText("Nothing planned for today.")).toBeVisible();
 
-    // The same ID can't be taken twice.
+    // The same ID can't be taken twice, even in capitals.
     const taken = await page.request.post("/api/auth/signup", {
       data: { id: loginId.toUpperCase(), password },
       headers: { Origin: new URL(page.url()).origin },
     });
     expect(taken.status()).toBe(409);
 
-    // Sign out, then back in with the ID and password.
     await page.getByRole("link", { name: /^Settings/ }).click();
     await page.getByRole("dialog", { name: "Settings" }).getByRole("button", { name: "Sign out" }).click();
     await page.waitForURL("**/login");

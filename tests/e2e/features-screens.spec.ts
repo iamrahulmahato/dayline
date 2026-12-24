@@ -2,8 +2,6 @@ import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { clearFocus, ensureUser, findTask, openQuickAdd, resetTasks, settled, signIn, updateUser } from "./helpers";
 
-/** Screenshots of the timeline, focus, check-in, stats, and plain-words quick add. */
-
 const LOGIN = "features";
 
 /** A day built around "now": done, overdue, timed, and tasks waiting for a slot. */

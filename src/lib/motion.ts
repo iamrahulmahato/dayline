@@ -1,8 +1,7 @@
-/** Motion timings from the design rules. Nothing in the app runs longer than 400ms. */
-
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 export const EASE_IN = [0.55, 0, 1, 0.45] as const;
 
+/** In seconds, for everyday feedback. Longer display animations set their own. */
 export const DURATION = {
   press: 0.12,
   small: 0.2,

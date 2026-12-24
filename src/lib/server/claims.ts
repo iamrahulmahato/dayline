@@ -3,13 +3,11 @@ import { dateKey, isValidTimeZone, zonedParts } from "@/lib/time";
 import { collections, type Collections } from "./mongo";
 import type { ClaimedReminder, ClaimedReview } from "./reminders";
 
-/** At most this many repeats after the first reminder. */
-export const MAX_REPEATS = 3;
+const MAX_REPEATS = 3;
 
 /**
- * Claims due reminders so each goes out once, even when two reminder runs
- * overlap: a task is claimed only if its reminder time is still the one this
- * run read. Claiming also books the next repeat when the user has repeats on.
+ * Claims due reminders with a compare-and-set on remind_at, so overlapping runs
+ * send each one once. The same update books the next repeat when repeats are on.
  */
 export async function claimDueReminders(limit = 100, now = new Date(), c?: Collections): Promise<ClaimedReminder[]> {
   const col = c ?? (await collections());

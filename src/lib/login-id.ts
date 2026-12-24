@@ -1,10 +1,5 @@
-/**
- * Sign-in IDs and passwords. Shared by the sign-in form and the server, so
- * both give the same reasons.
- */
-
 export const LOGIN_ID_MAX = 30;
-export const PASSWORD_MIN = 8;
+const PASSWORD_MIN = 8;
 export const PASSWORD_MAX = 128;
 
 const LOGIN_ID = /^[a-z0-9][a-z0-9._-]{2,29}$/;

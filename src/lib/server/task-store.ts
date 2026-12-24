@@ -6,7 +6,7 @@ import { addDays, dateKey, snoozeOneHour, zonedParts, zonedTimeToUtc } from "@/l
 import { collections, duplicateKey, type Collections, type TaskDoc } from "./mongo";
 import { applyTaskRules } from "./task-rules";
 
-/** Tasks in MongoDB. Every function takes the owner's id and only touches that user's tasks. */
+// Every function takes the owner's id and only touches that user's tasks.
 
 export class TopTakenError extends Error {
   constructor() {
@@ -69,7 +69,7 @@ async function userZone(c: Collections, userId: string): Promise<string> {
   return user?.timezone ?? "UTC";
 }
 
-/** Adds a task. A retried add with the same id returns the task saved the first time. */
+/** A retried add with the same id returns the task saved the first time. */
 export async function insertTask(userId: string, input: NewTask, now = new Date()): Promise<{ task: Task; created: boolean }> {
   const c = await collections();
   const state = applyTaskRules(
@@ -112,10 +112,7 @@ export async function insertTask(userId: string, input: NewTask, now = new Date(
   }
 }
 
-/**
- * Changes a task and keeps its status, Top 3 place, and reminder consistent.
- * Returns null when the task isn't the user's (or isn't open, with onlyOpen).
- */
+/** Changes a task through applyTaskRules(). Null when it isn't the user's (or isn't open, with onlyOpen). */
 export async function patchTask(
   userId: string,
   id: string,
@@ -218,8 +215,6 @@ export async function rearmReminders(userId: string, lead: number, now = new Dat
   );
 }
 
-// For notification buttons and the Telegram bot ------------------------------
-
 type Changed = { id: string; title: string };
 
 export async function completeForUser(userId: string, taskId: string): Promise<Changed | null> {
@@ -227,7 +222,7 @@ export async function completeForUser(userId: string, taskId: string): Promise<C
   return doc ? { id: doc._id, title: doc.title } : null;
 }
 
-/** Moves a task one hour ahead and reminds again then. */
+/** Moves a task to an hour from now and reminds again then. */
 export async function snoozeHourForUser(
   userId: string,
   taskId: string,
@@ -282,7 +277,7 @@ export async function createFromText(
   }
 }
 
-/** Deletes a task the bot just created, when its Undo button is tapped within an hour. */
+/** For the bot's Undo button: deletes the task only if it was created within the last hour. */
 export async function deleteRecentForUser(userId: string, taskId: string): Promise<Changed | null> {
   const c = await collections();
   const since = new Date(Date.now() - 60 * 60_000);

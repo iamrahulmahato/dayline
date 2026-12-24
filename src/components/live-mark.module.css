@@ -21,8 +21,8 @@
 }
 
 /*
- * Arms and legs. Each limb turns around its own joint, given in the
- * picture's own units (the tile is 512 wide), so they stay attached at any size.
+ * Each limb turns around its own joint, given in the picture's units (the tile
+ * is 512 wide), so the limbs stay attached at any size.
  */
 .limb {
   transform-box: view-box;
@@ -82,7 +82,6 @@
     animation: ground-step 0.28s ease-in-out infinite alternate;
   }
 
-  /* Waving hello with the right hand, swaying a little. */
   .wave .armR {
     animation: wave 0.42s ease-in-out infinite alternate;
   }
@@ -91,7 +90,6 @@
     animation: sway 2.4s ease-in-out infinite alternate;
   }
 
-  /* Jumping for joy: hops, arms pump, legs tuck, the shadow shrinks under it. */
   .cheer .body {
     animation: hop 0.52s cubic-bezier(0.33, 0, 0.4, 1) infinite alternate;
   }
@@ -116,7 +114,6 @@
     animation: ground-hop 0.52s cubic-bezier(0.33, 0, 0.4, 1) infinite alternate;
   }
 
-  /* Standing: a slow breath. */
   .stand .body {
     animation: breathe 3.2s ease-in-out infinite;
   }

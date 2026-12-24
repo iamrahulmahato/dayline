@@ -1,4 +1,4 @@
-/* Focus mode is always dark: a full-screen display moment. */
+/* Focus mode is always dark, so it sets the dark tokens here. */
 .focus {
   --paper: #0e0e0d;
   --surface: #161615;
@@ -10,7 +10,6 @@
   --line: #262624;
   --signal: #ff6a33;
   --signal-ink: #ff6a33;
-  --pressed: rgba(237, 236, 232, 0.06);
   --glow-halo: 0.16;
   --glow-mid: 0.42;
   --glow-spot: 0.34;
@@ -113,7 +112,6 @@
   }
 }
 
-/* The mascot walks along the bottom of the ring while you focus. */
 .walker {
   position: absolute;
   left: 50%;

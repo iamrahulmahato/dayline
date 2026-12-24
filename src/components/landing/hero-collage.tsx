@@ -9,10 +9,7 @@ import { Notification } from "./phone-demo";
 
 type From = { x: number; y: number; rotate: number };
 
-/**
- * One piece of the collage: it flies in from off to the side, lands at its
- * own angle, then bobs. While the page scrolls, it drifts at its own speed.
- */
+// One layer per transform, so they don't override each other: the scroll drift, the fly-in, and the CSS bob.
 function Piece({
   className,
   from,
@@ -93,16 +90,10 @@ function MiniFocus() {
   );
 }
 
-/**
- * The hero's picture: the mascot waving in the middle of the app's own
- * pieces, a reminder, a Top 3 ticket, this week, the focus timer, which
- * fly in, settle at an angle, and drift apart as the page scrolls.
- */
 export function HeroCollage() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion() ?? false;
-  // Everything sits where it was drawn until the hero starts to scroll away,
-  // then the pieces drift up at their own speeds.
+  // The pieces stay put until the hero starts to scroll away, then drift up at their own speeds.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end start"] });
   const slow = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const mid = useTransform(scrollYProgress, [0, 1], [0, -90]);

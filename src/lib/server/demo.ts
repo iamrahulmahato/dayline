@@ -8,11 +8,7 @@ import { collectionsOf, type TaskDoc } from "./mongo";
 import { hashPassword } from "./passwords";
 import { DEFAULT_SETTINGS } from "./users";
 
-/**
- * The test account (DEMO_ID and DEMO_PASSWORD). Created once, with a day of
- * sample tasks around the moment it's made, so the timeline has something
- * to show. If the account exists, nothing changes.
- */
+/** Creates the DEMO_ID test account with a day of sample tasks around now, unless it already exists. */
 export async function ensureDemoAccount(db: Db): Promise<void> {
   const demo = demoAccount();
   if (!demo) return;

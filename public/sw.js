@@ -1,5 +1,3 @@
-/* Dayline service worker: reminders, notification buttons, offline page. */
-
 const VERSION = "v1";
 const STATIC_CACHE = `st-static-${VERSION}`;
 const PAGES_CACHE = `st-pages-${VERSION}`;
@@ -33,7 +31,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Pages: always from the network, so lists are never stale. Offline page as a fallback.
+  // Pages always come from the network, so lists are never stale. The offline page is the fallback.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).catch(() => caches.match(OFFLINE_URL).then((r) => r || Response.error())),
@@ -41,8 +39,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Built assets have content hashes in their names, so a cached copy stays correct.
-  // In local development they don't, so skip the cache there.
+  // Built assets have content hashes in their names, so a cached copy stays correct. Icons stay
+  // cached until VERSION changes. In local development names aren't hashed, so skip the cache there.
   if (!LOCAL && (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/"))) {
     event.respondWith(
       caches.open(STATIC_CACHE).then((cache) =>

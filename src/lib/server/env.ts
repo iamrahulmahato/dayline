@@ -1,9 +1,6 @@
 import "server-only";
 
-/**
- * Server configuration. Values are read when used, not at import time, so
- * `next build` works before the keys exist.
- */
+// Values are read when used, not at import time, so `next build` works before the keys exist.
 
 function read(name: string): string | undefined {
   const value = process.env[name];
@@ -16,12 +13,10 @@ function required(name: string): string {
   return value;
 }
 
-/** The MongoDB connection string: Atlas online, or a local server. */
 export function mongoUri(): string {
   return required("MONGODB_URI");
 }
 
-/** The database inside the cluster. */
 export function mongoDbName(): string {
   return read("MONGODB_DB") ?? "super_todo";
 }
@@ -63,7 +58,7 @@ export function telegram(): TelegramConfig | null {
   return { token, webhookSecret };
 }
 
-/** A test account created on first start when both are set. */
+/** The test account to create on first start, when DEMO_ID and DEMO_PASSWORD are both set. */
 export function demoAccount(): { loginId: string; password: string; timeZone: string } | null {
   const loginId = read("DEMO_ID");
   const password = read("DEMO_PASSWORD");

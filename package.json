@@ -1,5 +1,5 @@
 {
-  "name": "super-todo",
+  "name": "dayline",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -36,6 +36,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/web-push": "^3.6.4",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "lighthouse": "^13.8.0",

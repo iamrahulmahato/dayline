@@ -107,7 +107,7 @@ export function TaskSheet({
   );
 }
 
-/** "today", "tomorrow", "yesterday", or "Monday 15 December". */
+// "today", "tomorrow", "yesterday", or "Monday 15 December", for use mid-sentence.
 function dayLabel(key: string, today: string): string {
   const heading = formatDayHeading(key, today);
   return heading === "Today" || heading === "Tomorrow" || heading === "Yesterday" ? heading.toLowerCase() : heading;
@@ -459,11 +459,8 @@ function StepRow({ step, onChange, onRemove }: { step: Step; onChange: (s: Step)
   );
 }
 
-/**
- * The phone's own calendar rings the alarm, so the reminder works even with
- * the internet off. The file works with Apple, Samsung, and Outlook
- * calendars; Google Calendar gets a link instead.
- */
+// The phone's own calendar rings the alarm, so the reminder works offline.
+// Apple, Samsung, and Outlook take the .ics file; Google Calendar gets a link.
 function AddToCalendar({ task }: { task: Task }) {
   const lead = useApp((s) => s.profile.remind_lead_minutes);
   const now = useApp((s) => s.now);

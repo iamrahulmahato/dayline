@@ -1,4 +1,4 @@
-/* The top of a tab. Fixed heights, so the loading skeleton matches box for box. */
+/* Fixed heights, so the loading skeleton matches box for box. */
 .header {
   max-width: var(--column);
   margin: 0 auto;
@@ -133,7 +133,6 @@
   white-space: nowrap;
 }
 
-/* Today's progress: a segment per task, or one bar for a long day, with a glowing head. */
 .track {
   position: relative;
   height: 8px;

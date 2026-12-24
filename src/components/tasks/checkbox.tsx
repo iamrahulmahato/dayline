@@ -6,10 +6,7 @@ import { Sparks } from "@/components/sparks";
 import { EASE_OUT } from "@/lib/motion";
 import styles from "./rows.module.css";
 
-/**
- * A 22px circle in a 44px target. Fills and draws its check mark when
- * checked, with a small burst of sparks.
- */
+/** A 28px circle in a 44px tap target. Checking it draws the mark with a small burst of sparks. */
 export function Checkbox({
   checked,
   onToggle,

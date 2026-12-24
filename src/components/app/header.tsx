@@ -5,9 +5,9 @@ import { useState, type MouseEvent, type ReactNode } from "react";
 import { BellIcon } from "@/components/icons";
 import { LiveMark, type Mood } from "@/components/live-mark";
 import { DURATION, EASE_OUT, SPRING } from "@/lib/motion";
+import { isPlainClick } from "@/lib/navigation";
 import styles from "./header.module.css";
 
-/** A count that rolls to its new value: up when it grows, down when it shrinks. */
 export function RollingNumber({ value }: { value: number }) {
   const [last, setLast] = useState({ value, direction: 1 });
   if (last.value !== value) setLast({ value, direction: value > last.value ? 1 : -1 });
@@ -35,14 +35,9 @@ export function RollingNumber({ value }: { value: number }) {
   );
 }
 
-/** Up to this many tasks, the day's progress is drawn as one segment per task. */
 const MAX_SEGMENTS = 12;
 
-/**
- * Today's progress: one segment per task (filled as each is done), or a
- * rounded bar for a long day, with a glowing head at the end of what's done.
- */
-export function ProgressLine({ value, label, segments = 0 }: { value: number; label: string; segments?: number }) {
+function ProgressLine({ value, label, segments = 0 }: { value: number; label: string; segments?: number }) {
   const ratio = Math.max(0, Math.min(1, value));
   const count = segments >= 2 && segments <= MAX_SEGMENTS ? segments : 0;
   const filled = Math.round(ratio * count);
@@ -96,14 +91,13 @@ export type HeaderViewProps = {
   eyebrow?: string;
   progress: number;
   progressLabel: string;
-  /** Today's task count: the progress bar draws one segment per task. */
+  /** Today's task count. With 2 to MAX_SEGMENTS tasks, the progress bar draws one segment per task. */
   segments?: number;
   initials: string;
   /** Overdue tasks, shown on the bell. Leave out to hide the bell. */
   alerts?: number;
   onOpenReview?: () => void;
   onOpenSettings?: () => void;
-  /** How the logo looks: it blinks when idle, and reacts to the day. */
   mood?: Mood;
   /** Change it to send rings around the logo once. */
   celebrate?: number;
@@ -113,17 +107,12 @@ export type HeaderViewProps = {
 
 function linkHandler(run?: () => void) {
   return (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!run || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    if (!run || !isPlainClick(event)) return;
     event.preventDefault();
     run();
   };
 }
 
-/**
- * The top of every tab: the living Dayline mark, the check-in bell, and
- * your initials; then a greeting, the screen's big title, a meta line,
- * and today's progress.
- */
 export function HeaderView({
   title,
   meta,

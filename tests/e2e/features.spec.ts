@@ -13,8 +13,6 @@ import {
   updateUser,
 } from "./helpers";
 
-/** Phase 3 flows: the plan, plain-words quick add, the check-in, Focus, and the day window. */
-
 const LOGIN = "plans";
 let userId = "";
 
@@ -51,7 +49,7 @@ test.beforeEach(async () => {
   await clearFocus(userId);
 });
 
-test("Use this plan gives each suggested task its time, Top 3 first", async ({ page }) => {
+test("Use this plan saves the suggested times", async ({ page }) => {
   await resetTasks(userId, [
     { title: "Water the plants", dayOffset: 0, estimate: 5 },
     { title: "Pay the electricity bill", dayOffset: 0, estimate: 5, top: 1 },
@@ -72,7 +70,7 @@ test("Use this plan gives each suggested task its time, Top 3 first", async ({ p
   expect(top?.remind_at).not.toBeNull();
 });
 
-test("quick add reads the day, time, length, and priority from the words", async ({ page }) => {
+test("quick add reads plain words", async ({ page }) => {
   await resetTasks(userId, []);
   await signIn(page, LOGIN);
   const input = await openQuickAdd(page);
@@ -86,7 +84,7 @@ test("quick add reads the day, time, length, and priority from the words", async
   expect(task?.priority).toBe("high");
 });
 
-test("the check-in moves what's left to tomorrow, and Undo puts it all back", async ({ page }) => {
+test("the check-in moves what's left to tomorrow", async ({ page }) => {
   await resetTasks(userId, [
     { title: "Book train tickets", dayOffset: -1 },
     { title: "Finish the report", dayOffset: 0, top: 1 },
@@ -115,7 +113,7 @@ test("the check-in moves what's left to tomorrow, and Undo puts it all back", as
   await expect.poll(async () => (await dbTask("Pick up the dry cleaning"))?.due_on).toBe(londonDay(0));
 });
 
-test("Focus counts down, and Done completes the task and saves the time", async ({ page }) => {
+test("Focus completes the task and saves the time", async ({ page }) => {
   await resetTasks(userId, [{ title: "Write the summary", dayOffset: 0, estimate: 25 }]);
   await signIn(page, LOGIN);
   await row(page, "Write the summary").getByRole("link").click();
@@ -137,7 +135,7 @@ test("Focus counts down, and Done completes the task and saves the time", async 
     .toEqual([{ task_id: task!.id, minutes: 1 }]);
 });
 
-test("Settings change the hours the timeline plans into", async ({ page }) => {
+test("Settings change the day window", async ({ page }) => {
   await resetTasks(userId, []);
   await signIn(page, LOGIN);
   await page.getByRole("link", { name: /^Settings/ }).click();

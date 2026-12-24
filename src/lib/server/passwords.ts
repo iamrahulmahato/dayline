@@ -1,13 +1,7 @@
 import "server-only";
 import { randomBytes, scrypt, timingSafeEqual, type ScryptOptions } from "node:crypto";
 
-/**
- * Password hashing with scrypt from Node's standard library. Stored as
- * "scrypt$N$r$p$salt$hash" (base64url), so the cost can rise later without
- * breaking existing passwords.
- */
-
-// N = 2^15, r = 8, p = 3: one of OWASP's scrypt settings, at 32 MB of memory.
+// One of OWASP's scrypt settings, at 32 MB of memory.
 const COST = { N: 2 ** 15, r: 8, p: 3 } as const;
 const KEY_LENGTH = 32;
 
@@ -19,6 +13,7 @@ function derive(password: string, salt: Buffer, options: ScryptOptions, length: 
   });
 }
 
+/** Returns "scrypt$N$r$p$salt$hash" (base64url), so the cost can rise later without breaking old hashes. */
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);
   const key = await derive(password, salt, COST, KEY_LENGTH);
@@ -37,10 +32,7 @@ export async function verifyPassword(password: string, stored: string): Promise<
 
 let dummy: Promise<string> | null = null;
 
-/**
- * Runs a hash for an ID that doesn't exist, so a wrong ID takes as long as a
- * wrong password and doesn't reveal which IDs are taken.
- */
+/** Call for an unknown ID: it takes as long as a real check, so timing doesn't reveal which IDs exist. */
 export async function burnPasswordCheck(password: string): Promise<void> {
   dummy ??= hashPassword("not-a-real-password");
   await verifyPassword(password, await dummy);

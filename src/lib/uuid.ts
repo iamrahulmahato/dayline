@@ -1,10 +1,4 @@
-/**
- * A random version 4 UUID.
- *
- * crypto.randomUUID only exists on https pages and localhost. A phone that
- * opens the app over plain http on the same Wi-Fi doesn't have it, so the
- * fallback builds one from getRandomValues, which works everywhere.
- */
+/** A v4 UUID. crypto.randomUUID is missing on plain http pages (a phone on the same Wi-Fi), hence the fallback. */
 export function uuid(): string {
   if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));

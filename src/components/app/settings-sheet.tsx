@@ -30,7 +30,6 @@ const REVIEWS = [
   { value: 1320, label: "22:00" },
 ];
 
-/** Start and end of the day the timeline plans into. */
 function DayWindow() {
   const actions = useActions();
   const start = useApp((s) => s.profile.day_start_minutes);

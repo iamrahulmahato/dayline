@@ -3,7 +3,6 @@ import { sendPushToUser } from "@/lib/server/push";
 import { sendTelegramMessage } from "@/lib/server/telegram";
 import { getUser } from "@/lib/server/users";
 
-/** Sends a sample reminder to every channel the user has turned on. */
 export async function POST(request: Request) {
   const auth = await requireUser(request);
   if (!auth.ok) return auth.response;

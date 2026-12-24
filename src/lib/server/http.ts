@@ -14,9 +14,8 @@ export function fail(status: number, message: string): NextResponse {
 }
 
 /**
- * Rejects cross-site requests. Browsers send Origin on every POST, PATCH,
- * and DELETE; requests without one come from non-browser clients, which
- * can't carry the user's cookies by accident.
+ * Browsers send Origin on every POST, PATCH, and DELETE. Requests without one
+ * come from non-browser clients, which can't carry the user's cookies by accident.
  */
 export function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
@@ -51,7 +50,7 @@ export async function readJson<T>(request: Request, schema: z.ZodType<T>): Promi
 
 type Authed = { ok: true; user: SessionUser } | { ok: false; response: NextResponse };
 
-/** Same-origin check plus a verified session. Use in every user route. */
+/** Same-origin check (except for GET) plus a verified session. Use in every user route. */
 export async function requireUser(request: Request): Promise<Authed> {
   if (request.method !== "GET" && !isSameOrigin(request)) {
     return { ok: false, response: fail(403, "Cross-site requests aren't allowed.") };

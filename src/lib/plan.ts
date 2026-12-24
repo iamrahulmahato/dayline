@@ -1,13 +1,7 @@
 import type { Task } from "./tasks";
 import { dateKey, zonedParts, zonedTimeToUtc, type DateKey } from "./time";
 
-/**
- * Lays today's tasks out on a timeline. Tasks with a time keep it; tasks
- * without one get suggested slots in the free time left today, Top 3 first.
- * Whatever doesn't fit before the day ends is listed as overflow.
- */
-
-export const DEFAULT_ESTIMATE = 30;
+const DEFAULT_ESTIMATE = 30;
 const MINUTE = 60_000;
 const STEP = 5 * MINUTE;
 const HOUR = 60 * MINUTE;
@@ -31,7 +25,7 @@ export type DayPlan = {
   /** Hour-aligned span to draw, covering the day, now, and every item. */
   rangeStart: number;
   rangeEnd: number;
-  /** Done, timed, suggested, and overdue-today items, by start time. */
+  /** Today's done, timed, planned, and overdue items, by start time. */
   items: PlanItem[];
   /** Timed tasks that were due before today. */
   earlier: Task[];
@@ -40,7 +34,7 @@ export type DayPlan = {
   freeMinutes: number;
   plannedMinutes: number;
   overMinutes: number;
-  /** Open tasks on today's plan, done ones excluded. */
+  /** Open tasks on today's plan, including earlier and overflow ones. */
   openCount: number;
 };
 
@@ -50,7 +44,6 @@ export function durationOf(task: Task): number {
   return task.estimate_minutes ?? DEFAULT_ESTIMATE;
 }
 
-/** The start of the hour this moment falls in, on the clock of `timeZone`. */
 function floorToLocalHour(ms: number, timeZone: string): number {
   const p = zonedParts(ms, timeZone);
   return Math.floor(ms / 1000) * 1000 - (p.minute * 60 + p.second) * 1000;
@@ -66,7 +59,7 @@ function overlap(a0: number, a1: number, b0: number, b1: number): number {
   return Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
 }
 
-/** Earliest start at or after `from` where `length` fits between busy blocks and before `limit`. */
+// busy must be sorted by start.
 function firstFit(busy: [number, number][], from: number, length: number, limit: number): number | null {
   let start = from;
   for (const [b0, b1] of busy) {
@@ -77,6 +70,10 @@ function firstFit(busy: [number, number][], from: number, length: number, limit:
   return start + length <= limit ? start : null;
 }
 
+/**
+ * Timed tasks keep their time. Untimed ones fill the free time left in the day
+ * window, Top 3 first, and what doesn't fit is overflow.
+ */
 export function planDay(tasks: Task[], now: number, timeZone: string, window: DayWindow): DayPlan {
   const today = dateKey(now, timeZone);
   const dayStart = atMinutes(today, window.startMinutes, timeZone);

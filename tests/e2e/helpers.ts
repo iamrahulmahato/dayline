@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { MongoClient, type Db } from "mongodb";
 import type { Page } from "@playwright/test";
 
-export const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
+const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
 const SESSION_COOKIE = "st_session";
 
 function env(): Record<string, string> {
@@ -16,11 +16,8 @@ function env(): Record<string, string> {
   return values;
 }
 
-/**
- * These tests create and wipe data, so they only run against MongoDB on this
- * computer, never an online cluster. The app under test must use the same
- * database (start it with the same MONGODB_URI).
- */
+// These tests create and wipe data, so they only run against MongoDB on this computer.
+// The app under test must use the same database (start it with the same MONGODB_URI).
 function target(): { uri: string; name: string } {
   const e = env();
   const local = (uri: string | undefined) => !!uri && /^mongodb:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/.test(uri);
@@ -31,7 +28,7 @@ function target(): { uri: string; name: string } {
 
 let connection: Promise<Db> | null = null;
 
-export function db(): Promise<Db> {
+function db(): Promise<Db> {
   if (!connection) {
     const { uri, name } = target();
     connection = new MongoClient(uri).connect().then((client) => client.db(name));
@@ -65,7 +62,7 @@ export type UserRow = {
   timezone: string;
 };
 
-/** A stored document with ISO strings for dates, like the API returns. */
+// Turns a stored document into the shape the API returns, with ISO strings for dates.
 function toRow<T>(doc: Record<string, unknown>): T {
   const row: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(doc)) row[key === "_id" ? "id" : key] = value instanceof Date ? value.toISOString() : value;
@@ -168,7 +165,7 @@ export async function updateTaskRow(id: string, fields: Record<string, unknown>)
   await (await db()).collection("tasks").updateOne({ _id: id } as never, { $set: fields });
 }
 
-/** Titles of the Top 3, in order. */
+/** The Top 3 titles in rank order, as one comma-separated string. */
 export async function topTitles(userId: string): Promise<string> {
   const docs = await (await db())
     .collection("tasks")
@@ -193,7 +190,6 @@ type Seed = {
   at?: [number, number] | null;
   /** Due this many minutes from now (negative for the past). Overrides dayOffset and at. */
   inMinutes?: number;
-  /** Done this many minutes ago. */
   doneMinutesAgo?: number;
   priority?: "high" | "medium" | "low";
   estimate?: number;
@@ -203,7 +199,7 @@ type Seed = {
   notes?: string;
 };
 
-/** Wall time in London as an instant, `days` from today. */
+// Wall time in London as an instant, `days` from today.
 function londonInstant(days: number, hour: number, minute: number): Date {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
   const [y, m, d] = today.split("-").map(Number);
@@ -278,7 +274,7 @@ export async function resetTasks(userId: string, seeds: Seed[] = []) {
   await tasks.insertMany(docs as never);
 }
 
-/** A realistic day: Top 3, a few loose tasks, two already done, some later. */
+/** A realistic day: Top 3, a few loose tasks, two done today and one yesterday, and some for later. */
 export const SAMPLE_DAY: Seed[] = [
   {
     title: "Finish the quarterly report draft",

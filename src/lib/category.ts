@@ -1,9 +1,3 @@
-/**
- * A task's category, read from its title, so each row gets a picture and a
- * tile color: "Call the dentist" is a call, "Pay rent" is money. Pure, so it
- * runs the same on the server, in the browser, and in tests.
- */
-
 export type Category =
   | "call"
   | "money"
@@ -20,7 +14,7 @@ export type Category =
 
 export type Tone = "peach" | "mint" | "sky" | "butter" | "lilac" | "rose";
 
-// First match wins, so the order matters: "Book train tickets" is travel, not reading.
+// First match wins, so the order matters: "Book train tickets" is travel, not study.
 const RULES: [Category, RegExp][] = [
   ["call", /\b(call|calls|phone|ring|dial|facetime|whatsapp|zoom)\b/],
   ["money", /\b(pay|paid|bill|bills|rent|invoice|bank|tax|taxes|money|salary|fee|fees|budget|loan|emi|transfer|insurance|refund)\b/],

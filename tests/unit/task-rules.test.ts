@@ -18,7 +18,7 @@ function open(fields: Partial<TaskState> = {}): TaskState {
 }
 
 describe("task rules", () => {
-  it("arms a reminder for a new task with a future time, minus the lead time", () => {
+  it("arms a reminder at the time minus the lead time", () => {
     const state = applyTaskRules(null, open({ due_at: at("2026-12-14T12:00:00Z") }), { now: NOW, leadMinutes: 10 });
     expect(state.remind_at?.toISOString()).toBe("2026-12-14T11:50:00.000Z");
     expect(state.nag_count).toBe(0);
@@ -29,7 +29,7 @@ describe("task rules", () => {
     expect(state.remind_at).toBeNull();
   });
 
-  it("finishing a task stamps it, frees its Top 3 place, and stops its reminder", () => {
+  it("completing a task frees its Top 3 place and reminder", () => {
     const before = open({ due_at: at("2026-12-14T12:00:00Z"), remind_at: at("2026-12-14T12:00:00Z"), top_rank: 1 });
     const state = applyTaskRules(before, { ...before, status: "done" }, { now: NOW, leadMinutes: 0 });
     expect(state.completed_at).toEqual(NOW);
@@ -43,7 +43,7 @@ describe("task rules", () => {
     expect(state.completed_at?.toISOString()).toBe("2026-12-14T08:00:00.000Z");
   });
 
-  it("reopening clears the completion, resets the repeat count, and re-arms", () => {
+  it("reopening a task re-arms its reminder", () => {
     const done = open({ status: "done", completed_at: at("2026-12-14T08:00:00Z"), due_at: at("2026-12-14T15:00:00Z"), nag_count: 2 });
     const state = applyTaskRules(done, { ...done, status: "open" }, { now: NOW, leadMinutes: 0 });
     expect(state.completed_at).toBeNull();
@@ -58,7 +58,7 @@ describe("task rules", () => {
     expect(state.remind_at?.toISOString()).toBe("2026-12-14T13:00:00.000Z");
   });
 
-  it("keeps a reminder time that was set on purpose (snooze)", () => {
+  it("keeps a snoozed reminder time", () => {
     const before = open({ due_at: at("2026-12-14T09:30:00Z"), nag_count: 1 });
     const until = at("2026-12-14T11:00:00Z");
     const state = applyTaskRules(

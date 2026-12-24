@@ -1,8 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
-/** Landing page screenshots, including the scroll effects mid-play. */
-
 async function scrollTo(page: Page, selector: string, offset = 0) {
   await page.locator(selector).first().evaluate((el, by) => {
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - by });
@@ -17,11 +15,11 @@ for (const scheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    // The hero picture draws its timeline, then checks a task off.
+    // Give the hero collage time to fly in.
     await page.waitForTimeout(3500);
     await shot("hero");
 
-    // On phones the picture sits below the buttons and plays when it scrolls in.
+    // On phones the collage sits below the buttons.
     await scrollTo(page, '[class*="heroVisual"]', 40);
     await page.waitForTimeout(3500);
     await shot("hero-visual");

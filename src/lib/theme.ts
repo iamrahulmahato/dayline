@@ -1,5 +1,3 @@
-/** Theme preference per device: follow the system, or force light or dark. */
-
 export type ThemePreference = "system" | "light" | "dark";
 
 const KEY = "st-theme";

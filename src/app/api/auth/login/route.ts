@@ -7,7 +7,6 @@ import { checkLogin } from "@/lib/server/users";
 
 const WINDOW = 15 * 60_000;
 
-/** Signs in with an ID and password. */
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return fail(403, "Cross-site requests aren't allowed.");
   const body = await readJson(request, credentialsSchema);

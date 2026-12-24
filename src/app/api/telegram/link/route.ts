@@ -22,7 +22,6 @@ export async function POST(request: Request) {
   }
 }
 
-/** Disconnects Telegram. */
 export async function DELETE(request: Request) {
   const auth = await requireUser(request);
   if (!auth.ok) return auth.response;

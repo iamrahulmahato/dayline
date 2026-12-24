@@ -8,7 +8,7 @@ import { useActions } from "./actions";
 import styles from "./sheets.module.css";
 import { useApp } from "./store";
 
-/** Recomputed at the moment of the tap, so "In 1 hour" means an hour from now. */
+// Recomputed at the tap, so "In 1 hour" counts from now, not from the last render.
 function freshChoice(id: string, timeZone: string) {
   return snoozeChoices(Date.now(), timeZone).find((c) => c.id === id);
 }

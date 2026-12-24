@@ -40,11 +40,7 @@ export function reminderBody(dueAt: string | null, timeZone: string, now: number
   return `Due ${formatTime(due, timeZone)}`;
 }
 
-/**
- * The first reminder goes to the phone. If it's ignored, the repeats go to
- * Telegram as well. Users without repeats, or without phone notifications,
- * get Telegram straight away.
- */
+/** Telegram gets every repeat, and the first reminder too when repeats are off or no push went out. */
 export function shouldUseTelegram(reminder: ClaimedReminder, pushSent: number): boolean {
   if (!reminder.telegram_chat_id) return false;
   return !reminder.repeats_on || reminder.repeat_number > 0 || pushSent === 0;
@@ -71,7 +67,7 @@ export async function sendReminder(reminder: ClaimedReminder, now = Date.now()) 
   return { push: push.sent, telegram };
 }
 
-export function reviewTitle(count: number): string {
+function reviewTitle(count: number): string {
   return `${count} ${count === 1 ? "task" : "tasks"} left today`;
 }
 

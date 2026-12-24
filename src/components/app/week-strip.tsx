@@ -28,12 +28,7 @@ export function useDayCounts() {
   return { open, done };
 }
 
-/**
- * This week as a row of circles. Today glows orange, days with tasks to do
- * are yellow, past days with something done are green with a check, and
- * empty past days are striped. Tap a past day to see what you did, a later
- * day to see what's coming.
- */
+/** This week, Monday first. Tapping a past day opens Done, a later day Upcoming, and today scrolls to the list. */
 export function WeekStrip({ onShowTab }: { onShowTab: (tab: Tab) => void }) {
   const view = useTodayView();
   const store = useStoreApi();

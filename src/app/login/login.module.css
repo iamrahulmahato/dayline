@@ -20,7 +20,6 @@
   text-decoration: none;
 }
 
-/* The mark on a peach tile, watching the form below. Decorative. */
 .stage {
   flex: 1 1 auto;
   display: flex;
@@ -45,7 +44,6 @@
     var(--signal);
 }
 
-/* Big flat circles behind the mascot. */
 .stageShape {
   position: absolute;
   z-index: -1;
@@ -75,7 +73,6 @@
   line-height: 0;
 }
 
-/* Two four-point glints that twinkle by the mark. */
 .glint {
   position: absolute;
   top: 22%;

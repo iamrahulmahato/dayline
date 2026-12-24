@@ -3,10 +3,7 @@ import { BottomNavView } from "./bottom-nav";
 import headerStyles from "./header.module.css";
 import styles from "./shell.module.css";
 
-/**
- * The static shell shown while the list streams in. Same boxes as the real
- * header, week strip, card, and bottom menu, so nothing jumps when the data lands.
- */
+/** Shown while the data streams in. Its boxes match the real header, week strip, card, and menu, so nothing jumps. */
 export function AppSkeleton() {
   return (
     <div className={styles.app} aria-busy="true">

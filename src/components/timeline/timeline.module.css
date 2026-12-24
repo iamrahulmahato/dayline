@@ -1,4 +1,5 @@
-/* The day as one glowing line. Positions come from timeline.tsx. */
+/* Vertical positions come from timeline.tsx. The left offsets and card height
+   here must match its LINE_X, CARD_LEFT, and CARD_H. */
 
 .timeline {
   position: relative;
@@ -15,7 +16,6 @@
   pointer-events: none;
 }
 
-/* Line layers: a wide faint halo, a soft glow, and a sharp core. */
 .halo,
 .glow,
 .core,
@@ -204,7 +204,7 @@
   }
 }
 
-/* Labels on the left. Decorative: each card says its own time. */
+/* Decorative: each card says its own time. */
 .hour {
   position: absolute;
   left: var(--gutter);
@@ -243,17 +243,6 @@
   background: linear-gradient(to right, color-mix(in srgb, var(--signal) 55%, transparent), transparent 80%);
 }
 
-.endLabel {
-  position: absolute;
-  left: var(--gutter);
-  width: 52px;
-  margin-top: -9px;
-  color: var(--ink-2);
-  font-size: var(--fs-meta);
-  line-height: 18px;
-  text-align: right;
-}
-
 .zone {
   position: absolute;
   left: 100px;
@@ -290,7 +279,6 @@
   opacity: 0.6;
 }
 
-/* Cards */
 .cards {
   position: absolute;
   inset: 0;

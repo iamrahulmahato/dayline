@@ -2,12 +2,8 @@
 
 export type Tab = "today" | "timeline" | "upcoming" | "done";
 
-export const TABS: { id: Tab; label: string }[] = [
-  { id: "today", label: "Today" },
-  { id: "timeline", label: "Timeline" },
-  { id: "upcoming", label: "Upcoming" },
-  { id: "done", label: "Done" },
-];
+/** In menu order. */
+export const TABS: Tab[] = ["today", "timeline", "upcoming", "done"];
 
 export type Route = {
   tab: Tab | null;
@@ -38,10 +34,7 @@ export function parseRoute(pathname: string): Route {
   return { tab: "today", ...NONE };
 }
 
-/**
- * Changes the URL without a server round trip. Next.js syncs usePathname
- * with the native history API, so the shell re-renders for the new path.
- */
+/** Changes the URL without a server round trip. Next.js syncs usePathname with the native history API. */
 export function goTo(path: string, { replace = false }: { replace?: boolean } = {}) {
   if (window.location.pathname === path) return;
   if (replace) window.history.replaceState(null, "", path);

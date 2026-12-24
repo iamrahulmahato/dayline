@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Art } from "@/components/art";
 import { CATEGORY_TONE, categoryFor } from "@/lib/category";
 import { EASE_OUT } from "@/lib/motion";
+import { isPlainClick } from "@/lib/navigation";
 import { isDueSoon, isOverdue, taskMeta, type ListContext, type Task } from "@/lib/tasks";
 import { dateKey } from "@/lib/time";
 import { Checkbox } from "./checkbox";
@@ -91,7 +92,7 @@ export function TaskRow({
   const tone = !checked && isOverdue(task, now, today) ? "overdue" : !checked && isDueSoon(task, now) ? "due" : "plain";
 
   function open(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    if (!isPlainClick(event)) return;
     event.preventDefault();
     onOpen?.();
   }

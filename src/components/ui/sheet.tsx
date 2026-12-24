@@ -36,10 +36,7 @@ type SheetProps = {
   zIndex?: number;
 };
 
-/**
- * A bottom sheet. Mount it once and toggle open: a sheet that is already
- * open on first render (a deep link) appears without the entrance animation.
- */
+/** Mount once and toggle `open`. A sheet open on first render (a deep link) skips the entrance animation. */
 export function Sheet({ open, ...props }: SheetProps) {
   return <AnimatePresence initial={false}>{open ? <SheetPanel key="sheet" {...props} /> : null}</AnimatePresence>;
 }

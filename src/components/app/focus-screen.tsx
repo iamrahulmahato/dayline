@@ -80,7 +80,7 @@ export default function FocusScreen({ taskId, onClose }: { taskId: string; onClo
     });
   }, [open, taskId, task?.estimate_minutes, actions]);
 
-  // The countdown. Runs every frame for a smooth ring; the digits change once a second.
+  // The countdown runs every frame for a smooth ring; the digits change once a second.
   useEffect(() => {
     if (!session) return;
     let frame = 0;
@@ -280,7 +280,6 @@ export default function FocusScreen({ taskId, onClose }: { taskId: string; onClo
                   </defs>
                   <circle className={styles.spot} cx={C} cy={C} r={148} fill="url(#focus-spot)" />
                   <circle className={styles.track} cx={C} cy={C} r={R} />
-                  {/* The wheel the mascot walks on: its marks turn while the timer runs. */}
                   <circle
                     className={styles.wheel}
                     data-on={!paused && !finished ? "true" : undefined}

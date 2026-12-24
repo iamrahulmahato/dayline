@@ -2,10 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { collections, duplicateKey } from "./mongo";
 
-/**
- * Counts attempts in MongoDB, so the limit holds across server instances.
- * Expired counters are removed by a TTL index.
- */
+/** Counts attempts in MongoDB, so the limit holds across server instances. A TTL index removes old counters. */
 export async function overLimit(key: string, limit: number, windowMs: number): Promise<boolean> {
   const c = await collections();
   const now = new Date();

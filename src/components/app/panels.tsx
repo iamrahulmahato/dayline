@@ -6,7 +6,7 @@ import { dateKey, formatDayHeading } from "@/lib/time";
 import { AllClear, EmptyState } from "./empty-state";
 import styles from "./lists.module.css";
 import type { Tab } from "./nav";
-import { TodayTiles } from "./next-up";
+import { NextUp } from "./next-up";
 import { useApp, useDoneGroups, useStoreApi, useTaskList, useTodayView, useUpcomingGroups, useWeek } from "./store";
 import { TaskList, type RowHandlers } from "./task-list";
 import { TodayBanners } from "./today-banners";
@@ -47,7 +47,7 @@ export function TodayPanel({
   return (
     <div className={styles.panel}>
       <WeekStrip onShowTab={onShowTab} />
-      <TodayTiles onOpen={handlers.onOpen} onFocus={onFocus} onShowTab={onShowTab} />
+      <NextUp onOpen={handlers.onOpen} onFocus={onFocus} onShowTab={onShowTab} />
       <TodayBanners onReview={onReview} />
       {hasTop ? (
         <section aria-labelledby="top-heading">
@@ -100,7 +100,7 @@ export function UpcomingPanel(handlers: RowHandlers) {
   );
 }
 
-/** A task was due on time when it was finished by its time, or by the end of its day. */
+// On time means finished by the due time, or by the end of the due day when there's no time.
 function onTimeOf(tasks: Task[], timeZone: string): OnTime {
   let onTime = 0;
   let withDue = 0;
@@ -113,10 +113,6 @@ function onTimeOf(tasks: Task[], timeZone: string): OnTime {
   return { onTime, withDue };
 }
 
-/**
- * The week's report up top (tap a day to see it), what you finished that
- * day, what the week was about, then anything older from the last two weeks.
- */
 export function DonePanel(handlers: RowHandlers) {
   const days = useWeek();
   const groups = useDoneGroups();

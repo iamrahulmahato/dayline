@@ -1,21 +1,15 @@
-// Writes .env.local for running the app on this computer. Keeps any values
-// already in the file, so a MongoDB Atlas connection string pasted into
-// MONGODB_URI stays put.
+// Writes .env.local for running the app on this computer. Values already in the file are kept.
 import { generateVAPIDKeys } from "web-push";
-import { dropEnvKeys, readEnvFile, secret, writeEnvFile } from "./lib/env-file.mjs";
+import { readEnvFile, secret, writeEnvFile } from "./lib/env-file.mjs";
 
 const FILE = ".env.local";
 const current = readEnvFile(FILE);
 const vapid = current.VAPID_PUBLIC_KEY && current.VAPID_PRIVATE_KEY ? null : generateVAPIDKeys();
 
-// The Supabase version's settings aren't used anymore.
-dropEnvKeys(FILE, ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY"]);
-
 writeEnvFile(
   FILE,
   {
-    // Paste your MongoDB Atlas connection string here (SETUP.md, step 1).
-    // Until then the app uses the MongoDB server on this computer.
+    // Without an Atlas connection string, use the MongoDB server on this computer.
     MONGODB_URI: current.MONGODB_URI || "mongodb://127.0.0.1:27017",
     MONGODB_DB: current.MONGODB_DB || "super_todo",
     APP_URL: current.APP_URL || "http://localhost:3000",

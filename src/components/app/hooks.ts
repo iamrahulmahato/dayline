@@ -64,10 +64,7 @@ export function useTimeZoneSync(actions: Actions, store: AppStore) {
   }, [actions, store]);
 }
 
-/**
- * Publishes the on-screen keyboard's height as --kb so the add bar and open
- * sheets sit above it. Uses the visualViewport API.
- */
+/** Publishes the on-screen keyboard's height as --kb so quick add and open sheets sit above it. */
 export function useKeyboardInset() {
   useEffect(() => {
     const viewport = window.visualViewport;

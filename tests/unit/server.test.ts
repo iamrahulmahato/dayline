@@ -140,7 +140,7 @@ describe("Telegram updates", () => {
     expect(deps.edits[0]).toBe("<b>Call Sam</b>\nSnoozed until 19:00");
   });
 
-  it("refuses buttons from chats that aren't linked, and malformed data", async () => {
+  it("refuses unlinked chats and malformed data", async () => {
     const deps = fakeDeps({ userForChat: vi.fn(async () => null) });
     await handleTelegramUpdate(callback(`done:${TASK}`), deps);
     await handleTelegramUpdate(callback("done:not-a-uuid"), deps);

@@ -10,11 +10,7 @@ import { useDayCounts, weekStart } from "./week-strip";
 
 const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
 
-/**
- * The next five weeks as a calendar of circles: today in orange, busy days
- * in yellow with their count, days gone by striped. Tap a busy day to jump
- * to its tasks.
- */
+/** The next five weeks, from this Monday. Tapping a day picks it and scrolls Upcoming to its tasks. */
 export function MonthGrid() {
   const view = useTodayView();
   const { open } = useDayCounts();
@@ -70,7 +66,7 @@ export function MonthGrid() {
               onClick={() => pick(key)}
             >
               {on ? <m.span layoutId="month-pick" className={styles.pick} transition={SPRING} /> : null}
-              {/* Read as "Thursday 24 December, 2 tasks", with the visible number in the middle. */}
+              {/* The name is read from the content, "Thursday 24 December, 2 tasks", so it includes the visible number. */}
               <span className="visually-hidden">{weekdayName(key)} </span>
               <span className={styles.number}>{day}</span>
               <span className="visually-hidden">

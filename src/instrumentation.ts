@@ -1,8 +1,4 @@
-/**
- * When the app runs on this computer (LOCAL_CRON=1 in .env.local), it calls
- * its own reminder endpoint every minute, so reminders work without an
- * outside scheduler. Online, cron-job.org makes the same call (SETUP.md).
- */
+/** With LOCAL_CRON=1, calls the reminder job every minute, so local runs need no outside scheduler. */
 export function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs" || process.env.LOCAL_CRON !== "1") return;
   if (process.env.NEXT_PHASE === "phase-production-build") return;

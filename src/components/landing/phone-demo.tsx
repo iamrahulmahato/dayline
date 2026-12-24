@@ -15,7 +15,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BottomNavView } from "@/components/app/bottom-nav";
 import { HeaderView } from "@/components/app/header";
 import { LogoMark } from "@/components/logo";
-import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-rows";
+import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-tasks";
 import { CheckIcon } from "@/components/icons";
 import { TaskRow } from "@/components/tasks/task-row";
 import rowStyles from "@/components/tasks/rows.module.css";
@@ -29,7 +29,7 @@ const REMINDER = sampleTask(11, {
   priority: "high",
 });
 
-/** 0 still, 1 reminder in, 2 swiped, 3 checked, 4 all clear. */
+// 0 still, 1 reminder in, 2 swiped, 3 checked, 4 all clear.
 type Stage = 0 | 1 | 2 | 3 | 4;
 
 /** The reminder as a phone shows it. Shared with the hero. */
@@ -76,7 +76,7 @@ function Screen({
         progressLabel={`${done} of 3 done today`}
         initials="AM"
         alerts={0}
-        // The logo looks up when the reminder lands, and cheers when the day is clear.
+        // The logo's eyes go wide while the reminder shows, and it cheers when the day is clear.
         mood={stage >= 4 ? "happy" : stage >= 1 && stage < 3 ? "wide" : "idle"}
         celebrate={stage >= 4 ? 1 : 0}
       />
@@ -139,7 +139,7 @@ function Screen({
   );
 }
 
-/** A drawing of the app with sample data. Hidden from assistive tech; the captions tell the story. */
+// Hidden from assistive tech: the captions tell the story.
 function Frame({ children }: { children: ReactNode }) {
   return (
     <div className={styles.phone} aria-hidden="true" inert>
@@ -148,11 +148,7 @@ function Frame({ children }: { children: ReactNode }) {
   );
 }
 
-/**
- * Desktop: the phone stays pinned while the story scrolls past, and scroll
- * position drives the reminder, the swipe, and the progress line.
- */
-export function ScrollStory({ captions }: { captions: { title: string; body: string }[] }) {
+function ScrollStory({ captions }: { captions: { title: string; body: string }[] }) {
   const section = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ["start center", "end center"] });
@@ -185,8 +181,7 @@ export function ScrollStory({ captions }: { captions: { title: string; body: str
   );
 }
 
-/** Phones and tablets: the same story plays once when the phone scrolls into view. */
-export function PlayOnView() {
+function PlayOnView() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, amount: 0.6 });
@@ -232,10 +227,6 @@ export function StoryMoment({ captions }: { captions: { title: string; body: str
   );
 }
 
-/**
- * Phones and tablets: the three steps hang on a line that fills as you
- * scroll, and each number lights up when the line reaches it.
- */
 function StepRail({ captions }: { captions: { title: string; body: string }[] }) {
   const ref = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();

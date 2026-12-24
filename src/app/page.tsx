@@ -9,7 +9,7 @@ import { TimelineReveal } from "@/components/landing/scroll-effects";
 import { CompareTable, MobileCta, StatsStrip, TypeDemo } from "@/components/landing/showcase";
 import styles from "@/components/landing/landing.module.css";
 import { LiveMark } from "@/components/live-mark";
-import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-rows";
+import { SAMPLE_NOW, SAMPLE_ZONE, sampleTask } from "@/components/sample-tasks";
 import { Timeline } from "@/components/timeline/timeline";
 import controlStyles from "@/components/ui/controls.module.css";
 import { nextUp, planDay } from "@/lib/plan";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const STORY = [
   {
     title: "Add a task with a time",
-    body: "Type \u201cCall the dentist 11am\u201d into the bar at the bottom. It picks the time out of your words.",
+    body: "Tap + and type \u201cCall the dentist 11am\u201d. It picks the time out of your words.",
   },
   {
     title: "At that time, your phone reminds you",
@@ -34,7 +34,6 @@ const STORY = [
   },
 ];
 
-/** A sample Saturday at 10:30, laid out by the same planner the app uses. */
 const SAMPLE_DAY = planDay(
   [
     sampleTask(21, { title: "Morning run", status: "done", completed_at: "2026-12-12T08:20:00.000Z" }),
@@ -96,7 +95,7 @@ const FAQ = [
   },
 ];
 
-/** A band of what Dayline does, sliding sideways like a ticker. Decorative: the cards below say it all. */
+// Hidden from screen readers: the sections below say the same things.
 function Marquee() {
   const items = [...MARQUEE, ...MARQUEE];
   return (

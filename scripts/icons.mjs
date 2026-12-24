@@ -1,6 +1,4 @@
-// Exports every icon, the social image, and the README banners from the
-// Dayline mark (assets/logo.svg). Run with `npm run icons`. Text is turned
-// into paths with opentype.js, so the output doesn't depend on installed fonts.
+// Text is drawn as paths with opentype.js, so the output doesn't depend on installed fonts.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import opentype from "opentype.js";
@@ -16,10 +14,9 @@ const SIGNAL = "#FF5A1F";
 const SIGNAL_INK = "#C2410C";
 const DARK = { paper: "#0E0E0D", surface: "#161615", ink: "#EDECE8", ink2: "#A3A29D", line: "#262624", signal: "#FF6A33" };
 
-// The eyes inside the D, as in src/components/logo.tsx (EYES).
+// Keep in step with EYES in src/components/logo.tsx.
 const EYE = { left: 248, right: 302, y: 230, width: 34, height: 72 };
 
-/** The two eyes, as rects or with a class instead of a fill. */
 function eyes(fill, attrs = "") {
   return [EYE.left, EYE.right]
     .map(
@@ -29,7 +26,7 @@ function eyes(fill, attrs = "") {
     .join("");
 }
 
-/** The glyph without its tile, on the 512 grid. `ring` is the tile color around the dot. */
+// The glyph without its tile, on the 512 grid. `ring` is the tile color around the dot.
 function glyph({ bowl = PAPER, stem = SIGNAL, ring = INK } = {}) {
   return `<path d="M196 136H244A120 120 0 0 1 244 376H196" fill="none" stroke="${bowl}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M196 136V376" fill="none" stroke="${stem}" stroke-width="40" stroke-linecap="round"/>
@@ -47,14 +44,14 @@ function tileSvg(size) {
 <g transform="translate(256 256) scale(0.92) translate(${-CENTRE.x} ${-CENTRE.y})">${glyph()}</g></svg>`;
 }
 
-/** Full-bleed square for maskable and Apple icons: the system rounds the corners. */
+// Full-bleed square for maskable and Apple icons: the system rounds the corners.
 function squareSvg(size, scale) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
 <rect width="512" height="512" fill="${INK}"/>
 <g transform="translate(256 256) scale(${scale}) translate(${-CENTRE.x} ${-CENTRE.y})">${glyph()}</g></svg>`;
 }
 
-/** White silhouette for the Android status bar. Android only reads the alpha channel. */
+// White silhouette for the Android status bar, which only reads the alpha channel.
 function badgeSvg(size) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
 <g transform="translate(256 256) scale(1.1) translate(${-CENTRE.x} ${-CENTRE.y})">
@@ -62,7 +59,7 @@ function badgeSvg(size) {
 <circle cx="364" cy="256" r="40" fill="#fff"/>${eyes("#fff")}</g></svg>`;
 }
 
-/** SVG favicon that turns light on dark browser chrome. */
+// Turns light on dark browser chrome.
 function faviconSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><style>.t{fill:${INK}}.b{stroke:${PAPER}}.e{fill:${PAPER}}.r{stroke:${INK}}@media (prefers-color-scheme: dark){.t{fill:${DARK.ink}}.b{stroke:${DARK.paper}}.e{fill:${DARK.paper}}.r{stroke:${DARK.ink}}}</style>
 <rect class="t" width="512" height="512" rx="116"/>
@@ -83,7 +80,7 @@ async function pngBuffer(svg) {
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 }
 
-/** ICO with PNG entries (supported by every current browser). */
+// An ICO with PNG entries, which every current browser reads.
 function ico(images) {
   const header = Buffer.alloc(6 + images.length * 16);
   header.writeUInt16LE(0, 0);
@@ -111,11 +108,10 @@ function loadFont(file) {
 const fonts = {
   sans: loadFont("@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff"),
   medium: loadFont("@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff"),
-  // Display text is bold and tight, like the app's titles.
   heavy: loadFont("@fontsource/instrument-sans/files/instrument-sans-latin-700-normal.woff"),
 };
 
-/** Path data for a line of text, with tracking in em units. */
+// `tracking` is in em.
 function text(font, value, x, y, size, tracking = 0) {
   const scale = size / font.unitsPerEm;
   const glyphs = font.stringToGlyphs(value);
@@ -129,7 +125,6 @@ function text(font, value, x, y, size, tracking = 0) {
   return { d, width: cursor - x };
 }
 
-/** A small timeline drawn the way the app draws it: glowing line, dots, cards. */
 function timelineArt(x, y, theme) {
   const t = theme === "dark" ? DARK : { paper: PAPER, surface: SURFACE, ink: INK, ink2: INK_2, line: LINE, signal: SIGNAL };
   const lineX = x + 22;
@@ -174,7 +169,6 @@ function timelineArt(x, y, theme) {
   return svg;
 }
 
-/** Wide picture with the mark, the name, a line of copy, and the timeline. */
 function banner({ width, height, theme, tagline, sub }) {
   const t = theme === "dark" ? DARK : { paper: PAPER, ink: INK, ink2: INK_2, line: LINE, signal: SIGNAL };
   const left = Math.round(width * 0.07);

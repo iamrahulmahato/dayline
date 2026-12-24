@@ -1,4 +1,3 @@
-// Small helpers for reading and updating .env files without touching other lines.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 
@@ -33,20 +32,6 @@ export function writeEnvFile(path, updates, header) {
   while (out.length > 0 && out[out.length - 1] === "") out.pop();
   for (const [key, value] of pending) out.push(`${key}=${value}`);
   writeFileSync(path, `${out.join("\n")}\n`);
-}
-
-/** Removes keys from an env file, keeping everything else. */
-export function dropEnvKeys(path, keys) {
-  if (!existsSync(path)) return;
-  const drop = new Set(keys);
-  const lines = readFileSync(path, "utf8")
-    .split(/\r?\n/)
-    .filter((line) => {
-      const match = /^\s*([A-Z0-9_]+)\s*=/.exec(line);
-      return !(match && drop.has(match[1]));
-    });
-  while (lines.length > 0 && lines[lines.length - 1] === "") lines.pop();
-  writeFileSync(path, `${lines.join("\n")}\n`);
 }
 
 export function secret(bytes = 32) {

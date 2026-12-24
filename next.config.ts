@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  // The dev badge sits over the add bar in phone screenshots. Errors still show.
+  // The dev badge covers the bottom menu in phone screenshots. Errors still show.
   devIndicators: false,
   async headers() {
     return [

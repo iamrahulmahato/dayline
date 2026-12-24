@@ -1,13 +1,5 @@
-// Production configuration, kept in .env.deploy (not committed).
-//
-//   node scripts/prod-env.mjs init
-//     Generates the app's own secrets (cron, notification buttons, VAPID,
-//     Telegram webhook) and copies MONGODB_URI from .env.local when it's an
-//     Atlas address. Keeps values already in the file.
-//
-//   node scripts/prod-env.mjs push
-//     Copies every value into the linked Vercel project's production
-//     environment (`vercel link` first). Values go through stdin, never argv.
+// `init` fills .env.deploy with the app's own secrets and an Atlas MONGODB_URI from .env.local.
+// `push` copies those values to the linked Vercel project's production environment.
 import { spawnSync } from "node:child_process";
 import { generateVAPIDKeys } from "web-push";
 import { readEnvFile, secret, writeEnvFile } from "./lib/env-file.mjs";
@@ -66,6 +58,7 @@ if (command === "init") {
   }
   for (const key of [...REQUIRED, ...OPTIONAL]) {
     if (!values[key]) continue;
+    // The value goes through stdin, so secrets never show up in the process list.
     const result = spawnSync(
       "npx",
       [

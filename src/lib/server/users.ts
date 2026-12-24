@@ -18,7 +18,7 @@ export const DEFAULT_SETTINGS = {
   review_minutes: 1260,
 } as const;
 
-export function toProfile(user: UserDoc): Profile {
+function toProfile(user: UserDoc): Profile {
   return {
     id: user._id,
     login_id: user.login_id,
@@ -40,7 +40,7 @@ export class LoginIdTakenError extends Error {
   }
 }
 
-/** Creates an account. The caller has already checked the ID and password rules. */
+/** The caller has already checked the ID and password rules. */
 export async function createAccount(
   loginId: string,
   password: string,
@@ -144,9 +144,8 @@ export async function deleteAccount(userId: string): Promise<void> {
 }
 
 /**
- * Days in a row with something done, up to yesterday, and focus minutes per
- * day for the last 8 days, both in the user's time zone. Stats are extra, so
- * a failure shows zeros instead of an error.
+ * Days in a row with something done up to yesterday, and focus minutes per day for the last 8 days,
+ * in the user's time zone. Stats are extra, so a failure returns zeros instead of an error.
  */
 export async function loadStats(userId: string, timeZone: string, now = Date.now()): Promise<Stats> {
   try {

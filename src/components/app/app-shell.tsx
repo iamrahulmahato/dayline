@@ -37,9 +37,8 @@ import {
 import { TaskSheet } from "./task-sheet";
 import { Toaster } from "./toaster";
 
-// Focus loads when first opened. The timeline is imported normally: as a
-// dynamic import its stylesheet arrived late, and React then held the whole
-// streamed page back until 300 ms after the first paint (direct loads of /timeline).
+// Focus loads when first opened. The panels stay normal imports: a dynamic import's
+// stylesheet makes React hold the streamed page until 300 ms after the first paint.
 const FocusScreen = dynamic(() => import("./focus-screen"), { ssr: false });
 
 export function AppShell({ initial, children }: { initial: InitialData; children: ReactNode }) {
@@ -70,7 +69,6 @@ function AppHeader({
   const view = useTodayView();
   const tasks = useTaskList();
   const now = useApp((s) => s.now);
-  // The bell is loud only when something is overdue.
   const alerts = tasks.filter((t) => t.status === "open" && isOverdue(t, now, view.today)).length;
   const plan = useDayPlan();
   const profile = useApp((s) => s.profile);
@@ -142,7 +140,6 @@ function AppHeader({
   );
 }
 
-/** True for a moment each time the done count goes up. */
 function useWinkOnDone(done: number): boolean {
   const [lastDone, setLastDone] = useState(done);
   const [winkFor, setWinkFor] = useState<number | null>(null);
@@ -165,14 +162,14 @@ function AppFrame({ children }: { children: ReactNode }) {
   // Which way the new tab slides in: from the right when it's further along the menu.
   const [slide, setSlide] = useState(1);
   if (route.tab && route.tab !== lastTab) {
-    setSlide(TABS.findIndex((t) => t.id === route.tab) > TABS.findIndex((t) => t.id === lastTab) ? 1 : -1);
+    setSlide(TABS.indexOf(route.tab) > TABS.indexOf(lastTab) ? 1 : -1);
     setLastTab(route.tab);
   }
   const tab = route.tab ?? lastTab;
   const quickAdd = useRef<QuickAddHandle>(null);
   const [adding, setAdding] = useState(false);
 
-  // Screens draw themselves in after a tab change, but not on a direct load.
+  // The timeline draws itself in after a tab change, but not on a direct load.
   const [firstPath] = useState(pathname);
   const [navigated, setNavigated] = useState(false);
   if (!navigated && pathname !== firstPath) setNavigated(true);
@@ -224,7 +221,7 @@ function AppFrame({ children }: { children: ReactNode }) {
     goTo("/review");
   }, []);
 
-  /** From a list or the timeline: a new history entry. From the task sheet: replaces it. */
+  // From the task sheet, Focus replaces its history entry, so closing Focus goes back to the list.
   const openFocus = useCallback(
     (id: string) => {
       if (route.taskId) {
@@ -251,7 +248,6 @@ function AppFrame({ children }: { children: ReactNode }) {
       // A day picked in a calendar only lasts until the next tab change.
       store.setState({ pickedDay: null });
       if (next !== tab || route.taskId || route.settings || route.review) goTo(`/${next}`);
-      // Start the new tab at its top.
       if (window.scrollY > 0) window.scrollTo({ top: 0 });
     },
     [store, tab, route.taskId, route.settings, route.review],

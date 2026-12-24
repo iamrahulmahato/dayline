@@ -1,8 +1,7 @@
 .app {
   min-height: 100dvh;
-  /* Nothing inside may widen the page: the progress head and a tab sliding
-     in move right of the screen edge, and on phones a wider page makes the
-     browser zoom out and lift the fixed menu and toasts. */
+  /* Anything past the screen edge (the progress head, a sliding tab) makes phones
+     zoom out, which lifts the fixed menu and toasts and can make Undo unclickable. */
   overflow-x: clip;
 }
 
@@ -23,7 +22,8 @@
   position: relative;
 }
 
-/* Static shell while the list streams in. Same box sizes as the real header. */
+/* Loading skeleton. Keep these boxes the same size as the real header's,
+   so nothing jumps when the data lands. */
 .skeletonEyebrow {
   display: block;
   width: 96px;

@@ -11,16 +11,10 @@ import {
   type DateKey,
 } from "./time";
 
-/**
- * Reads a task typed in plain words: "Call mom tomorrow 6pm 15 min !high"
- * becomes the title "Call mom", due tomorrow at 18:00, 15 minutes, high
- * priority. Used by quick add and the Telegram bot.
- */
-
 export type ParseKind = "day" | "time" | "estimate" | "priority";
 
 export type ParsedTask = {
-  /** The text with the recognised parts taken out. Empty if nothing else was typed. */
+  /** The text with the recognized parts taken out. Empty if nothing else was typed. */
   title: string;
   dueOn: DateKey | null;
   time: { hour: number; minute: number } | null;
@@ -56,8 +50,7 @@ const WEEKDAYS_SHORT: Record<string, number> = {
 };
 const PART_OF_DAY: Record<string, number> = { morning: 9, afternoon: 14, evening: 18, night: 20 };
 
-// A part must stand alone: start of text or a space before, and a space,
-// punctuation, or the end after.
+// A part must stand alone: after the start or a space, and before a space, punctuation, or the end.
 const START = "(?:^|\\s)";
 const END = "(?=$|[\\s.,;!?])";
 
@@ -77,7 +70,7 @@ function monthIndex(name: string): number {
   return MONTHS.indexOf(name.slice(0, 3).toLowerCase());
 }
 
-/** The next date with this month and day, this year or next. */
+// month is 0-based. With no year, picks this year or next.
 function nextDate(today: DateKey, month: number, day: number, year?: number): DateKey | null {
   const t = parseKey(today);
   if (year !== undefined) {
@@ -90,7 +83,7 @@ function nextDate(today: DateKey, month: number, day: number, year?: number): Da
   return isDateKey(key) ? key : null;
 }
 
-/** The next weekday after today, 1 to 7 days ahead. */
+// Never today: "friday" on a Friday is a week away.
 function nextWeekday(today: DateKey, weekday: number): DateKey {
   const delta = (weekday - weekdayOf(today) + 7) % 7 || 7;
   return addDays(today, delta);
@@ -102,6 +95,7 @@ function to24(hour: number, meridiem: string): number {
   return pm ? hour + 12 : hour;
 }
 
+/** Reads "Call mom tomorrow 6pm 15 min !high" as "Call mom", due tomorrow at 18:00, 15 minutes, high priority. */
 export function parseTask(
   input: string,
   now: number,
@@ -120,7 +114,6 @@ export function parseTask(
     if (!positions.some((p) => p.kind === kind)) positions.push({ kind, index: m.index });
   };
 
-  // Priority: !high, !h, !!!, !medium, !med, !m, !!, !low, !l
   if (!skip.has("priority")) {
     const m = find(rest, `${START}(!!!|!!|!high|!h|!medium|!med|!m|!low|!l)${END}`);
     if (m) {
@@ -131,7 +124,7 @@ export function parseTask(
     }
   }
 
-  // Length: "1h 30m", "1.5 hours", "45 min", "half an hour", "an hour"
+  // Estimate: "1h 30m", "1.5 hours", "45 min", "half an hour", "an hour"
   if (!skip.has("estimate")) {
     const patterns: [string, (g: string[]) => number][] = [
       [`${START}(?:for\\s+)?(\\d{1,2})\\s*h(?:ours?|rs?)?\\s*(\\d{1,2})\\s*m(?:in(?:ute)?s?)?${END}`, (g) => Number(g[0]) * 60 + Number(g[1])],

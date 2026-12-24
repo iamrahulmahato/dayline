@@ -7,19 +7,10 @@ import { EYES } from "./logo";
 import { OwnPresence } from "./own-presence";
 import styles from "./live-mark.module.css";
 
-/**
- * The Dayline mark, alive. The same D and "now" dot as LogoMark, but the eyes
- * blink, glance around, follow your pointer or your last tap, and change with
- * the day: wide when something is overdue, happy when it's all done, asleep at
- * night, thinking while it works. A change of mood gives the tile a small
- * jelly squash; a celebration sends rings around it once. Everything here is
- * transform, opacity, or SVG stroke, and it all stops with Reduce Motion.
- */
-
 export type Mood = "idle" | "happy" | "wink" | "wide" | "sleep" | "think" | "shy" | "oops";
 
 const { left: L, right: R, y: Y } = EYES;
-/** How far the eyes travel when they look somewhere, in grid units. */
+// How far the eyes travel when they look somewhere, in units of the 512 grid.
 const REACH = 22;
 // The tile and the face follow the theme; --mark-tile and --mark-face override them.
 const PAPER = "var(--mark-face, var(--paper, #f6f5f1))";
@@ -41,7 +32,7 @@ function Capsule({ cx, h = EYES.height, cy = Y }: { cx: number; h?: number; cy?:
   return <rect x={cx - EYES.width / 2} y={cy - h / 2} width={EYES.width} height={h} rx={EYES.width / 2} fill={PAPER} />;
 }
 
-/** A closed eye: curved up (smiling) or down (asleep). */
+// A closed eye: curved up (smiling) or down (asleep).
 const arc = (cx: number, up: boolean) =>
   up ? `M${cx - 19} ${Y + 14}Q${cx} ${Y - 24} ${cx + 19} ${Y + 14}` : `M${cx - 19} ${Y + 2}Q${cx} ${Y + 36} ${cx + 19} ${Y + 2}`;
 
@@ -116,7 +107,7 @@ function Eyes({ mood, reduce }: { mood: Mood; reduce: boolean }) {
   }
 }
 
-/** Little z's drifting up from the corner while it sleeps. */
+// Little z's drifting up from the corner while it sleeps.
 function Sleepy() {
   return (
     <g aria-hidden="true">
@@ -138,7 +129,6 @@ function Sleepy() {
   );
 }
 
-/** Colored rings that swing around the tile once, drawing in, then fading. */
 function Orbit() {
   return (
     <m.g
@@ -166,10 +156,6 @@ function Orbit() {
   );
 }
 
-/**
- * Arms and legs, for the big pictures: standing, walking (the Focus wheel),
- * waving hello, or jumping with both arms up. "none" is the plain logo tile.
- */
 export type Pose = "none" | "stand" | "walk" | "wave" | "cheer";
 
 // With limbs, the picture is wider and taller than the tile; `size` stays the tile's size.
@@ -231,6 +217,7 @@ export type LiveMarkProps = {
   className?: string;
 };
 
+/** The animated logo. It draws the same shapes as LogoMark, so keep the two in step. */
 export function LiveMark({
   size = 32,
   mood = "idle",
@@ -377,51 +364,49 @@ export function LiveMark({
       {body ? <ellipse className={styles.ground} cx={256} cy={600} rx={200} ry={20} /> : null}
       {orbiting ? <Orbit key={`back-${play}`} /> : null}
       <g className={body ? styles.body : undefined}>
-      {body ? <Limbs pose={pose} /> : null}
-      <m.g style={{ scaleX: squashX, scaleY: squashY, x: shake, originY: 1 }}>
-        <rect width="512" height="512" rx="116" fill={INK} />
-        <path
-          d="M196 136H244A120 120 0 0 1 244 376H196"
-          fill="none"
-          stroke={PAPER}
-          strokeWidth="40"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path d="M196 136V376" fill="none" stroke={SIGNAL} strokeWidth="40" strokeLinecap="round" />
-        {/* "Now" calls for attention while something is overdue. */}
-        <m.circle
-          cx="364"
-          cy="256"
-          r="58"
-          fill={SIGNAL}
-          initial={false}
-          animate={
-            mood === "wide" && !reduce
-              ? { scale: [1, 1.7], opacity: [0.4, 0] }
-              : { scale: 1, opacity: 0.22 }
-          }
-          transition={mood === "wide" && !reduce ? { duration: 1.4, repeat: Infinity, ease: "easeOut" } : { duration: 0.2 }}
-        />
-        <circle cx="364" cy="256" r="34" fill={SIGNAL} stroke={INK} strokeWidth="14" />
-        <m.g style={{ x: lookX, y: lookY }}>
-          <m.g style={{ scaleY: blink }}>
-            <AnimatePresence mode="wait" initial={false}>
-              <m.g
-                key={mood}
-                initial={{ scaleY: 0.1, opacity: 0 }}
-                animate={{ scaleY: 1, opacity: 1 }}
-                exit={{ scaleY: 0.1, opacity: 0, transition: { duration: 0.08 } }}
-                transition={{ type: "spring", visualDuration: 0.22, bounce: 0.3 }}
-              >
-                <OwnPresence>
-                  <Eyes mood={mood} reduce={reduce} />
-                </OwnPresence>
-              </m.g>
-            </AnimatePresence>
+        {body ? <Limbs pose={pose} /> : null}
+        <m.g style={{ scaleX: squashX, scaleY: squashY, x: shake, originY: 1 }}>
+          <rect width="512" height="512" rx="116" fill={INK} />
+          <path
+            d="M196 136H244A120 120 0 0 1 244 376H196"
+            fill="none"
+            stroke={PAPER}
+            strokeWidth="40"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path d="M196 136V376" fill="none" stroke={SIGNAL} strokeWidth="40" strokeLinecap="round" />
+          {/* "Now" calls for attention while something is overdue. */}
+          <m.circle
+            cx="364"
+            cy="256"
+            r="58"
+            fill={SIGNAL}
+            initial={false}
+            animate={mood === "wide" && !reduce ? { scale: [1, 1.7], opacity: [0.4, 0] } : { scale: 1, opacity: 0.22 }}
+            transition={
+              mood === "wide" && !reduce ? { duration: 1.4, repeat: Infinity, ease: "easeOut" } : { duration: 0.2 }
+            }
+          />
+          <circle cx="364" cy="256" r="34" fill={SIGNAL} stroke={INK} strokeWidth="14" />
+          <m.g style={{ x: lookX, y: lookY }}>
+            <m.g style={{ scaleY: blink }}>
+              <AnimatePresence mode="wait" initial={false}>
+                <m.g
+                  key={mood}
+                  initial={{ scaleY: 0.1, opacity: 0 }}
+                  animate={{ scaleY: 1, opacity: 1 }}
+                  exit={{ scaleY: 0.1, opacity: 0, transition: { duration: 0.08 } }}
+                  transition={{ type: "spring", visualDuration: 0.22, bounce: 0.3 }}
+                >
+                  <OwnPresence>
+                    <Eyes mood={mood} reduce={reduce} />
+                  </OwnPresence>
+                </m.g>
+              </AnimatePresence>
+            </m.g>
           </m.g>
         </m.g>
-      </m.g>
       </g>
       {orbiting ? (
         <>

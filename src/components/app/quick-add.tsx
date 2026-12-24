@@ -17,7 +17,7 @@ import { useApp } from "./store";
 
 type When = "today" | "tomorrow" | "pick" | "none";
 
-/** Keeps the text field focused (and the keyboard up) when a chip is tapped. */
+// Keeps the field focused, and the keyboard up, when a chip is tapped.
 const keepFocus = (e: PointerEvent) => e.preventDefault();
 
 const NO_SKIP: ReadonlySet<ParseKind> = new Set();
@@ -59,7 +59,7 @@ export function QuickAdd({
 
   useEffect(() => () => stopListening.current?.(), []);
 
-  // Focusing in the same tap keeps the keyboard coming up on iPhone.
+  // Focus in the same tap as the + press, or iPhone won't open the keyboard.
   useImperativeHandle(handle, () => ({ open: () => inputRef.current?.focus() }), []);
   useEffect(() => {
     onOpenChange?.(open);
@@ -90,7 +90,7 @@ export function QuickAdd({
     setWhen((w) => (w === next ? "none" : next));
   }
 
-  /** Undo one thing the parser found; its words stay in the title. */
+  // Undo one thing the parser found. Its words stay in the title.
   function ignore(kind: ParseKind) {
     setIgnored((prev) => {
       const next = new Set(prev);
@@ -224,75 +224,79 @@ export function QuickAdd({
               exit={{ y: 32, opacity: 0, transition: FADE_OUT }}
             >
               <OwnPresence>
-              <div className={styles.sheetHead} aria-hidden="true">
-                <span className={styles.grabber} />
-                <span className={styles.sheetTitle}>New task</span>
-                {/* The mascot reads along, and smiles when it understands a day or a time. */}
-                <LiveMark size={34} mood={found.length > 0 ? "happy" : listening ? "wide" : "idle"} look={{ x: 0.2, y: 1 }} />
-              </div>
-              {found.length > 0 ? (
-                <div className={styles.found} role="group" aria-label="Read from what you typed">
-                  {found.map((f) => (
-                    <m.button
-                      key={f.kind}
-                      type="button"
-                      className={styles.foundChip}
-                      onPointerDown={keepFocus}
-                      onClick={() => ignore(f.kind)}
-                      aria-label={`${f.label}. Remove`}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={SPRING}
-                    >
-                      <span className={styles.foundDot} aria-hidden="true" />
-                      <span className="tnum">{f.label}</span>
-                      <CloseIcon size={16} />
-                    </m.button>
-                  ))}
-                </div>
-              ) : null}
-              {!parsedDay ? (
-                <Chips label="When">
-                  <Chip pressed={when === "today"} onPointerDown={keepFocus} onClick={() => choose("today")}>
-                    <SunIcon size={18} />
-                    Today
-                  </Chip>
-                  <Chip pressed={when === "tomorrow"} onPointerDown={keepFocus} onClick={() => choose("tomorrow")}>
-                    Tomorrow
-                  </Chip>
-                  <Chip pressed={when === "pick"} onPointerDown={keepFocus} onClick={() => choose("pick")}>
-                    <ClockIcon size={18} />
-                    <span className="tnum">{picked ?? "Pick time"}</span>
-                  </Chip>
-                </Chips>
-              ) : null}
-              {!parsedDay && when === "pick" ? (
-                <div className={styles.pickers}>
-                  <input
-                    type="date"
-                    aria-label="Day"
-                    value={pickDate}
-                    min={today}
-                    onChange={(e) => setPickDate(e.target.value)}
-                  />
-                  <input
-                    type="time"
-                    aria-label="Time"
-                    value={pickTime}
-                    step={300}
-                    onChange={(e) => setPickTime(e.target.value)}
+                <div className={styles.sheetHead} aria-hidden="true">
+                  <span className={styles.grabber} />
+                  <span className={styles.sheetTitle}>New task</span>
+                  {/* The mascot looks down at the field and smiles once the parser reads something. */}
+                  <LiveMark
+                    size={34}
+                    mood={found.length > 0 ? "happy" : listening ? "wide" : "idle"}
+                    look={{ x: 0.2, y: 1 }}
                   />
                 </div>
-              ) : null}
-              {listening ? (
-                <p className={styles.hint} aria-live="polite">
-                  Listening. Say the task, like &ldquo;call mom tomorrow at 6&rdquo;.
-                </p>
-              ) : title.trim() === "" ? (
-                <p className={styles.hint}>Type it the way you&apos;d say it: Call mom tomorrow 6pm 15 min !high</p>
-              ) : !parsedDay && when === "none" ? (
-                <p className={styles.hint}>No date. Find it in Upcoming, under No date.</p>
-              ) : null}
+                {found.length > 0 ? (
+                  <div className={styles.found} role="group" aria-label="Read from what you typed">
+                    {found.map((f) => (
+                      <m.button
+                        key={f.kind}
+                        type="button"
+                        className={styles.foundChip}
+                        onPointerDown={keepFocus}
+                        onClick={() => ignore(f.kind)}
+                        aria-label={`${f.label}. Remove`}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={SPRING}
+                      >
+                        <span className={styles.foundDot} aria-hidden="true" />
+                        <span className="tnum">{f.label}</span>
+                        <CloseIcon size={16} />
+                      </m.button>
+                    ))}
+                  </div>
+                ) : null}
+                {!parsedDay ? (
+                  <Chips label="When">
+                    <Chip pressed={when === "today"} onPointerDown={keepFocus} onClick={() => choose("today")}>
+                      <SunIcon size={18} />
+                      Today
+                    </Chip>
+                    <Chip pressed={when === "tomorrow"} onPointerDown={keepFocus} onClick={() => choose("tomorrow")}>
+                      Tomorrow
+                    </Chip>
+                    <Chip pressed={when === "pick"} onPointerDown={keepFocus} onClick={() => choose("pick")}>
+                      <ClockIcon size={18} />
+                      <span className="tnum">{picked ?? "Pick time"}</span>
+                    </Chip>
+                  </Chips>
+                ) : null}
+                {!parsedDay && when === "pick" ? (
+                  <div className={styles.pickers}>
+                    <input
+                      type="date"
+                      aria-label="Day"
+                      value={pickDate}
+                      min={today}
+                      onChange={(e) => setPickDate(e.target.value)}
+                    />
+                    <input
+                      type="time"
+                      aria-label="Time"
+                      value={pickTime}
+                      step={300}
+                      onChange={(e) => setPickTime(e.target.value)}
+                    />
+                  </div>
+                ) : null}
+                {listening ? (
+                  <p className={styles.hint} aria-live="polite">
+                    Listening. Say the task, like &ldquo;call mom tomorrow at 6&rdquo;.
+                  </p>
+                ) : title.trim() === "" ? (
+                  <p className={styles.hint}>Type it the way you&apos;d say it: Call mom tomorrow 6pm 15 min !high</p>
+                ) : !parsedDay && when === "none" ? (
+                  <p className={styles.hint}>No date. Find it in Upcoming, under No date.</p>
+                ) : null}
               </OwnPresence>
             </m.div>
           ) : null}

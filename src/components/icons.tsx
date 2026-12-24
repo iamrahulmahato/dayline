@@ -1,12 +1,8 @@
 import type { ReactNode, SVGProps } from "react";
 
-/**
- * Dayline icon set. Drawn on a 24px grid with a 1.5px stroke, round caps
- * and joins, in currentColor. Decorative by default (aria-hidden); give the
- * surrounding control the accessible name.
- */
 export type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & { size?: number };
 
+// Icons are decorative: the button or link around one carries the accessible name.
 export function Icon({ size = 24, children, ...rest }: IconProps & { children: ReactNode }) {
   return (
     <svg
@@ -45,12 +41,6 @@ export const CheckIcon = (p: IconProps) => (
   </Icon>
 );
 
-export const ChevronLeftIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M14.5 5.5L8 12l6.5 6.5" />
-  </Icon>
-);
-
 export const ChevronRightIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M9.5 5.5L16 12l-6.5 6.5" />
@@ -60,12 +50,6 @@ export const ChevronRightIcon = (p: IconProps) => (
 export const ChevronDownIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M5.5 9.5L12 16l6.5-6.5" />
-  </Icon>
-);
-
-export const ArrowUpIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M12 19V5.5M6.5 11L12 5.5 17.5 11" />
   </Icon>
 );
 
@@ -83,12 +67,6 @@ export const SunIcon = (p: IconProps) => (
   </Icon>
 );
 
-export const MoonIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M19.5 14.25A7.5 7.5 0 0 1 9.75 4.5a7.5 7.5 0 1 0 9.75 9.75z" />
-  </Icon>
-);
-
 export const MonitorIcon = (p: IconProps) => (
   <Icon {...p}>
     <rect x="3" y="4.5" width="18" height="12" rx="1.5" />
@@ -99,25 +77,6 @@ export const MonitorIcon = (p: IconProps) => (
 export const TrashIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M4.5 6.75h15M9.75 6.75V4.5h4.5v2.25M6.75 6.75l.9 12.75h8.7l.9-12.75M10.25 10.5v5.5M13.75 10.5v5.5" />
-  </Icon>
-);
-
-export const UndoIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M8.5 5.5L4.75 9.25 8.5 13M5 9.25h9.25a5 5 0 0 1 0 10H11" />
-  </Icon>
-);
-
-export const GripIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <g fill="currentColor" stroke="none">
-      <circle cx="9" cy="6.5" r="1.25" />
-      <circle cx="15" cy="6.5" r="1.25" />
-      <circle cx="9" cy="12" r="1.25" />
-      <circle cx="15" cy="12" r="1.25" />
-      <circle cx="9" cy="17.5" r="1.25" />
-      <circle cx="15" cy="17.5" r="1.25" />
-    </g>
   </Icon>
 );
 
@@ -147,13 +106,6 @@ export const SendIcon = (p: IconProps) => (
   </Icon>
 );
 
-export const PhoneIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <rect x="7" y="2.75" width="10" height="18.5" rx="2" />
-    <path d="M10.75 18h2.5" />
-  </Icon>
-);
-
 export const LogOutIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M14.25 4.5H18a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-3.75M10 8l-4 4 4 4M6 12h9.5" />
@@ -169,23 +121,6 @@ export const PinIcon = (p: IconProps) => (
 export const FlagIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M6 20.25v-16M6 4.75h10.5l-2 3.75 2 3.75H6" />
-  </Icon>
-);
-
-export const DotsIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <g fill="currentColor" stroke="none">
-      <circle cx="6" cy="12" r="1.25" />
-      <circle cx="12" cy="12" r="1.25" />
-      <circle cx="18" cy="12" r="1.25" />
-    </g>
-  </Icon>
-);
-
-export const AlertIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <circle cx="12" cy="12" r="8.25" />
-    <path d="M12 7.75v5M12 16.25v.01" />
   </Icon>
 );
 
@@ -222,13 +157,6 @@ export const EyeOffIcon = (p: IconProps) => (
   </Icon>
 );
 
-export const KeyIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <circle cx="8" cy="15.5" r="3.75" />
-    <path d="M10.75 12.75l7.5-7.5M15.5 8l2.25 2.25M18.25 5.25l1.5 1.5" />
-  </Icon>
-);
-
 export const PlayIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M8 5.75v12.5L18.25 12z" />
@@ -245,13 +173,6 @@ export const MicIcon = (p: IconProps) => (
   <Icon {...p}>
     <rect x="9" y="3.75" width="6" height="10.5" rx="3" />
     <path d="M5.75 11.25a6.25 6.25 0 0 0 12.5 0M12 17.5v2.75" />
-  </Icon>
-);
-
-export const FlameIcon = (p: IconProps) => (
-  <Icon {...p}>
-    <path d="M12 20.25c-3.6 0-6-2.35-6-5.6 0-3.1 2.3-5 3.7-7.4.35 1.75 1.2 2.9 2.3 3.6.2-2.65 1.35-5 3.4-7.1.2 3.1 2.6 5.3 2.6 9.2 0 4.1-2.55 7.3-6 7.3z" />
-    <path d="M12 20.25c-1.5 0-2.6-1-2.6-2.5 0-1.6 1.35-2.4 2.1-3.6.9 1.35 3.1 2 3.1 3.85 0 1.3-1.1 2.25-2.6 2.25z" />
   </Icon>
 );
 
