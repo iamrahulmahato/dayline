@@ -2,7 +2,7 @@
   --landing-max: 1080px;
   min-height: 100dvh;
   padding: 0 calc(var(--gutter) + var(--safe-right)) var(--safe-bottom) calc(var(--gutter) + var(--safe-left));
-  /* The tilted band and the collage reach past the edges; the page never scrolls sideways. */
+  /* The collage reaches past the edges; the page never scrolls sideways. */
   overflow-x: clip;
 }
 
@@ -643,53 +643,6 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.marquee {
-  position: relative;
-  margin: 18px calc(-1 * var(--gutter) - 30px) 0;
-  padding: 14px 0;
-  overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
-  transform: rotate(-2.5deg);
-}
-
-.marqueeTrack {
-  display: flex;
-  width: max-content;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marqueeTrack {
-    animation: marquee 30s linear infinite;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marqueeItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 22px;
-  padding-right: 22px;
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 30px;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-.marqueeDot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--signal);
 }
 
 .section {

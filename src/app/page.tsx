@@ -75,17 +75,6 @@ const SAMPLE_DAY = planDay(
   { startMinutes: 8 * 60, endMinutes: 13 * 60 },
 );
 
-const MARQUEE = [
-  "Plans your free time",
-  "Asks again until it's done",
-  "Rings with the internet off",
-  "Reads plain words",
-  "Focus timer",
-  "Evening check-in",
-  "Add from Telegram",
-  "No email needed",
-];
-
 const FAQ = [
   {
     q: "Is it free?",
@@ -116,23 +105,6 @@ const FAQ = [
     a: "Yes. It's the same app in any browser, and the list stays in step everywhere you sign in.",
   },
 ];
-
-// Hidden from screen readers: the sections below say the same things.
-function Marquee() {
-  const items = [...MARQUEE, ...MARQUEE];
-  return (
-    <div className={styles.marquee} aria-hidden="true">
-      <div className={styles.marqueeTrack}>
-        {items.map((text, i) => (
-          <span key={i} className={styles.marqueeItem}>
-            {text}
-            <span className={styles.marqueeDot} />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function LandingPage() {
   return (
@@ -174,8 +146,6 @@ export default function LandingPage() {
           </div>
           <HeroCollage />
         </section>
-
-        <Marquee />
 
         <section id="features" className={styles.section} aria-labelledby="features-title">
           <p className={styles.eyebrow}>What it does</p>
